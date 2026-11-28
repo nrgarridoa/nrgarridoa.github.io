@@ -1225,7 +1225,7 @@ function exportCsv() {
 
 // Libera o bloquea contenido a varios alumnos de una vez. `fn(ids, enrollment)` edita el conjunto de ids
 // liberados de ese alumno y puede devolver { all: true|false } para activar o quitar el acceso completo.
-// Las evaluaciones se habilitan solas cuando todas las sesiones de su módulo están liberadas.
+// Las evaluaciones se habilitan solas cuando todas las sesiones de su módulo están liberadas; además se pueden liberar o bloquear a mano.
 async function applyRelease(emails, cid, fn) {
   const c = S.catalog.find((x) => x.id === cid), items = [];
   for (const email of emails) {
@@ -1235,7 +1235,7 @@ async function applyRelease(emails, cid, fn) {
     for (const m of c.modules) {
       if (!hasQuiz(cid, m.id)) continue;
       const need = m.sessions.filter((x) => x.status !== 'soon'), q = 'q-' + m.id;
-      if (need.length && need.every((x) => ids.has(x.id))) ids.add(q); else ids.delete(q);
+      if (need.length && need.every((x) => ids.has(x.id))) ids.add(q);
     }
     const patch = { released: { [cid]: [...ids] } };
     if ('all' in extra) { const ra = new Set(en.releaseAll || []); extra.all ? ra.add(cid) : ra.delete(cid); patch.releaseAll = [...ra]; }
@@ -1251,6 +1251,10 @@ async function applyRelease(emails, cid, fn) {
 }
 function rerenderAdmin() { const y = window.scrollY; root.innerHTML = adminView(); window.scrollTo({ top: y }); }
 const sessionsOf = (c) => c.modules.flatMap((m) => m.sessions.filter((x) => x.status !== 'soon').map((x) => ({ ...x, mtitle: m.title })));
+
+// Sesiones y evaluaciones liberables, en orden de temario (la evaluacion va al final de su modulo).
+const relItems = (c) => c.modules.flatMap((m) => [...m.sessions.filter((x) => x.status !== 'soon').map((x) => ({ ...x, mtitle: m.title })),
+  ...(hasQuiz(c.id, m.id) ? [{ id: 'q-' + m.id, title: 'Evaluación · ' + m.title, mtitle: m.title, quiz: true, mid: m.id }] : [])]);
 
 function adminView() {
   const A = S.admin;
@@ -1371,7 +1375,8 @@ function adminView() {
         const mods = c.modules.map((m, mi) => {
           const chips = m.sessions.map((x, j) => `<label class="cursor-pointer" title="${esc(x.title)}"><input type="checkbox" class="peer sr-only" data-act="rel-toggle" data-email="${esc(e.email)}" data-cid="${esc(c.id)}" data-id="${esc(x.id)}" ${all || isRel(e, c.id, x.id) ? 'checked' : ''} ${x.status === 'soon' || all ? 'disabled' : ''}>
             <span class="inline-flex min-w-[2.25rem] justify-center rounded-md border border-white/10 px-1.5 py-1 text-[11px] text-white/40 transition peer-checked:border-emerald-400/40 peer-checked:bg-emerald-400/10 peer-checked:text-emerald-200 peer-disabled:opacity-40 peer-focus-visible:ring-2 peer-focus-visible:ring-cyan-400/60">${esc(lbl(x, mi, j))}</span></label>`).join('');
-          const q = hasQuiz(c.id, m.id) ? `<span class="rounded-md border px-1.5 py-1 text-[11px] ${all || isRel(e, c.id, 'q-' + m.id) ? 'border-cyan-400/40 bg-cyan-400/10 text-cyan-200' : 'border-white/10 text-white/30'}" title="La evaluación se habilita sola al liberar todo el módulo">Eval.</span>` : '';
+          const q = hasQuiz(c.id, m.id) ? `<label class="cursor-pointer" title="Evaluación del módulo: se habilita sola al liberar todas sus sesiones; también puedes liberarla o bloquearla a mano"><input type="checkbox" class="peer sr-only" data-act="rel-toggle" data-email="${esc(e.email)}" data-cid="${esc(c.id)}" data-id="q-${esc(m.id)}" ${all || isRel(e, c.id, 'q-' + m.id) ? 'checked' : ''} ${all ? 'disabled' : ''}>
+            <span class="inline-flex justify-center rounded-md border border-white/10 px-1.5 py-1 text-[11px] text-white/40 transition peer-checked:border-cyan-400/40 peer-checked:bg-cyan-400/10 peer-checked:text-cyan-200 peer-disabled:opacity-40 peer-focus-visible:ring-2 peer-focus-visible:ring-cyan-400/60">Eval.</span></label>` : '';
           return `<div class="flex flex-wrap items-center gap-1.5"><span class="w-full truncate text-[11px] text-white/45 sm:w-60 sm:shrink-0">${esc(m.title)}</span>${chips}${q}</div>`;
         }).join('');
         return `<div class="mt-3 rounded-xl border border-white/10 p-3"><div class="flex flex-wrap items-center justify-between gap-2">
@@ -1424,14 +1429,14 @@ function adminView() {
     const L = A.live || (A.live = { cid: '', group: '', item: '', off: new Set() });
     if (!S.catalog.some((x) => x.id === L.cid)) L.cid = S.catalog[0]?.id;
     const c = S.catalog.find((x) => x.id === L.cid);
-    const items = sessionsOf(c);
+    const items = relItems(c);
     if (!items.some((x) => x.id === L.item)) L.item = items[0]?.id || '';
     const inCourse = A.enrollments.filter((e) => e.active !== false && (e.courses || []).includes(c.id));
     const groups = [...new Set(inCourse.flatMap((e) => e.groups || []))].sort();
     if (L.group && !groups.includes(L.group)) L.group = '';
     const list = inCourse.filter((e) => !L.group || (e.groups || []).includes(L.group));
     const sel = 'rounded-lg border border-white/10 bg-base px-3 py-2 text-sm text-white/90';
-    const itemOpts = c.modules.map((m) => `<optgroup label="${esc(m.title)}">${m.sessions.filter((x) => x.status !== 'soon').map((x) => `<option value="${esc(x.id)}" ${x.id === L.item ? 'selected' : ''}>${esc(x.title)}</option>`).join('')}</optgroup>`).join('');
+    const itemOpts = c.modules.map((m) => `<optgroup label="${esc(m.title)}">${relItems(c).filter((x) => x.mtitle === m.title).map((x) => `<option value="${esc(x.id)}" ${x.id === L.item ? 'selected' : ''}>${esc(x.title)}</option>`).join('')}</optgroup>`).join('');
     const rows = list.map((e) => {
       const on = isRel(e, c.id, L.item);
       const tot = items.length + c.modules.filter((m) => hasQuiz(c.id, m.id)).length;
@@ -1442,7 +1447,7 @@ function adminView() {
         <td class="py-2.5 pr-4 text-sm text-white/70">${e.releaseAll?.includes(c.id) ? 'todo' : `${relIds(c, e)} de ${tot}`}</td>
         <td class="py-2.5 text-sm">${on ? '<span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-xs font-semibold text-emerald-300">Liberada</span>' : '<span class="rounded-md bg-white/5 px-2 py-0.5 text-xs text-white/50">Bloqueada</span>'}</td></tr>`;
     }).join('');
-    body = `<p class="mb-4 text-sm text-white/60">Elige el curso y la sesión, marca a los alumnos presentes y libera. Aparece en su pantalla al instante, sin que recarguen. Las evaluaciones se habilitan solas al liberar todo su módulo.</p>
+    body = `<p class="mb-4 text-sm text-white/60">Elige el curso y la sesión, marca a los alumnos presentes y libera. Aparece en su pantalla al instante, sin que recarguen. Las evaluaciones se habilitan solas al liberar todo su módulo, y también puedes liberarlas aparte eligiéndolas en la lista.</p>
       <div class="mb-5 flex flex-wrap items-center gap-3">
         <select data-act="live-course" class="${sel}" aria-label="Curso">${S.catalog.map((x) => `<option value="${esc(x.id)}" ${x.id === c.id ? 'selected' : ''}>${esc(x.title)}</option>`).join('')}</select>
         <select data-act="live-group" class="${sel}" aria-label="Grupo"><option value="">Todos los grupos</option>${groups.map((g) => `<option value="${esc(g)}" ${g === L.group ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select>
@@ -1452,6 +1457,11 @@ function adminView() {
         <button data-act="live-apply" data-mode="upto" class="${ghost}">Liberar hasta esta (incluida)</button>
         <button data-act="live-apply" data-mode="block" class="${ghost}">Bloquear esta sesión</button>
         <button data-act="live-apply" data-mode="all" class="${ghost}">Acceso completo</button></div>
+      ${L.item.startsWith('q-') ? (() => { const base = S.priv[c.id]?.quizMeta?.[L.item.slice(2)] || {}, fld = (k, type, lab, ph) => `<label class="text-xs text-white/50">${lab}<input type="${type}" data-lq="${k}" placeholder="${esc(ph)}" class="mt-1 ${sel} w-full !py-1.5"></label>`;
+        return `<div class="${card} mb-4 p-4"><p class="text-sm font-medium">Intentos, tiempo y plazo de esta evaluación para los alumnos marcados</p>
+          <p class="mt-0.5 text-xs text-white/50">Todo es opcional: un campo vacío deja el valor general del curso (intentos ${base.attempts || '∞'}, minutos ${base.time || '∞'}, plazo ${base.due || 'sin plazo'}). Elige un grupo arriba para aplicarlo a todo el grupo.</p>
+          <div class="mt-3 grid items-end gap-3 sm:grid-cols-[6rem_6rem_10rem_auto_auto]">${fld('attempts', 'number', 'Intentos', '—')}${fld('time', 'number', 'Minutos', '—')}${fld('due', 'date', 'Plazo (último día)', '')}
+            <button data-act="live-qset" data-mode="set" class="${btnPrimary}" style="${gradient}">Aplicar</button><button data-act="live-qset" data-mode="clear" class="${ghost}">Quitar ajustes</button></div></div>`; })() : ''}
       ${list.length ? `<div class="${card} overflow-x-auto p-4"><table class="w-full text-left"><thead><tr class="text-[11px] uppercase tracking-wider text-white/40">
         <th class="pb-2 pr-3"><input type="checkbox" data-act="live-all" ${list.every((e) => !L.off.has(e.email)) ? 'checked' : ''} aria-label="Elegir a todos"></th><th class="pb-2 pr-4">Alumno</th><th class="hidden pb-2 pr-4 sm:table-cell">Avance</th><th class="pb-2 pr-4">Liberado</th><th class="pb-2">Esta sesión</th></tr></thead><tbody>${rows}</tbody></table></div>`
         : `<div class="${card} px-5 py-8 text-center text-sm text-white/55">No hay alumnos activos inscritos en este curso${L.group ? ' y grupo' : ''}.</div>`}`;
@@ -1725,8 +1735,22 @@ root.addEventListener('click', async (e) => {
       await applyRelease([b.dataset.email], cid, (ids) => { if (act === 'rel-none') { ids.clear(); return { all: false }; } return { all: b.dataset.on === '1' }; });
       rerenderAdmin(); return;
     }
+    if (act === 'live-qset') {
+      const L = S.admin.live, mid = L.item.slice(2), emails = [...root.querySelectorAll('[data-act=live-pick]:checked')].map((i) => i.dataset.email);
+      if (!emails.length) { alert('Marca al menos un alumno.'); return; }
+      const g = (k) => root.querySelector(`[data-lq=${k}]`).value;
+      const clear = b.dataset.mode === 'clear';
+      const o = clear ? { attempts: null, time: null, due: null } : { attempts: g('attempts') === '' ? null : Number(g('attempts')), time: g('time') === '' ? null : Number(g('time')), due: g('due') || null };
+      for (const email of emails) {
+        const en = S.admin.enrollments.find((x) => x.email === email); if (!en) continue;
+        await S.api.saveEnrollment(email, { quizOverrides: { [L.cid]: { [mid]: o } } });
+        ((en.quizOverrides ||= {})[L.cid] ||= {})[mid] = o;
+      }
+      S.flash = clear ? `Se quitaron los ajustes de la evaluación a ${emails.length} alumno(s).` : `Ajustes de la evaluación aplicados a ${emails.length} alumno(s).`;
+      rerenderAdmin();
+    }
     if (act === 'live-apply') {
-      const L = S.admin.live, c = S.catalog.find((x) => x.id === L.cid), items = sessionsOf(c);
+      const L = S.admin.live, c = S.catalog.find((x) => x.id === L.cid), items = relItems(c);
       const emails = [...root.querySelectorAll('[data-act=live-pick]:checked')].map((i) => i.dataset.email);
       if (!emails.length) { alert('Marca al menos un alumno.'); return; }
       const mode = b.dataset.mode, at = items.findIndex((x) => x.id === L.item);
