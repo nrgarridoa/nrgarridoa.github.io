@@ -1503,7 +1503,9 @@ function adminView() {
         <div><p class="text-sm text-white/60">La estructura (módulos y sesiones) sale de la vitrina. Aquí agregas el video, los materiales y las evaluaciones.</p></div>
         <select data-act="admin-course" class="rounded-lg border border-white/10 bg-base px-3 py-2 text-sm" aria-label="Curso">${S.catalog.map((c) => `<option value="${esc(c.id)}" ${c.id === course.id ? 'selected' : ''}>${esc(c.title)}</option>`).join('')}</select></div>
       <details class="${card} mb-5"><summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm"><span>Formato de las evaluaciones</span>${ICON.chev}</summary>
-        <div class="border-t border-white/10 px-4 py-3 text-xs leading-relaxed text-white/60"><code>?</code> pregunta · <code>-</code> opción incorrecta · <code>+</code> opción correcta (una sola) · <code>=</code> explicación opcional. Deja una línea en blanco entre preguntas. Un módulo sin texto no tiene evaluación. Las respuestas son visibles para los alumnos inscritos: sirven para autoevaluación.</div></details>
+        <div class="border-t border-white/10 px-4 py-3 text-xs leading-relaxed text-white/60"><code>?</code> pregunta · <code>-</code> opción incorrecta · <code>+</code> opción correcta (una sola) · <code>=</code> explicación opcional. Deja una línea en blanco entre preguntas. Un módulo sin texto no tiene evaluación. Las respuestas correctas no llegan al navegador del alumno: las corrige el servidor.</div></details>
+      <div class="${card} mb-5 flex flex-wrap items-center justify-between gap-3 px-4 py-3"><div><p class="text-sm font-medium">Cargar evaluaciones desde un archivo</p><p class="text-xs text-white/50">Archivo .json con las evaluaciones de los módulos. Llena los formularios de abajo para que los revises; no se publica nada hasta que pulses Guardar contenido.</p></div>
+        <label class="${btnPrimary} cursor-pointer px-4 py-2 text-sm" style="${gradient}">Elegir archivo<input type="file" accept=".json,application/json" data-act="quiz-import" class="sr-only"></label></div>
       <div class="space-y-3">${mods}</div>
       <div class="sticky bottom-3 z-10 mt-6"><div class="flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 px-4 py-3 shadow-soft backdrop-blur" style="background:rgba(255,255,255,.94);">
         <label class="text-sm text-white/70">Puntaje mínimo para aprobar (%) <input data-f="pass" type="number" min="1" max="100" value="${esc(pv.pass || PASS_DEFAULT)}" class="ml-2 w-20 rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-sm"></label>
@@ -1612,6 +1614,17 @@ root.addEventListener('change', async (e) => {
       S.admin.courseId = t.value;
       if (!(t.value in S.priv)) S.priv[t.value] = (await S.api.getPrivate(t.value, true)) || {};
       root.innerHTML = adminView();
+    }
+    if (act === 'quiz-import') {
+      const f = t.files && t.files[0]; if (!f) return;
+      const data = JSON.parse(await f.text()); let n = 0, q = 0;
+      for (const [mid, v] of Object.entries(data)) {
+        const ta = root.querySelector(`[data-qform="${mid}"]`); if (!ta) continue;
+        const text = typeof v === 'string' ? v : v.text; ta.value = text; n += 1; q += parseQuiz(text).length;
+        for (const k of ['time', 'attempts', 'due']) { const el = root.querySelector(`[data-qset="${mid}"] [data-k="${k}"]`); if (el && v && v[k] !== undefined) el.value = v[k]; }
+        ta.closest('details')?.setAttribute('open', '');
+      }
+      t.value = ''; const st = document.getElementById('admin-status'); if (st) st.textContent = `Cargadas ${q} preguntas en ${n} módulos. Revisa y pulsa Guardar contenido.`;
     }
     if (act === 'enr-course') {
       const en = S.admin.enrollments.find((x) => x.email === t.dataset.email);
