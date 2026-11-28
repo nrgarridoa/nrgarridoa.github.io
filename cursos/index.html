@@ -19,23 +19,45 @@ permalink: /cursos/
 {% assign cats = cats | uniq | sort %}
 {% assign areas = areas | uniq | sort %}
 
-{% capture items_json %}[{% for c in items %}{"f":{% if c.featured %}true{% else %}false{% endif %},"c":{{ c.category | default: '' | jsonify }},"a":{{ c.area | default: '' | jsonify }},"t":{{ c.title | append: ' ' | append: c.subtitle | append: ' ' | append: c.tools | join: ' ' | downcase | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]{% endcapture %}
+{% assign levels = "" | split: "" %}
+{% for c in items %}{% if c.level %}{% assign levels = levels | push: c.level %}{% endif %}{% endfor %}
+{% assign levels = levels | uniq | sort %}
 
-<section class="max-w-6xl mx-auto px-6 py-12"
-         x-data="{
-           q: '', cat: 'Todos', area: 'Todos',
-           items: {{ items_json | escape }},
-           ok(i) {
-             const it = this.items[i];
-             return (this.cat === 'Todos' || it.c === this.cat)
-               && (this.area === 'Todos' || it.a === this.area)
-               && (!this.q.trim() || it.t.includes(this.q.trim().toLowerCase()));
-           },
-           show(i) { return this.ok(i) && (this.filtered || !this.items[i].f) },
-           get n() { return this.items.filter((_, i) => this.ok(i)).length },
-           get filtered() { return this.q.trim() !== '' || this.cat !== 'Todos' || this.area !== 'Todos' },
-           reset() { this.q = ''; this.cat = 'Todos'; this.area = 'Todos'; }
-         }">
+<script>
+  window.COURSES_DATA = {
+    groups: [
+      { id: 'cat', label: 'Herramienta', all: 'Todas las herramientas', values: {{ cats | jsonify }} },
+      { id: 'area', label: 'Área', all: 'Todas las áreas', values: {{ areas | jsonify }} },
+      { id: 'level', label: 'Nivel', all: 'Todos los niveles', values: {{ levels | jsonify }} }
+    ].filter((g) => g.values.length > 1),
+    items: [
+      {% for c in items %}{ f: {% if c.featured %}true{% else %}false{% endif %}, cat: {{ c.category | default: '' | jsonify }}, area: {{ c.area | default: '' | jsonify }}, level: {{ c.level | default: '' | jsonify }}, x: {{ c.title | append: ' ' | append: c.subtitle | append: ' ' | append: c.tools | join: ' ' | jsonify }} }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  };
+  document.addEventListener('alpine:init', () => {
+    Alpine.data('coursesFilter', () => ({
+      items: window.COURSES_DATA.items, groups: window.COURSES_DATA.groups,
+      q: '', sel: {}, open: '',
+      init() { this.groups.forEach((g) => { this.sel[g.id] = ''; }); },
+      has(it, g, v) { return it[g.id] === v; },
+      ok(i, skip) {
+        const it = this.items[i], q = this.q.trim().toLowerCase();
+        if (q && !it.x.toLowerCase().includes(q)) return false;
+        return this.groups.every((g) => g.id === skip || !this.sel[g.id] || this.has(it, g, this.sel[g.id]));
+      },
+      // El curso destacado ocupa su propio bloque salvo que haya filtros activos.
+      show(i) { return this.ok(i, null) && (this.active || !this.items[i].f); },
+      get count() { return this.items.filter((_, i) => this.ok(i, null)).length; },
+      get active() { return this.q.trim() !== '' || this.groups.some((g) => this.sel[g.id] !== ''); },
+      options(g) { return g.values.filter((v) => this.sel[g.id] === v || this.items.some((it, i) => this.has(it, g, v) && this.ok(i, g.id))); },
+      pick(g, v) { this.sel[g.id] = v; this.open = ''; },
+      clear() { this.q = ''; this.groups.forEach((g) => { this.sel[g.id] = ''; }); this.open = ''; }
+    }));
+  });
+</script>
+
+<section class="max-w-7xl mx-auto px-6 py-12 md:py-16" x-data="coursesFilter" @keydown.escape.window="open = ''">
 
   <header class="mb-10 flex flex-wrap items-end justify-between gap-6">
     <div class="max-w-3xl">
@@ -54,7 +76,7 @@ permalink: /cursos/
 
   {% if featured %}
   <!-- Curso destacado -->
-  <article x-show="!filtered" class="group mb-10 grid overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] shadow-soft lg:grid-cols-12">
+  <article x-show="!active" class="group mb-10 grid overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] shadow-soft lg:grid-cols-12">
     <a href="{{ featured.url | relative_url }}" class="relative block overflow-hidden lg:col-span-7" aria-label="Ver {{ featured.title | escape }}">
       <img src="{{ featured.cover | default: site.assets.default_course_cover | relative_url }}" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-125 object-cover opacity-90 blur-2xl">
       <div class="relative flex h-full items-center">
@@ -83,29 +105,8 @@ permalink: /cursos/
 
   {% if items.size > 0 %}
   <!-- Filtros -->
-  <div class="mb-8 flex flex-wrap items-center gap-3">
-    <label for="cq" class="sr-only">Buscar cursos</label>
-    <input id="cq" type="search" x-model="q" placeholder="Buscar por tema o herramienta…"
-           class="w-full sm:w-64 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm placeholder-white/40 focus:outline-none focus:border-white/30">
-
-    {% if cats.size > 1 %}
-    <label for="cc" class="sr-only">Herramienta</label>
-    <select id="cc" x-model="cat" class="rounded-lg border border-white/10 bg-base px-3 py-2 text-sm text-white/90 focus:outline-none focus:border-white/30">
-      <option value="Todos">Todas las herramientas</option>
-      {% for t in cats %}<option value="{{ t | escape }}">{{ t }}</option>{% endfor %}
-    </select>
-    {% endif %}
-
-    {% if areas.size > 1 %}
-    <label for="ca" class="sr-only">Área</label>
-    <select id="ca" x-model="area" class="rounded-lg border border-white/10 bg-base px-3 py-2 text-sm text-white/90 focus:outline-none focus:border-white/30">
-      <option value="Todos">Todas las áreas</option>
-      {% for t in areas %}<option value="{{ t | escape }}">{{ t }}</option>{% endfor %}
-    </select>
-    {% endif %}
-
-    <button x-show="filtered" @click="reset()" style="display:none" class="text-sm text-white/60 underline hover:text-white">Limpiar</button>
-    <span class="text-sm text-white/50 sm:ml-auto" x-text="n + (n === 1 ? ' curso' : ' cursos')"></span>
+  <div class="mb-6 -mt-2">
+  {% include components/filter-bar.html placeholder="Buscar por tema o herramienta…" search_label="Buscar cursos" singular="curso" plural="cursos" %}
   </div>
   {% endif %}
 
@@ -119,9 +120,9 @@ permalink: /cursos/
         </div>
       {% endfor %}
     </div>
-    <div x-show="n === 0" style="display:none" class="mt-4 rounded-2xl border border-white/10 bg-white/5 p-6 text-center">
-      <p class="text-white/70">Ningún curso coincide con tu búsqueda.</p>
-      <button @click="reset()" class="mt-3 rounded-lg border border-white/15 px-4 py-2 text-sm text-white/80 hover:text-white hover:border-white/30">Limpiar filtros</button>
+    <div x-show="count === 0" x-cloak class="mt-10 rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-10 text-center">
+      <p class="text-white/70">Ningún curso coincide con estos filtros.</p>
+      <button type="button" @click="clear()" class="mt-3 text-sm font-semibold text-emerald-300 hover:text-emerald-200">Limpiar filtros</button>
     </div>
   {% endif %}
 
