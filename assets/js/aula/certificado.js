@@ -54,7 +54,7 @@ function certHtml(d, url) {
     <div style="position:absolute;inset:26px;display:flex;flex-direction:column;padding:46px 70px 40px;">
       <div style="display:flex;align-items:center;justify-content:space-between;">
         <div style="display:flex;align-items:center;gap:14px;">
-          <div style="width:46px;height:46px;border-radius:11px;background:${grad};display:flex;align-items:center;justify-content:center;color:#fff;font:800 17px Montserrat,Inter,Arial,sans-serif;">NG</div>
+          <svg width="50" height="50" viewBox="0 0 64 64" style="color:#fff;display:block" aria-hidden="true"><polygon points="32,6 54.5,19 32,32 9.5,19" fill="#6EE7B7"/><polygon points="9.5,19 32,32 32,58 9.5,45" fill="#10B981"/><polygon points="54.5,19 54.5,45 32,58 32,32" fill="#047857"/><polygon points="54.5,19 54.5,32 43.25,38.5 43.25,25.5" fill="#FBBF24"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M43.25 12.5 L20.75 25.5 M20.75 12.5 L43.25 25.5 M9.5 32 L32 45 M20.75 25.5 L20.75 51.5 M54.5 32 L32 45 M43.25 25.5 L43.25 51.5"/></g></svg>
           <div><div style="font:700 17px Montserrat,Inter,Arial,sans-serif;">Nilson Garrido</div><div style="font-size:12px;color:#64748B;margin-top:2px;">Mining Engineer · Data Analyst</div></div></div>
         <div style="text-align:right;font-size:12px;color:#64748B;">Certificado N.º<br><strong style="font-size:14px;letter-spacing:.04em;color:#0A192F;">${esc(code)}</strong></div></div>
 
@@ -72,7 +72,7 @@ function certHtml(d, url) {
           <div style="font-size:12px;color:#64748B;margin-top:2px;">Ingeniero de Minas · Instructor</div></div>
         <div style="width:96px;height:96px;border-radius:50%;background:${grad};padding:5px;box-shadow:0 0 0 4px #fff,0 0 0 5px #CBD5E1;">
           <div style="width:100%;height:100%;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;">
-            <div style="font:800 22px Montserrat,Inter,Arial,sans-serif;color:#047857;line-height:1;">NG</div>
+            <svg width="30" height="30" viewBox="0 0 64 64" style="color:#fff;display:block" aria-hidden="true"><polygon points="32,6 54.5,19 32,32 9.5,19" fill="#6EE7B7"/><polygon points="9.5,19 32,32 32,58 9.5,45" fill="#10B981"/><polygon points="54.5,19 54.5,45 32,58 32,32" fill="#047857"/><polygon points="54.5,19 54.5,32 43.25,38.5 43.25,25.5" fill="#FBBF24"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M43.25 12.5 L20.75 25.5 M20.75 12.5 L43.25 25.5 M9.5 32 L32 45 M20.75 25.5 L20.75 51.5 M54.5 32 L32 45 M43.25 25.5 L43.25 51.5"/></g></svg>
             <div style="font-size:8px;letter-spacing:.2em;color:#64748B;margin-top:4px;">CURSOS</div></div></div>
         <div style="width:300px;display:flex;align-items:center;justify-content:flex-end;gap:14px;">
           <div style="text-align:right;font-size:11px;color:#64748B;line-height:1.5;">Verifica la autenticidad<br>escaneando el código o en<br><strong style="color:#0A192F;">${esc(location.host)}/certificado</strong></div>

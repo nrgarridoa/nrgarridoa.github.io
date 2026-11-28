@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Description><dc:creator>RealFaviconGenerator</dc:creator><dc:source>https://realfavicongenerator.net</dc:source></rdf:Description></rdf:RDF></metadata><defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0068FF"></stop>
-      <stop offset="100%" stop-color="#00D2FF"></stop>
-    </linearGradient>
-    <linearGradient id="shine" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="rgba(255,255,255,0.15)"></stop>
-      <stop offset="50%" stop-color="rgba(255,255,255,0)"></stop>
-      <stop offset="100%" stop-color="rgba(255,255,255,0.05)"></stop>
-    </linearGradient>
-  </defs><rect width="512" height="512" rx="96" fill="url(#bg)"></rect><rect width="512" height="512" rx="96" fill="url(#shine)"></rect><text x="256" y="310" font-family="Inter, Montserrat, -apple-system, sans-serif" font-size="220" font-weight="800" fill="white" text-anchor="middle" letter-spacing="-8">NG</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" rx="14" fill="#0B1120"/><g transform="translate(7.04 7.04) scale(0.78)"><polygon points="32,6 54.5,19 32,32 9.5,19" fill="#6EE7B7"/><polygon points="9.5,19 32,32 32,58 9.5,45" fill="#10B981"/><polygon points="54.5,19 54.5,45 32,58 32,32" fill="#047857"/><polygon points="54.5,19 54.5,32 43.25,38.5 43.25,25.5" fill="#FBBF24"/><g stroke="#0B1120" stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M43.25 12.5 L20.75 25.5 M20.75 12.5 L43.25 25.5 M9.5 32 L32 45 M20.75 25.5 L20.75 51.5 M54.5 32 L32 45 M43.25 25.5 L43.25 51.5"/></g></g></svg>

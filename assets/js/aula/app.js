@@ -670,13 +670,16 @@ function paintHeader() {
   const link = (href, label, key, extra = '') => `<a href="${href}" class="au-link ${active === key ? 'is-active' : ''}" ${active === key ? 'aria-current="page"' : ''}>${label}${extra}</a>`;
   const nav = S.user ? `<nav class="au-nav" aria-label="Aula">${link('#/', 'Mis cursos', 'home')}${!S.isAdmin && S.certs.length ? link('#/certs', 'Certificados', 'certs') : ''}${S.isAdmin ? link('#/admin', 'Administración', 'admin', S.pending ? `<span class="au-badge">${S.pending}</span>` : '') : ''}</nav>` : '';
   const user = S.user ? `<div class="au-user">${S.user.photo ? `<img src="${esc(S.user.photo)}" referrerpolicy="no-referrer" alt="">` : ''}<span class="au-uname">${esc(S.user.name)}</span><button data-act="signout" class="au-ghost">Salir</button></div>` : '';
-  h.innerHTML = `<div class="au-hwrap"><a href="#/" class="au-brand"><span class="au-mark">NG</span><span class="au-bt"><strong>Aula virtual</strong><small>Nilson Garrido</small></span></a>${nav}<span class="flex-1"></span><a href="/" class="au-site">Ir al sitio</a>${user}</div>`;
+  h.innerHTML = `<div class="au-hwrap"><a href="#/" class="au-brand">${MARK}<span class="au-bt"><strong>Aula virtual</strong><small>Nilson Garrido</small></span></a>${nav}<span class="flex-1"></span><a href="/" class="au-site">Ir al sitio</a>${user}</div>`;
 }
 document.getElementById('aula-header')?.addEventListener('click', (e) => { if (e.target.closest('[data-act=signout]')) S.api.signOut(); });
 
+// Isotipo de la marca (cubo de bloques); las juntas toman el color del fondo.
+const MARK = '<svg class="au-isotipo" width="38" height="38" viewBox="0 0 64 64" style="color:#0B1120" aria-hidden="true"><polygon points="32,6 54.5,19 32,32 9.5,19" fill="#6EE7B7"/><polygon points="9.5,19 32,32 32,58 9.5,45" fill="#10B981"/><polygon points="54.5,19 54.5,45 32,58 32,32" fill="#047857"/><polygon points="54.5,19 54.5,32 43.25,38.5 43.25,25.5" fill="#FBBF24"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M43.25 12.5 L20.75 25.5 M20.75 12.5 L43.25 25.5 M9.5 32 L32 45 M20.75 25.5 L20.75 51.5 M54.5 32 L32 45 M43.25 25.5 L43.25 51.5"/></g></svg>';
+
 function loginView() {
   return `<div class="mx-auto mt-10 max-w-md ${card} p-8 text-center" style="box-shadow:0 30px 80px -40px rgba(16,185,129,.35)">
-    <span class="au-mark mx-auto" style="width:52px;height:52px;border-radius:14px;font-size:18px">NG</span>
+    <span class="mx-auto inline-flex" style="width:56px;height:56px;color:#fff">${MARK.replace('width="38" height="38"','width="56" height="56"').replace('color:#0B1120','color:#fff')}</span>
     <h1 class="mt-4 text-2xl font-display font-extrabold">Aula virtual</h1>
     <p class="mt-2 text-sm text-white/70">Acceso solo por invitación. Ingresa con la cuenta de Google con la que te inscribiste.</p>
     ${S.error ? `<p class="mt-4 text-sm text-red-300">${esc(S.error)}</p>` : ''}
