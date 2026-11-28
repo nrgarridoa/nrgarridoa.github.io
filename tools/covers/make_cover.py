@@ -288,7 +288,26 @@ def art(theme_key, out, course_dir, size=(1400, 520)):
     return out
 
 
+def hero(out, scale=1.35):
+    """Visual del hero del sitio: tablero de operaciones mineras con tarjeta de codigo, fondo transparente."""
+    pw, ph = 430, 462
+    panel_img = pbi_panel((430, 540)).crop((0, 0, pw, ph))
+    mask = Image.new('L', (pw, ph), 0); ImageDraw.Draw(mask).rounded_rectangle([0, 0, pw - 1, ph - 1], radius=22, fill=255)
+    frame = Image.new('RGBA', (pw, ph), (0, 38, 32, 235)); frame.alpha_composite(panel_img)
+    box = Image.new('RGBA', (pw, ph), (0, 0, 0, 0)); box.paste(frame, (0, 0), mask)
+    ImageDraw.Draw(box).rounded_rectangle([0, 0, pw - 1, ph - 1], radius=22, outline=(110, 231, 183, 90), width=2)
+    box = box.resize((int(pw * scale), int(ph * scale)), Image.LANCZOS)
+    cc = code_card(width=380, lines=[[('turnos', '#E5E7EB'), (' = ', '#CBD5E1'), ('pd.read_csv', '#C4B5FD'), ('(', '#CBD5E1'), ('"produccion.csv"', '#6EE7B7'), (')', '#CBD5E1')],
+                          [('turnos', '#E5E7EB'), ('.groupby(', '#CBD5E1'), ('"pala"', '#6EE7B7'), (').tph.mean()', '#CBD5E1')]])
+    cc = cc.resize((int(cc.width * 1.1), int(cc.height * 1.1)), Image.LANCZOS)
+    W2, H2 = box.width + 70, box.height + cc.height // 2 + 20
+    img = Image.new('RGBA', (W2, H2), (0, 0, 0, 0))
+    img.alpha_composite(box, (70, 0)); img.alpha_composite(cc, (0, box.height - cc.height // 2 + 20))
+    img.save(out, optimize=True)
+    return out
+
+
 if __name__ == '__main__':
     key, out = sys.argv[1], sys.argv[2]
     cd = sys.argv[3] if len(sys.argv) > 3 else os.environ.get('COURSE_DIR', '.')
-    print((art if os.environ.get('ART') else build)(key, out, cd))
+    print((hero(out) if key == 'hero' else (art if os.environ.get('ART') else build)(key, out, cd)))

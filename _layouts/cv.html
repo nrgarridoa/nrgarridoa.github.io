@@ -139,7 +139,7 @@ layout: base
           {% if company.logo != "" %}
           <img src="{{ company.logo | relative_url }}" alt="{{ company.company }}" style="width:40px; height:40px; object-fit:contain;" />
           {% else %}
-          <span style="font-size:18px; font-weight:700; color:rgba(20,235,163,0.4);">{{ company.company | slice: 0 }}</span>
+          <span style="font-size:18px; font-weight:700; color:rgba(52,211,153,0.9);">{{ company.company | slice: 0 }}</span>
           {% endif %}
         </div>
 
@@ -150,30 +150,30 @@ layout: base
           <!-- ══════ SINGLE POSITION ══════ -->
           {% assign pos = company.positions.first %}
           <div style="cursor:pointer;" @click="open = !open">
-            <p style="font-size:14px; font-weight:600; color:rgba(255,255,255,0.95); line-height:1.3;">{{ pos.title }}</p>
-            <p style="font-size:13px; color:rgba(255,255,255,0.45); margin-top:3px;">{{ company.company }} · {{ pos.start }} – {{ pos.end }}</p>
-            {% if company.location %}<p style="font-size:13px; color:rgba(255,255,255,0.35);">{{ company.location }}</p>{% endif %}
+            <p style="font-size:16px; font-weight:700; color:rgba(255,255,255,0.97); line-height:1.3;">{{ pos.title }}</p>
+            <p style="font-size:13px; color:rgba(255,255,255,0.7); margin-top:3px;">{{ company.company }} · <span style="color:#6EE7B7; font-weight:600;">{{ pos.start }} – {{ pos.end }}</span></p>
+            {% if company.location %}<p style="font-size:13px; color:rgba(255,255,255,0.64);">{{ company.location }}</p>{% endif %}
           </div>
 
           <div x-show="open" x-transition style="margin-top:14px;">
             {% if pos.description != "" %}
-            <p style="font-size:13px; color:rgba(255,255,255,0.55); line-height:1.75;">{{ pos.description }}</p>
+            <p style="font-size:13px; color:rgba(255,255,255,0.72); line-height:1.75;">{{ pos.description }}</p>
             {% endif %}
 
             {% if pos.responsibilities.size > 0 %}
             <div style="margin-top:14px;">
-              <p style="font-size:10px; font-weight:700; color:rgba(20,235,163,0.5); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px;">Encargado de:</p>
+              <p style="font-size:10px; font-weight:700; color:rgba(52,211,153,0.9); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px;">Encargado de:</p>
               {% for r in pos.responsibilities %}
-              <p style="font-size:13px; color:rgba(255,255,255,0.5); line-height:1.75; padding-left:14px; text-indent:-14px;"><span style="color:rgba(20,235,163,0.5);">•</span> {{ r }}</p>
+              <p style="font-size:13px; color:rgba(255,255,255,0.72); line-height:1.75; padding-left:14px; text-indent:-14px;"><span style="color:rgba(52,211,153,0.9);">•</span> {{ r }}</p>
               {% endfor %}
             </div>
             {% endif %}
 
             {% if pos.achievements.size > 0 %}
             <div style="margin-top:14px;">
-              <p style="font-size:10px; font-weight:700; color:rgba(20,235,163,0.5); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px;">Logros:</p>
+              <p style="font-size:10px; font-weight:700; color:rgba(52,211,153,0.9); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px;">Logros:</p>
               {% for a in pos.achievements %}
-              <p style="font-size:13px; color:rgba(255,255,255,0.5); line-height:1.75; padding-left:14px; text-indent:-14px;"><span style="color:rgba(20,235,163,0.5);">•</span> {{ a }}</p>
+              <p style="font-size:13px; color:rgba(255,255,255,0.72); line-height:1.75; padding-left:14px; text-indent:-14px;"><span style="color:rgba(52,211,153,0.9);">•</span> {{ a }}</p>
               {% endfor %}
             </div>
             {% endif %}
@@ -192,8 +192,8 @@ layout: base
           <!-- Company header -->
           <div style="cursor:pointer;" @click="open = !open">
             <p style="font-size:15px; font-weight:700; color:rgba(255,255,255,1); line-height:1.3;">{{ company.company }}</p>
-            <p style="font-size:13px; color:rgba(255,255,255,0.45); margin-top:2px;">{{ company.positions.last.start }} – {{ company.positions.first.end }}</p>
-            {% if company.location %}<p style="font-size:13px; color:rgba(255,255,255,0.35);">{{ company.location }}</p>{% endif %}
+            <p style="font-size:13px; font-weight:600; color:#6EE7B7; margin-top:2px;">{{ company.positions.last.start }} – {{ company.positions.first.end }}</p>
+            {% if company.location %}<p style="font-size:13px; color:rgba(255,255,255,0.64);">{{ company.location }}</p>{% endif %}
           </div>
 
           <!-- Sub-positions with dots + continuous line -->
@@ -209,27 +209,27 @@ layout: base
               <div style="position:absolute; left:-28px; top:4px; width:12px; height:12px; border-radius:50%; background:rgba(20,235,163,0.6); border:2px solid rgba(20,235,163,0.8); z-index:2;"></div>
 
               <!-- Position content -->
-              <p style="font-size:14px; font-weight:600; color:rgba(255,255,255,0.95); line-height:1.3;">{{ position.title }}</p>
-              <p style="font-size:13px; color:rgba(255,255,255,0.4); margin-top:3px;">{{ position.start }} – {{ position.end }}</p>
+              <p style="font-size:15px; font-weight:700; color:rgba(255,255,255,0.97); line-height:1.3;">{{ position.title }}</p>
+              <p style="display:inline-block; font-size:12px; font-weight:600; color:#6EE7B7; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.28); padding:1px 10px; border-radius:999px; margin-top:6px;">{{ position.start }} – {{ position.end }}</p>
 
               {% if position.description != "" %}
-              <p style="font-size:13px; color:rgba(255,255,255,0.55); line-height:1.75; margin-top:12px;">{{ position.description }}</p>
+              <p style="font-size:13px; color:rgba(255,255,255,0.72); line-height:1.75; margin-top:12px;">{{ position.description }}</p>
               {% endif %}
 
               {% if position.responsibilities.size > 0 %}
               <div style="margin-top:14px;">
-                <p style="font-size:10px; font-weight:700; color:rgba(20,235,163,0.5); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px;">Encargado de:</p>
+                <p style="font-size:10px; font-weight:700; color:rgba(52,211,153,0.9); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px;">Encargado de:</p>
                 {% for r in position.responsibilities %}
-                <p style="font-size:13px; color:rgba(255,255,255,0.5); line-height:1.75; padding-left:14px; text-indent:-14px;"><span style="color:rgba(20,235,163,0.5);">•</span> {{ r }}</p>
+                <p style="font-size:13px; color:rgba(255,255,255,0.72); line-height:1.75; padding-left:14px; text-indent:-14px;"><span style="color:rgba(52,211,153,0.9);">•</span> {{ r }}</p>
                 {% endfor %}
               </div>
               {% endif %}
 
               {% if position.achievements.size > 0 %}
               <div style="margin-top:14px;">
-                <p style="font-size:10px; font-weight:700; color:rgba(20,235,163,0.5); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px;">Logros:</p>
+                <p style="font-size:10px; font-weight:700; color:rgba(52,211,153,0.9); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px;">Logros:</p>
                 {% for a in position.achievements %}
-                <p style="font-size:13px; color:rgba(255,255,255,0.5); line-height:1.75; padding-left:14px; text-indent:-14px;"><span style="color:rgba(20,235,163,0.5);">•</span> {{ a }}</p>
+                <p style="font-size:13px; color:rgba(255,255,255,0.72); line-height:1.75; padding-left:14px; text-indent:-14px;"><span style="color:rgba(52,211,153,0.9);">•</span> {{ a }}</p>
                 {% endfor %}
               </div>
               {% endif %}
@@ -257,7 +257,7 @@ layout: base
 
     <!-- Educación formal -->
     <div style="margin-bottom:40px;">
-      <p style="font-size:13px; font-weight:700; color:rgba(20,235,163,0.5); text-transform:uppercase; letter-spacing:2px; margin-bottom:20px;">Educación formal</p>
+      <p style="font-size:13px; font-weight:700; color:rgba(52,211,153,0.9); text-transform:uppercase; letter-spacing:2px; margin-bottom:20px;">Educación formal</p>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
         {% for edu in site.data.cv.education %}
@@ -290,7 +290,7 @@ layout: base
 
           <!-- Location -->
           {% if edu.location %}
-          <p style="font-size:12px; color:rgba(255,255,255,0.35); margin-top:10px; display:flex; align-items:center; gap:4px;">
+          <p style="font-size:12px; color:rgba(255,255,255,0.64); margin-top:10px; display:flex; align-items:center; gap:4px;">
             <svg width="12" height="12" fill="none" stroke="rgba(255,255,255,0.3)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             {{ edu.location }}
           </p>
@@ -302,7 +302,7 @@ layout: base
 
     <!-- Certificaciones y cursos — resumen -->
     <div style="margin-top:10px;">
-      <p style="font-size:13px; font-weight:700; color:rgba(20,235,163,0.5); text-transform:uppercase; letter-spacing:2px; margin-bottom:20px;">Certificaciones y cursos</p>
+      <p style="font-size:13px; font-weight:700; color:rgba(52,211,153,0.9); text-transform:uppercase; letter-spacing:2px; margin-bottom:20px;">Certificaciones y cursos</p>
 
       <!-- Category counters -->
       <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:12px;">
@@ -324,7 +324,7 @@ layout: base
             {% endif %}
           </div>
           <div style="font-size:28px; font-weight:800; background:linear-gradient(135deg, #10B981, #34D399); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1;">{{ count }}</div>
-          <div style="font-size:11px; color:rgba(255,255,255,0.45); margin-top:6px; font-weight:500;">{{ cat }}</div>
+          <div style="font-size:11px; color:rgba(255,255,255,0.64); margin-top:6px; font-weight:500;">{{ cat }}</div>
         </div>
         {% endfor %}
       </div>
@@ -333,7 +333,7 @@ layout: base
       <div style="margin-top:20px; display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-radius:12px; background:rgba(20,235,163,0.04); border:1px solid rgba(20,235,163,0.1);">
         <div>
           <span style="font-size:14px; font-weight:600; color:rgba(255,255,255,0.8);">{{ site.data.certifications | size }} certificaciones</span>
-          <span style="font-size:13px; color:rgba(255,255,255,0.4);"> en 4 categorías</span>
+          <span style="font-size:13px; color:rgba(255,255,255,0.64);"> en 4 categorías</span>
         </div>
         <a href="{{ '/certificaciones/' | relative_url }}" style="display:inline-flex; align-items:center; gap:6px; padding:8px 18px; border-radius:8px; background:linear-gradient(135deg, #10B981, #14EBA3); color:#04140E; font-size:13px; font-weight:600; text-decoration:none; transition:opacity 0.2s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
           Ver todas
@@ -355,7 +355,7 @@ layout: base
 
         <!-- Category header -->
         <div style="{% unless forloop.first %}margin-top:32px;{% endunless %}margin-bottom:16px;">
-          <p style="font-size:13px; font-weight:700; color:rgba(20,235,163,0.5); text-transform:uppercase; letter-spacing:2px;">{{ skill.category }}</p>
+          <p style="font-size:13px; font-weight:700; color:rgba(52,211,153,0.9); text-transform:uppercase; letter-spacing:2px;">{{ skill.category }}</p>
         </div>
 
         <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:12px;">
@@ -414,7 +414,7 @@ layout: base
 
     <!-- Idiomas -->
     <div style="margin-top:32px; margin-bottom:16px;">
-      <p style="font-size:13px; font-weight:700; color:rgba(20,235,163,0.5); text-transform:uppercase; letter-spacing:2px;">Idiomas</p>
+      <p style="font-size:13px; font-weight:700; color:rgba(52,211,153,0.9); text-transform:uppercase; letter-spacing:2px;">Idiomas</p>
     </div>
 
     <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:12px;">
@@ -430,7 +430,7 @@ layout: base
         </div>
         <div>
           <p style="font-size:15px; font-weight:700; color:rgba(255,255,255,0.95);">{{ lang.name }}</p>
-          <p style="font-size:12px; color:rgba(255,255,255,0.45); margin-top:2px;">{{ lang.level }}</p>
+          <p style="font-size:12px; color:rgba(255,255,255,0.64); margin-top:2px;">{{ lang.level }}</p>
         </div>
       </div>
       {% endfor %}
@@ -443,7 +443,7 @@ layout: base
 
     <!-- Docencia — Carrusel -->
     <div style="margin-bottom:40px;">
-      <p style="font-size:13px; font-weight:700; color:rgba(20,235,163,0.5); text-transform:uppercase; letter-spacing:2px; margin-bottom:20px;">Docencia</p>
+      <p style="font-size:13px; font-weight:700; color:rgba(52,211,153,0.9); text-transform:uppercase; letter-spacing:2px; margin-bottom:20px;">Docencia</p>
 
       <div x-data="teachingCarousel()" x-init="startAutoplay()" style="position:relative;">
 
@@ -470,7 +470,7 @@ layout: base
               <!-- Institution + year -->
               <div style="margin-top:12px;">
                 <p style="font-size:12px; color:rgba(20,235,163,0.6); font-weight:500;">{{ course.institution }}</p>
-                <p style="font-size:11px; color:rgba(255,255,255,0.35); margin-top:3px;">{{ course.year }}</p>
+                <p style="font-size:11px; color:rgba(255,255,255,0.64); margin-top:3px;">{{ course.year }}</p>
               </div>
 
               <!-- Certificate link -->
@@ -520,18 +520,18 @@ layout: base
         <h4 style="font-size:16px; font-weight:700; color:rgba(255,255,255,0.95); margin-bottom:4px;">{{ event.name }}</h4>
         <!-- Organizer -->
         {% if event.organizer != "" %}
-        <div style="font-size:13px; color:rgba(255,255,255,0.55); margin-bottom:10px; display:flex; align-items:center; gap:4px;">
+        <div style="font-size:13px; color:rgba(255,255,255,0.72); margin-bottom:10px; display:flex; align-items:center; gap:4px;">
           <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
           {{ event.organizer }}
         </div>
         {% endif %}
         <!-- Date -->
-        <div style="display:flex; align-items:center; gap:4px; font-size:13px; color:rgba(255,255,255,0.45);">
+        <div style="display:flex; align-items:center; gap:4px; font-size:13px; color:rgba(255,255,255,0.64);">
           <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
           {{ event.date }}
         </div>
         <!-- Location -->
-        <div style="font-size:13px; color:rgba(255,255,255,0.45); margin-top:4px; display:flex; align-items:center; gap:4px;">
+        <div style="font-size:13px; color:rgba(255,255,255,0.64); margin-top:4px; display:flex; align-items:center; gap:4px;">
           <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           {{ event.location }}
         </div>
@@ -553,7 +553,7 @@ layout: base
       <div style="position:absolute; top:0; left:0; right:0; padding:16px 20px; display:flex; align-items:center; justify-content:space-between; z-index:10;">
         <span id="gallery-title" style="font-size:14px; font-weight:600; color:rgba(255,255,255,0.8);"></span>
         <div style="display:flex; align-items:center; gap:8px;">
-          <span id="gallery-counter" style="font-size:13px; color:rgba(255,255,255,0.5);"></span>
+          <span id="gallery-counter" style="font-size:13px; color:rgba(255,255,255,0.72);"></span>
           <button onclick="closeLightbox()" style="width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,0.1); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center;" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">
             <svg width="20" height="20" fill="none" stroke="white" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
@@ -591,7 +591,7 @@ layout: base
           <!-- Dot -->
           <div style="position:absolute; left:-22px; top:4px; width:12px; height:12px; border-radius:50%; background:{% if forloop.first %}rgba(20,235,163,0.8){% else %}rgba(20,235,163,0.4){% endif %}; border:2px solid rgba(0,20,40,1); z-index:2;"></div>
           <div style="font-size:15px; font-weight:600; color:rgba(255,255,255,0.9);">{{ pos.role }}</div>
-          <div style="font-size:13px; color:rgba(255,255,255,0.4); margin-top:2px;">{{ pos.start }} – {{ pos.end }}</div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.64); margin-top:2px;">{{ pos.start }} – {{ pos.end }}</div>
         </div>
         {% endfor %}
       </div>
@@ -620,7 +620,7 @@ layout: base
           {% if pos.description %}
           <div style="font-size:13px; color:rgba(20,235,163,0.7); margin-top:2px;">{{ pos.description }}</div>
           {% endif %}
-          <div style="font-size:13px; color:rgba(255,255,255,0.4); margin-top:2px;">{{ pos.start }} – {{ pos.end }}</div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.64); margin-top:2px;">{{ pos.start }} – {{ pos.end }}</div>
           {% if pos.attachment != "" %}
           <a href="{{ pos.attachment | relative_url }}" target="_blank" style="font-size:12px; color:rgba(20,235,163,0.7); text-decoration:none; margin-top:6px; display:inline-flex; align-items:center; gap:4px;" onmouseover="this.style.color='rgba(20,235,163,1)'" onmouseout="this.style.color='rgba(20,235,163,0.7)'">
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
@@ -654,7 +654,7 @@ layout: base
             <svg width="14" height="14" fill="rgba(234,179,8,0.9)" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           </div>
           <div style="font-size:15px; font-weight:600; color:rgba(255,255,255,0.9);">{{ item.title }}</div>
-          <div style="font-size:13px; color:rgba(255,255,255,0.4); margin-top:2px;">{{ item.date }}</div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.64); margin-top:2px;">{{ item.date }}</div>
           {% if item.attachment != "" %}
           <a href="{{ item.attachment | relative_url }}" target="_blank" style="font-size:12px; color:rgba(234,179,8,0.7); text-decoration:none; margin-top:6px; display:inline-flex; align-items:center; gap:4px;" onmouseover="this.style.color='rgba(234,179,8,1)'" onmouseout="this.style.color='rgba(234,179,8,0.7)'">
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>

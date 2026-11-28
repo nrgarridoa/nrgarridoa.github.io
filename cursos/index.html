@@ -112,7 +112,7 @@ permalink: /cursos/
   {% if items.size == 0 %}
     <p class="text-white/60">Pronto habrá cursos disponibles.</p>
   {% else %}
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))]">
       {% for course in items %}
         <div x-show="show({{ forloop.index0 }})" x-transition>
           {% include components/course-card.html item=course %}
