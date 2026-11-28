@@ -147,25 +147,30 @@ def pbi_panel(size):
         d.text((x + 12, 46), val, font=F('segoeuib.ttf', 24), fill=(255, 255, 255))
         d.text((x + 12, 78), dl, font=F('segoeuib.ttf', 13), fill=(110, 231, 183) if up else (248, 135, 120))
     d.text((18, 112), 'Producción mensual vs. meta (kt)', font=F('segoeui.ttf', 13), fill=(190, 230, 215))
-    fig = _fig((w - 32, 125)); ax = fig.add_axes([.07, .17, .9, .74]); _style_ax(ax)
+    fig = _fig((w - 32, 108)); ax = fig.add_axes([.07, .17, .9, .74]); _style_ax(ax)
     m = np.arange(12); prod = 150 + 34 * np.sin(m / 2.0) + rng.normal(0, 6, 12); meta = 158
     ax.bar(m, prod, color=[AMBER if v >= meta else GREEN for v in prod], width=.62, zorder=3)
     ax.axhline(meta, color='white', lw=1.3, ls='--', alpha=.75, zorder=4)
     ax.set_xticks(m); ax.set_xticklabels(list('ENFMAMJJASON')); ax.set_yticks([0, 160])
     img.alpha_composite(_png(fig), (16, 130))
-    d.text((18, 262), 'Curva tonelaje-ley', font=F('segoeui.ttf', 13), fill=(190, 230, 215))
-    d.text((w - 150, 262), '■ Tonelaje', font=F('segoeui.ttf', 12), fill=(52, 211, 153)); d.text((w - 76, 262), '● Ley', font=F('segoeui.ttf', 12), fill=(251, 191, 36))
-    fig = _fig((w - 32, 165)); ax = fig.add_axes([.09, .16, .80, .76]); _style_ax(ax); ax.grid(False)
-    cut = np.linspace(0.2, 1.2, 11)
-    ton = 100 * np.exp(-((cut - 0.2) / 0.62) ** 1.5)
-    ley = cut + 0.30 + 0.12 * (cut - 0.2)
-    ax.bar(cut, ton, width=.075, color=GREEN, alpha=.9, zorder=3)
-    ax.set_xticks([0.2, 0.7, 1.2]); ax.set_xticklabels(['0,2', '0,7', '1,2']); ax.set_yticks([0, 50, 100]); ax.set_ylim(0, 108)
+    d.text((18, 240), 'Plan de minado · tonelaje y flota de camiones', font=F('segoeui.ttf', 13), fill=(190, 230, 215))
+    lx = 18
+    for lab, col in (('Tons (Mt)', (52, 211, 153)), ('% Espera', (248, 113, 113)), ('% Cobertura pala', (251, 191, 36)), ('% Cola', (196, 181, 253))):
+        d.rectangle([lx, 263, lx + 10, 273], fill=col); d.text((lx + 15, 259), lab, font=F('segoeui.ttf', 12), fill=(215, 240, 230))
+        lx += 15 + int(d.textlength(lab, font=F('segoeui.ttf', 12))) + 14
+    fig = _fig((w - 32, 148)); ax = fig.add_axes([.10, .20, .79, .74]); _style_ax(ax); ax.grid(False)
+    x = np.arange(1, 51)
+    tons = 4.45 / (1 + np.exp(-(x - 17) / 6.5)); tons = tons / tons[-1] * 4.45
+    cob = np.clip(1 / (1 + np.exp(-(x - 14) / 7)) * 1.04 + 0.01 * (x < 10), 0, 1); cob = np.maximum.accumulate(cob)
+    esp = np.clip(1 - 1 / (1 + np.exp(-(x - 18) / 6.0)) * 1.06, 0, .97)
+    cola = np.clip((x - 10) / 40, 0, 1) * .41 * (x > 10)
+    ax.bar(x, tons, width=.7, color=GREEN, alpha=.85, zorder=2); ax.set_ylim(0, 5); ax.set_yticks([0, 2.5, 5]); ax.set_yticklabels(['0', '2,5', '5'])
+    ax.set_xticks([1, 10, 20, 30, 40, 50]); ax.set_xlabel('Camiones', color=(.76, .9, .86), fontsize=8, labelpad=2)
     ax2 = ax.twinx(); ax2.patch.set_alpha(0)
     for sp in ax2.spines.values(): sp.set_visible(False)
-    ax2.plot(cut, ley, color=AMBER, lw=2.6, marker='o', ms=4.5, zorder=5); ax2.set_ylim(0.2, 1.9)
-    ax2.tick_params(colors=(.98, .85, .45), labelsize=8, length=0); ax2.set_yticks([0.5, 1.0, 1.5])
-    img.alpha_composite(_png(fig), (16, 278))
+    ax2.plot(x, esp, color=RED, lw=2.4, zorder=5); ax2.plot(x, cob, color=AMBER, lw=2.4, zorder=5); ax2.plot(x, cola, color='#C4B5FD', lw=2.4, zorder=5)
+    ax2.set_ylim(0, 1); ax2.set_yticks([0, .5, 1]); ax2.set_yticklabels(['0 %', '50 %', '100 %']); ax2.tick_params(colors=(.76, .9, .86), labelsize=8, length=0)
+    img.alpha_composite(_png(fig), (16, 274))
     return img
 
 
