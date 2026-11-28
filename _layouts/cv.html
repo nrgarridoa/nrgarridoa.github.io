@@ -16,7 +16,7 @@ layout: base
   <!-- ═══════════════════ HERO ═══════════════════ -->
   <section class="relative rounded-2xl bg-gradient-to-br from-white/[0.07] to-white/[0.02] border border-white/10 p-8 md:p-10 overflow-hidden">
     <!-- Decorative accent -->
-    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent via-accent2 to-cyan-400"></div>
+    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent via-accent2 to-emerald-200"></div>
 
     <div class="flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
       <!-- Avatar -->
@@ -57,9 +57,9 @@ layout: base
           <div class="no-print flex gap-2 ml-auto" style="margin-left:auto;">
             {% if site.author.cv_url %}
             <a href="{{ site.author.cv_url | relative_url }}" target="_blank" rel="noopener"
-               style="display:inline-flex; align-items:center; gap:6px; padding:6px 16px; border-radius:8px; font-size:13px; font-weight:600; color:white; background:linear-gradient(135deg, #0068FF, #00D2FF); text-decoration:none; transition:all 0.2s; box-shadow:0 2px 8px rgba(0,194,255,0.25);"
-               onmouseover="this.style.boxShadow='0 4px 16px rgba(0,194,255,0.4)'"
-               onmouseout="this.style.boxShadow='0 2px 8px rgba(0,194,255,0.25)'">
+               style="display:inline-flex; align-items:center; gap:6px; padding:6px 16px; border-radius:8px; font-size:13px; font-weight:600; color:#04140E; background:linear-gradient(135deg, #10B981, #34D399); text-decoration:none; transition:all 0.2s; box-shadow:0 2px 8px rgba(52,211,153,0.25);"
+               onmouseover="this.style.boxShadow='0 4px 16px rgba(52,211,153,0.4)'"
+               onmouseout="this.style.boxShadow='0 2px 8px rgba(52,211,153,0.25)'">
               <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
               Descargar PDF
             </a>
@@ -107,7 +107,7 @@ layout: base
 
     <!-- Summary -->
     <div style="margin-top:32px; color:rgba(255,255,255,0.65); line-height:1.75; font-size:15px;">
-      <p>Ingeniero de Minas egresado en primer puesto con perfil híbrido en <strong style="color:rgba(0,194,255,0.9); font-weight:600;">analítica de datos</strong>, <strong style="color:rgba(0,194,255,0.9); font-weight:600;">automatización de procesos</strong> y <strong style="color:rgba(0,194,255,0.9); font-weight:600;">gestión de operaciones mineras</strong>. Especializado en transformar datos operativos, topográficos y productivos en herramientas de decisión mediante <strong style="color:white; font-weight:600;">Power BI, Python y Machine Learning</strong>. Experiencia en minería a cielo abierto y subterránea, supervisión de topografía, operaciones con drones/LiDAR, conciliación de voladuras y control de KPIs. Líder de equipos multidisciplinarios con background adicional en <strong style="color:rgba(0,194,255,0.9); font-weight:600;">gestión de proyectos ágiles</strong> y docencia técnica universitaria.</p>
+      <p>Ingeniero de Minas egresado en primer puesto con perfil híbrido en <strong style="color:rgba(52,211,153,0.9); font-weight:600;">analítica de datos</strong>, <strong style="color:rgba(52,211,153,0.9); font-weight:600;">automatización de procesos</strong> y <strong style="color:rgba(52,211,153,0.9); font-weight:600;">gestión de operaciones mineras</strong>. Especializado en transformar datos operativos, topográficos y productivos en herramientas de decisión mediante <strong style="color:white; font-weight:600;">Power BI, Python y Machine Learning</strong>. Experiencia en minería a cielo abierto y subterránea, supervisión de topografía, operaciones con drones/LiDAR, conciliación de voladuras y control de KPIs. Líder de equipos multidisciplinarios con background adicional en <strong style="color:rgba(52,211,153,0.9); font-weight:600;">gestión de proyectos ágiles</strong> y docencia técnica universitaria.</p>
     </div>
   </section>
 
@@ -135,11 +135,11 @@ layout: base
       <div style="display:flex; gap:14px;">
 
         <!-- Logo box -->
-        <div style="width:48px; height:48px; border-radius:6px; background:rgba(0,100,255,0.05); border:1px solid rgba(0,150,255,0.15); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+        <div style="width:48px; height:48px; border-radius:6px; background:rgba(20,235,163,0.05); border:1px solid rgba(20,235,163,0.15); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
           {% if company.logo != "" %}
           <img src="{{ company.logo | relative_url }}" alt="{{ company.company }}" style="width:40px; height:40px; object-fit:contain;" />
           {% else %}
-          <span style="font-size:18px; font-weight:700; color:rgba(0,150,255,0.4);">{{ company.company | slice: 0 }}</span>
+          <span style="font-size:18px; font-weight:700; color:rgba(20,235,163,0.4);">{{ company.company | slice: 0 }}</span>
           {% endif %}
         </div>
 
@@ -162,26 +162,26 @@ layout: base
 
             {% if pos.responsibilities.size > 0 %}
             <div style="margin-top:14px;">
-              <p style="font-size:10px; font-weight:700; color:rgba(0,180,255,0.5); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px;">Encargado de:</p>
+              <p style="font-size:10px; font-weight:700; color:rgba(20,235,163,0.5); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px;">Encargado de:</p>
               {% for r in pos.responsibilities %}
-              <p style="font-size:13px; color:rgba(255,255,255,0.5); line-height:1.75; padding-left:14px; text-indent:-14px;"><span style="color:rgba(0,180,255,0.5);">•</span> {{ r }}</p>
+              <p style="font-size:13px; color:rgba(255,255,255,0.5); line-height:1.75; padding-left:14px; text-indent:-14px;"><span style="color:rgba(20,235,163,0.5);">•</span> {{ r }}</p>
               {% endfor %}
             </div>
             {% endif %}
 
             {% if pos.achievements.size > 0 %}
             <div style="margin-top:14px;">
-              <p style="font-size:10px; font-weight:700; color:rgba(0,180,255,0.5); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px;">Logros:</p>
+              <p style="font-size:10px; font-weight:700; color:rgba(20,235,163,0.5); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px;">Logros:</p>
               {% for a in pos.achievements %}
-              <p style="font-size:13px; color:rgba(255,255,255,0.5); line-height:1.75; padding-left:14px; text-indent:-14px;"><span style="color:rgba(0,180,255,0.5);">•</span> {{ a }}</p>
+              <p style="font-size:13px; color:rgba(255,255,255,0.5); line-height:1.75; padding-left:14px; text-indent:-14px;"><span style="color:rgba(20,235,163,0.5);">•</span> {{ a }}</p>
               {% endfor %}
             </div>
             {% endif %}
 
             {% if pos.attachment != "" %}
-            <a href="{{ pos.attachment | relative_url }}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; margin-top:14px; padding:10px 16px; border-radius:8px; background:rgba(0,150,255,0.04); border:1px solid rgba(0,150,255,0.15); text-decoration:none;">
-              <svg width="20" height="24" fill="none" stroke="rgba(0,180,255,0.5)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              <span style="font-size:12px; color:rgba(0,180,255,0.6);">Documento adjunto</span>
+            <a href="{{ pos.attachment | relative_url }}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; margin-top:14px; padding:10px 16px; border-radius:8px; background:rgba(20,235,163,0.04); border:1px solid rgba(20,235,163,0.15); text-decoration:none;">
+              <svg width="20" height="24" fill="none" stroke="rgba(20,235,163,0.5)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span style="font-size:12px; color:rgba(20,235,163,0.6);">Documento adjunto</span>
             </a>
             {% endif %}
           </div>
@@ -200,13 +200,13 @@ layout: base
           <div x-show="open" x-transition style="margin-top:20px; position:relative; padding-left:28px;">
 
             <!-- Continuous vertical line (behind dots) -->
-            <div style="position:absolute; left:5px; top:6px; bottom:6px; width:2px; background:rgba(0,180,255,0.25); border-radius:1px; z-index:0;"></div>
+            <div style="position:absolute; left:5px; top:6px; bottom:6px; width:2px; background:rgba(20,235,163,0.25); border-radius:1px; z-index:0;"></div>
 
             {% for position in company.positions %}
             <div style="position:relative; {% unless forloop.last %}margin-bottom:28px;{% endunless %}">
 
               <!-- Filled dot (on top of line) -->
-              <div style="position:absolute; left:-28px; top:4px; width:12px; height:12px; border-radius:50%; background:rgba(0,150,255,0.6); border:2px solid rgba(0,180,255,0.8); z-index:2;"></div>
+              <div style="position:absolute; left:-28px; top:4px; width:12px; height:12px; border-radius:50%; background:rgba(20,235,163,0.6); border:2px solid rgba(20,235,163,0.8); z-index:2;"></div>
 
               <!-- Position content -->
               <p style="font-size:14px; font-weight:600; color:rgba(255,255,255,0.95); line-height:1.3;">{{ position.title }}</p>
@@ -218,26 +218,26 @@ layout: base
 
               {% if position.responsibilities.size > 0 %}
               <div style="margin-top:14px;">
-                <p style="font-size:10px; font-weight:700; color:rgba(0,180,255,0.5); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px;">Encargado de:</p>
+                <p style="font-size:10px; font-weight:700; color:rgba(20,235,163,0.5); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px;">Encargado de:</p>
                 {% for r in position.responsibilities %}
-                <p style="font-size:13px; color:rgba(255,255,255,0.5); line-height:1.75; padding-left:14px; text-indent:-14px;"><span style="color:rgba(0,180,255,0.5);">•</span> {{ r }}</p>
+                <p style="font-size:13px; color:rgba(255,255,255,0.5); line-height:1.75; padding-left:14px; text-indent:-14px;"><span style="color:rgba(20,235,163,0.5);">•</span> {{ r }}</p>
                 {% endfor %}
               </div>
               {% endif %}
 
               {% if position.achievements.size > 0 %}
               <div style="margin-top:14px;">
-                <p style="font-size:10px; font-weight:700; color:rgba(0,180,255,0.5); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px;">Logros:</p>
+                <p style="font-size:10px; font-weight:700; color:rgba(20,235,163,0.5); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px;">Logros:</p>
                 {% for a in position.achievements %}
-                <p style="font-size:13px; color:rgba(255,255,255,0.5); line-height:1.75; padding-left:14px; text-indent:-14px;"><span style="color:rgba(0,180,255,0.5);">•</span> {{ a }}</p>
+                <p style="font-size:13px; color:rgba(255,255,255,0.5); line-height:1.75; padding-left:14px; text-indent:-14px;"><span style="color:rgba(20,235,163,0.5);">•</span> {{ a }}</p>
                 {% endfor %}
               </div>
               {% endif %}
 
               {% if position.attachment != "" %}
-              <a href="{{ position.attachment | relative_url }}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; margin-top:14px; padding:10px 16px; border-radius:8px; background:rgba(0,150,255,0.04); border:1px solid rgba(0,150,255,0.15); text-decoration:none;">
-                <svg width="20" height="24" fill="none" stroke="rgba(0,180,255,0.5)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                <span style="font-size:12px; color:rgba(0,180,255,0.6);">Documento adjunto</span>
+              <a href="{{ position.attachment | relative_url }}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; margin-top:14px; padding:10px 16px; border-radius:8px; background:rgba(20,235,163,0.04); border:1px solid rgba(20,235,163,0.15); text-decoration:none;">
+                <svg width="20" height="24" fill="none" stroke="rgba(20,235,163,0.5)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span style="font-size:12px; color:rgba(20,235,163,0.6);">Documento adjunto</span>
               </a>
               {% endif %}
             </div>
@@ -257,20 +257,20 @@ layout: base
 
     <!-- Educación formal -->
     <div style="margin-bottom:40px;">
-      <p style="font-size:13px; font-weight:700; color:rgba(0,180,255,0.5); text-transform:uppercase; letter-spacing:2px; margin-bottom:20px;">Educación formal</p>
+      <p style="font-size:13px; font-weight:700; color:rgba(20,235,163,0.5); text-transform:uppercase; letter-spacing:2px; margin-bottom:20px;">Educación formal</p>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
         {% for edu in site.data.cv.education %}
-        <div style="position:relative; padding:28px 24px; border-radius:16px; background:linear-gradient(135deg, rgba(0,100,255,0.08) 0%, rgba(0,180,255,0.03) 100%); border:1px solid rgba(0,150,255,0.15); overflow:hidden;">
+        <div style="position:relative; padding:28px 24px; border-radius:16px; background:linear-gradient(135deg, rgba(20,235,163,0.08) 0%, rgba(20,235,163,0.03) 100%); border:1px solid rgba(20,235,163,0.15); overflow:hidden;">
           <!-- Accent top line -->
-          <div style="position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, rgba(0,104,255,0.8), rgba(0,210,255,0.6));"></div>
+          <div style="position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, rgba(16,185,129,0.8), rgba(20,235,163,0.6));"></div>
 
           <!-- Institution logo or graduation cap fallback -->
           <div style="width:48px; height:48px; border-radius:12px; background:white; border:1px solid rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; margin-bottom:16px; overflow:hidden;">
             {% if edu.logo %}
             <img src="{{ edu.logo | relative_url }}" alt="{{ edu.institution }}" style="width:40px; height:40px; object-fit:contain;" />
             {% else %}
-            <svg width="22" height="22" fill="none" stroke="rgba(0,180,255,0.7)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zM12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zM12 14v7"/></svg>
+            <svg width="22" height="22" fill="none" stroke="rgba(20,235,163,0.7)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zM12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zM12 14v7"/></svg>
             {% endif %}
           </div>
 
@@ -278,7 +278,7 @@ layout: base
           <p style="font-size:16px; font-weight:700; color:rgba(255,255,255,0.95); line-height:1.3;">{{ edu.institution }}</p>
 
           <!-- Degree -->
-          <p style="font-size:14px; color:rgba(0,180,255,0.7); margin-top:6px; font-weight:500;">{{ edu.degree }} · {{ edu.level }}</p>
+          <p style="font-size:14px; color:rgba(20,235,163,0.7); margin-top:6px; font-weight:500;">{{ edu.degree }} · {{ edu.level }}</p>
 
           <!-- Achievement -->
           {% if edu.achievement != "" %}
@@ -302,7 +302,7 @@ layout: base
 
     <!-- Certificaciones y cursos — resumen -->
     <div style="margin-top:10px;">
-      <p style="font-size:13px; font-weight:700; color:rgba(0,180,255,0.5); text-transform:uppercase; letter-spacing:2px; margin-bottom:20px;">Certificaciones y cursos</p>
+      <p style="font-size:13px; font-weight:700; color:rgba(20,235,163,0.5); text-transform:uppercase; letter-spacing:2px; margin-bottom:20px;">Certificaciones y cursos</p>
 
       <!-- Category counters -->
       <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:12px;">
@@ -310,32 +310,32 @@ layout: base
         {% assign cat_icons = "chart-bar,code,clipboard-list,cube" | split: "," %}
         {% for cat in categories %}
         {% assign count = 0 %}{% for c in site.data.certifications %}{% if c.category == cat %}{% assign count = count | plus: 1 %}{% endif %}{% endfor %}
-        <div style="text-align:center; padding:20px 12px; border-radius:12px; background:linear-gradient(135deg, rgba(0,100,255,0.06) 0%, rgba(0,180,255,0.02) 100%); border:1px solid rgba(0,150,255,0.12);">
+        <div style="text-align:center; padding:20px 12px; border-radius:12px; background:linear-gradient(135deg, rgba(20,235,163,0.06) 0%, rgba(20,235,163,0.02) 100%); border:1px solid rgba(20,235,163,0.12);">
           <!-- Icon -->
-          <div style="width:40px; height:40px; border-radius:10px; background:rgba(0,150,255,0.08); border:1px solid rgba(0,150,255,0.15); display:flex; align-items:center; justify-content:center; margin:0 auto 10px;">
+          <div style="width:40px; height:40px; border-radius:10px; background:rgba(20,235,163,0.08); border:1px solid rgba(20,235,163,0.15); display:flex; align-items:center; justify-content:center; margin:0 auto 10px;">
             {% if forloop.index == 1 %}
-            <svg width="18" height="18" fill="none" stroke="rgba(0,180,255,0.6)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            <svg width="18" height="18" fill="none" stroke="rgba(20,235,163,0.6)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
             {% elsif forloop.index == 2 %}
-            <svg width="18" height="18" fill="none" stroke="rgba(0,180,255,0.6)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            <svg width="18" height="18" fill="none" stroke="rgba(20,235,163,0.6)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
             {% elsif forloop.index == 3 %}
-            <svg width="18" height="18" fill="none" stroke="rgba(0,180,255,0.6)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+            <svg width="18" height="18" fill="none" stroke="rgba(20,235,163,0.6)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
             {% else %}
-            <svg width="18" height="18" fill="none" stroke="rgba(0,180,255,0.6)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            <svg width="18" height="18" fill="none" stroke="rgba(20,235,163,0.6)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
             {% endif %}
           </div>
-          <div style="font-size:28px; font-weight:800; background:linear-gradient(135deg, #0068ff, #00d2ff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1;">{{ count }}</div>
+          <div style="font-size:28px; font-weight:800; background:linear-gradient(135deg, #10B981, #34D399); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1;">{{ count }}</div>
           <div style="font-size:11px; color:rgba(255,255,255,0.45); margin-top:6px; font-weight:500;">{{ cat }}</div>
         </div>
         {% endfor %}
       </div>
 
       <!-- Total + CTA -->
-      <div style="margin-top:20px; display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-radius:12px; background:rgba(0,100,255,0.04); border:1px solid rgba(0,150,255,0.1);">
+      <div style="margin-top:20px; display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-radius:12px; background:rgba(20,235,163,0.04); border:1px solid rgba(20,235,163,0.1);">
         <div>
           <span style="font-size:14px; font-weight:600; color:rgba(255,255,255,0.8);">{{ site.data.certifications | size }} certificaciones</span>
           <span style="font-size:13px; color:rgba(255,255,255,0.4);"> en 4 categorías</span>
         </div>
-        <a href="{{ '/certificaciones/' | relative_url }}" style="display:inline-flex; align-items:center; gap:6px; padding:8px 18px; border-radius:8px; background:linear-gradient(135deg, #0068ff, #0090ff); color:white; font-size:13px; font-weight:600; text-decoration:none; transition:opacity 0.2s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+        <a href="{{ '/certificaciones/' | relative_url }}" style="display:inline-flex; align-items:center; gap:6px; padding:8px 18px; border-radius:8px; background:linear-gradient(135deg, #10B981, #14EBA3); color:#04140E; font-size:13px; font-weight:600; text-decoration:none; transition:opacity 0.2s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
           Ver todas
           <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </a>
@@ -355,7 +355,7 @@ layout: base
 
         <!-- Category header -->
         <div style="{% unless forloop.first %}margin-top:32px;{% endunless %}margin-bottom:16px;">
-          <p style="font-size:13px; font-weight:700; color:rgba(0,180,255,0.5); text-transform:uppercase; letter-spacing:2px;">{{ skill.category }}</p>
+          <p style="font-size:13px; font-weight:700; color:rgba(20,235,163,0.5); text-transform:uppercase; letter-spacing:2px;">{{ skill.category }}</p>
         </div>
 
         <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:12px;">
@@ -378,7 +378,7 @@ layout: base
       {% endfor %}
       {% assign total_evidence = proj_count | plus: art_count %}
 
-      <div style="padding:20px; border-radius:12px; background:linear-gradient(135deg, rgba(0,100,255,0.06) 0%, rgba(0,180,255,0.02) 100%); border:1px solid rgba(0,150,255,0.12); transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(0,150,255,0.3)'" onmouseout="this.style.borderColor='rgba(0,150,255,0.12)'">
+      <div style="padding:20px; border-radius:12px; background:linear-gradient(135deg, rgba(20,235,163,0.06) 0%, rgba(20,235,163,0.02) 100%); border:1px solid rgba(20,235,163,0.12); transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(20,235,163,0.3)'" onmouseout="this.style.borderColor='rgba(20,235,163,0.12)'">
 
         <!-- Icon + Skill name -->
         <div style="display:flex; align-items:center; gap:12px;">
@@ -392,15 +392,15 @@ layout: base
         {% if total_evidence > 0 %}
         <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px;">
           {% if proj_count > 0 %}
-          <a href="{{ '/projects/' | relative_url }}?tag={{ skill.tag | url_encode }}" style="display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:6px; background:rgba(0,150,255,0.08); border:1px solid rgba(0,150,255,0.15); text-decoration:none; transition:background 0.2s;" onmouseover="this.style.background='rgba(0,150,255,0.15)'" onmouseout="this.style.background='rgba(0,150,255,0.08)'">
-            <svg width="12" height="12" fill="none" stroke="rgba(0,180,255,0.7)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-            <span style="font-size:11px; font-weight:600; color:rgba(0,180,255,0.8);">{{ proj_count }} proyecto{% if proj_count > 1 %}s{% endif %}</span>
+          <a href="{{ '/projects/' | relative_url }}?tag={{ skill.tag | url_encode }}" style="display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:6px; background:rgba(20,235,163,0.08); border:1px solid rgba(20,235,163,0.15); text-decoration:none; transition:background 0.2s;" onmouseover="this.style.background='rgba(20,235,163,0.15)'" onmouseout="this.style.background='rgba(20,235,163,0.08)'">
+            <svg width="12" height="12" fill="none" stroke="rgba(20,235,163,0.7)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            <span style="font-size:11px; font-weight:600; color:rgba(20,235,163,0.8);">{{ proj_count }} proyecto{% if proj_count > 1 %}s{% endif %}</span>
           </a>
           {% endif %}
           {% if art_count > 0 %}
-          <a href="{{ '/articles/' | relative_url }}?tag={{ skill.tag | url_encode }}" style="display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:6px; background:rgba(0,150,255,0.08); border:1px solid rgba(0,150,255,0.15); text-decoration:none; transition:background 0.2s;" onmouseover="this.style.background='rgba(0,150,255,0.15)'" onmouseout="this.style.background='rgba(0,150,255,0.08)'">
-            <svg width="12" height="12" fill="none" stroke="rgba(0,180,255,0.7)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            <span style="font-size:11px; font-weight:600; color:rgba(0,180,255,0.8);">{{ art_count }} artículo{% if art_count > 1 %}s{% endif %}</span>
+          <a href="{{ '/articles/' | relative_url }}?tag={{ skill.tag | url_encode }}" style="display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:6px; background:rgba(20,235,163,0.08); border:1px solid rgba(20,235,163,0.15); text-decoration:none; transition:background 0.2s;" onmouseover="this.style.background='rgba(20,235,163,0.15)'" onmouseout="this.style.background='rgba(20,235,163,0.08)'">
+            <svg width="12" height="12" fill="none" stroke="rgba(20,235,163,0.7)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span style="font-size:11px; font-weight:600; color:rgba(20,235,163,0.8);">{{ art_count }} artículo{% if art_count > 1 %}s{% endif %}</span>
           </a>
           {% endif %}
         </div>
@@ -414,14 +414,14 @@ layout: base
 
     <!-- Idiomas -->
     <div style="margin-top:32px; margin-bottom:16px;">
-      <p style="font-size:13px; font-weight:700; color:rgba(0,180,255,0.5); text-transform:uppercase; letter-spacing:2px;">Idiomas</p>
+      <p style="font-size:13px; font-weight:700; color:rgba(20,235,163,0.5); text-transform:uppercase; letter-spacing:2px;">Idiomas</p>
     </div>
 
     <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:12px;">
       {% for lang in site.data.cv.skills.languages %}
-      <div style="padding:20px; border-radius:12px; background:linear-gradient(135deg, rgba(0,100,255,0.06) 0%, rgba(0,180,255,0.02) 100%); border:1px solid rgba(0,150,255,0.12); display:flex; align-items:center; gap:14px;">
+      <div style="padding:20px; border-radius:12px; background:linear-gradient(135deg, rgba(20,235,163,0.06) 0%, rgba(20,235,163,0.02) 100%); border:1px solid rgba(20,235,163,0.12); display:flex; align-items:center; gap:14px;">
         <!-- Flag circle -->
-        <div style="width:40px; height:40px; border-radius:50%; background:rgba(0,150,255,0.08); border:1px solid rgba(0,150,255,0.15); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+        <div style="width:40px; height:40px; border-radius:50%; background:rgba(20,235,163,0.08); border:1px solid rgba(20,235,163,0.15); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
           {% if lang.name == "Español" %}
           <span style="font-size:18px;">🇵🇪</span>
           {% elsif lang.name == "Inglés" %}
@@ -443,7 +443,7 @@ layout: base
 
     <!-- Docencia — Carrusel -->
     <div style="margin-bottom:40px;">
-      <p style="font-size:13px; font-weight:700; color:rgba(0,180,255,0.5); text-transform:uppercase; letter-spacing:2px; margin-bottom:20px;">Docencia</p>
+      <p style="font-size:13px; font-weight:700; color:rgba(20,235,163,0.5); text-transform:uppercase; letter-spacing:2px; margin-bottom:20px;">Docencia</p>
 
       <div x-data="teachingCarousel()" x-init="startAutoplay()" style="position:relative;">
 
@@ -451,7 +451,7 @@ layout: base
         <div style="overflow:hidden; border-radius:12px;">
           <div x-ref="track" style="display:flex; gap:16px; transition:transform 0.5s ease; padding:4px 0;">
             {% for course in site.data.cv.teaching %}
-            <div style="min-width:280px; max-width:280px; padding:24px; border-radius:12px; background:linear-gradient(135deg, rgba(0,100,255,0.08) 0%, rgba(0,180,255,0.03) 100%); border:1px solid rgba(0,150,255,0.15); flex-shrink:0; display:flex; flex-direction:column;">
+            <div style="min-width:280px; max-width:280px; padding:24px; border-radius:12px; background:linear-gradient(135deg, rgba(20,235,163,0.08) 0%, rgba(20,235,163,0.03) 100%); border:1px solid rgba(20,235,163,0.15); flex-shrink:0; display:flex; flex-direction:column;">
 
               <!-- Certificate image or placeholder -->
               {% if course.certificate != "" %}
@@ -459,8 +459,8 @@ layout: base
                 <img src="{{ course.certificate | relative_url }}" alt="Certificado" style="width:100%; height:100%; object-fit:cover;" />
               </a>
               {% else %}
-              <div style="width:100%; height:140px; border-radius:8px; background:linear-gradient(135deg, rgba(0,100,255,0.06), rgba(0,180,255,0.02)); border:1px solid rgba(0,150,255,0.1); display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
-                <svg width="32" height="32" fill="none" stroke="rgba(0,180,255,0.25)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l9-5-9-5-9 5 9 5zM12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zM12 14v7"/></svg>
+              <div style="width:100%; height:140px; border-radius:8px; background:linear-gradient(135deg, rgba(20,235,163,0.06), rgba(20,235,163,0.02)); border:1px solid rgba(20,235,163,0.1); display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
+                <svg width="32" height="32" fill="none" stroke="rgba(20,235,163,0.25)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l9-5-9-5-9 5 9 5zM12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zM12 14v7"/></svg>
               </div>
               {% endif %}
 
@@ -469,13 +469,13 @@ layout: base
 
               <!-- Institution + year -->
               <div style="margin-top:12px;">
-                <p style="font-size:12px; color:rgba(0,180,255,0.6); font-weight:500;">{{ course.institution }}</p>
+                <p style="font-size:12px; color:rgba(20,235,163,0.6); font-weight:500;">{{ course.institution }}</p>
                 <p style="font-size:11px; color:rgba(255,255,255,0.35); margin-top:3px;">{{ course.year }}</p>
               </div>
 
               <!-- Certificate link -->
               {% if course.certificate != "" %}
-              <a href="{{ course.certificate | relative_url }}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:6px; margin-top:12px; padding:6px 12px; border-radius:6px; background:rgba(0,150,255,0.08); border:1px solid rgba(0,150,255,0.15); text-decoration:none; font-size:11px; color:rgba(0,180,255,0.7); font-weight:500; transition:background 0.2s;" onmouseover="this.style.background='rgba(0,150,255,0.15)'" onmouseout="this.style.background='rgba(0,150,255,0.08)'">
+              <a href="{{ course.certificate | relative_url }}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:6px; margin-top:12px; padding:6px 12px; border-radius:6px; background:rgba(20,235,163,0.08); border:1px solid rgba(20,235,163,0.15); text-decoration:none; font-size:11px; color:rgba(20,235,163,0.7); font-weight:500; transition:background 0.2s;" onmouseover="this.style.background='rgba(20,235,163,0.15)'" onmouseout="this.style.background='rgba(20,235,163,0.08)'">
                 <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                 Ver certificado
               </a>
@@ -486,35 +486,35 @@ layout: base
         </div>
 
         <!-- Navigation arrows -->
-        <button @click="prev()" style="position:absolute; left:-16px; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%; background:rgba(0,20,40,0.9); border:1px solid rgba(0,150,255,0.25); display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:5; transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(0,150,255,0.6)'" onmouseout="this.style.borderColor='rgba(0,150,255,0.25)'">
-          <svg width="16" height="16" fill="none" stroke="rgba(0,180,255,0.8)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        <button @click="prev()" style="position:absolute; left:-16px; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%; background:rgba(0,20,40,0.9); border:1px solid rgba(20,235,163,0.25); display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:5; transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(20,235,163,0.6)'" onmouseout="this.style.borderColor='rgba(20,235,163,0.25)'">
+          <svg width="16" height="16" fill="none" stroke="rgba(20,235,163,0.8)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
         </button>
-        <button @click="next()" style="position:absolute; right:-16px; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%; background:rgba(0,20,40,0.9); border:1px solid rgba(0,150,255,0.25); display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:5; transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(0,150,255,0.6)'" onmouseout="this.style.borderColor='rgba(0,150,255,0.25)'">
-          <svg width="16" height="16" fill="none" stroke="rgba(0,180,255,0.8)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        <button @click="next()" style="position:absolute; right:-16px; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%; background:rgba(0,20,40,0.9); border:1px solid rgba(20,235,163,0.25); display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:5; transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(20,235,163,0.6)'" onmouseout="this.style.borderColor='rgba(20,235,163,0.25)'">
+          <svg width="16" height="16" fill="none" stroke="rgba(20,235,163,0.8)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
         </button>
 
         <!-- Dots indicator -->
         <div style="display:flex; justify-content:center; gap:6px; margin-top:16px;">
           {% for course in site.data.cv.teaching %}
-          <button @click="goTo({{ forloop.index0 }})" :style="dotIndex === {{ forloop.index0 }} ? 'background:rgba(0,150,255,0.8);width:20px' : 'background:rgba(255,255,255,0.15);width:8px'" style="height:8px; border-radius:4px; border:none; cursor:pointer; transition:all 0.3s;"></button>
+          <button @click="goTo({{ forloop.index0 }})" :style="dotIndex === {{ forloop.index0 }} ? 'background:rgba(20,235,163,0.8);width:20px' : 'background:rgba(255,255,255,0.15);width:8px'" style="height:8px; border-radius:4px; border:none; cursor:pointer; transition:all 0.3s;"></button>
           {% endfor %}
         </div>
       </div>
     </div>
 
     <!-- ═══ EVENTOS ═══ -->
-    <h3 style="font-size:15px; font-weight:700; color:rgba(0,180,255,0.9); text-transform:uppercase; letter-spacing:2px; margin-bottom:20px; display:flex; align-items:center; gap:8px;">
+    <h3 style="font-size:15px; font-weight:700; color:rgba(20,235,163,0.9); text-transform:uppercase; letter-spacing:2px; margin-bottom:20px; display:flex; align-items:center; gap:8px;">
       <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
       Eventos
     </h3>
 
     <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:16px; margin-bottom:40px;">
       {% for event in site.data.cv.activities.events %}
-      <div style="padding:20px; border-radius:12px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(0,150,255,0.3)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'">
+      <div style="padding:20px; border-radius:12px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(20,235,163,0.3)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'">
         <!-- Type + Role badge -->
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
-          <span style="font-size:11px; text-transform:uppercase; letter-spacing:1px; color:rgba(0,180,255,0.7); font-weight:600;">{{ event.type }}</span>
-          <span style="font-size:11px; padding:3px 8px; border-radius:20px; background:{% if event.role == 'Ponente' or event.role == 'Expositor' %}rgba(234,179,8,0.12); color:rgba(234,179,8,0.9); border:1px solid rgba(234,179,8,0.2){% elsif event.role contains 'Presidente' %}rgba(168,85,247,0.12); color:rgba(168,85,247,0.9); border:1px solid rgba(168,85,247,0.2){% elsif event.role contains 'Representante' %}rgba(52,211,153,0.12); color:rgba(52,211,153,0.9); border:1px solid rgba(52,211,153,0.2){% else %}rgba(0,150,255,0.12); color:rgba(0,180,255,0.9); border:1px solid rgba(0,150,255,0.2){% endif %};">{{ event.role }}</span>
+          <span style="font-size:11px; text-transform:uppercase; letter-spacing:1px; color:rgba(20,235,163,0.7); font-weight:600;">{{ event.type }}</span>
+          <span style="font-size:11px; padding:3px 8px; border-radius:20px; background:{% if event.role == 'Ponente' or event.role == 'Expositor' %}rgba(234,179,8,0.12); color:rgba(234,179,8,0.9); border:1px solid rgba(234,179,8,0.2){% elsif event.role contains 'Presidente' %}rgba(168,85,247,0.12); color:rgba(168,85,247,0.9); border:1px solid rgba(168,85,247,0.2){% elsif event.role contains 'Representante' %}rgba(52,211,153,0.12); color:rgba(52,211,153,0.9); border:1px solid rgba(52,211,153,0.2){% else %}rgba(20,235,163,0.12); color:rgba(20,235,163,0.9); border:1px solid rgba(20,235,163,0.2){% endif %};">{{ event.role }}</span>
         </div>
         <!-- Event name -->
         <h4 style="font-size:16px; font-weight:700; color:rgba(255,255,255,0.95); margin-bottom:4px;">{{ event.name }}</h4>
@@ -538,7 +538,7 @@ layout: base
         <!-- Gallery button -->
         {% if event.gallery.size > 0 %}
         <div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.06);">
-          <button onclick="openGallery('{{ event.name | slugify }}', {{ forloop.index0 }})" style="font-size:12px; color:rgba(0,180,255,0.8); background:none; border:none; cursor:pointer; display:flex; align-items:center; gap:5px; padding:0;" onmouseover="this.style.color='rgba(0,200,255,1)'" onmouseout="this.style.color='rgba(0,180,255,0.8)'">
+          <button onclick="openGallery('{{ event.name | slugify }}', {{ forloop.index0 }})" style="font-size:12px; color:rgba(20,235,163,0.8); background:none; border:none; cursor:pointer; display:flex; align-items:center; gap:5px; padding:0;" onmouseover="this.style.color='rgba(20,235,163,1)'" onmouseout="this.style.color='rgba(20,235,163,0.8)'">
             <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
             Ver galería ({{ event.gallery.size }} fotos)
           </button>
@@ -573,7 +573,7 @@ layout: base
     </div>
 
     <!-- ═══ VOLUNTARIADO ═══ -->
-    <h3 style="font-size:15px; font-weight:700; color:rgba(0,180,255,0.9); text-transform:uppercase; letter-spacing:2px; margin-bottom:20px; display:flex; align-items:center; gap:8px;">
+    <h3 style="font-size:15px; font-weight:700; color:rgba(20,235,163,0.9); text-transform:uppercase; letter-spacing:2px; margin-bottom:20px; display:flex; align-items:center; gap:8px;">
       <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
       Voluntariado
     </h3>
@@ -584,12 +584,12 @@ layout: base
 
       <div style="position:relative; padding-left:24px;">
         <!-- Timeline line -->
-        <div style="position:absolute; left:5px; top:8px; bottom:8px; width:2px; background:rgba(0,150,255,0.25);"></div>
+        <div style="position:absolute; left:5px; top:8px; bottom:8px; width:2px; background:rgba(20,235,163,0.25);"></div>
 
         {% for pos in vol.positions %}
         <div style="position:relative; margin-bottom:{% if forloop.last %}0{% else %}20{% endif %}px;">
           <!-- Dot -->
-          <div style="position:absolute; left:-22px; top:4px; width:12px; height:12px; border-radius:50%; background:{% if forloop.first %}rgba(0,180,255,0.8){% else %}rgba(0,150,255,0.4){% endif %}; border:2px solid rgba(0,20,40,1); z-index:2;"></div>
+          <div style="position:absolute; left:-22px; top:4px; width:12px; height:12px; border-radius:50%; background:{% if forloop.first %}rgba(20,235,163,0.8){% else %}rgba(20,235,163,0.4){% endif %}; border:2px solid rgba(0,20,40,1); z-index:2;"></div>
           <div style="font-size:15px; font-weight:600; color:rgba(255,255,255,0.9);">{{ pos.role }}</div>
           <div style="font-size:13px; color:rgba(255,255,255,0.4); margin-top:2px;">{{ pos.start }} – {{ pos.end }}</div>
         </div>
@@ -599,7 +599,7 @@ layout: base
     {% endfor %}
 
     <!-- ═══ PROGRAMAS ═══ -->
-    <h3 style="font-size:15px; font-weight:700; color:rgba(0,180,255,0.9); text-transform:uppercase; letter-spacing:2px; margin-bottom:20px; display:flex; align-items:center; gap:8px;">
+    <h3 style="font-size:15px; font-weight:700; color:rgba(20,235,163,0.9); text-transform:uppercase; letter-spacing:2px; margin-bottom:20px; display:flex; align-items:center; gap:8px;">
       <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
       Programas
     </h3>
@@ -610,19 +610,19 @@ layout: base
 
       <div style="position:relative; padding-left:24px;">
         <!-- Timeline line -->
-        <div style="position:absolute; left:5px; top:8px; bottom:8px; width:2px; background:rgba(0,150,255,0.25);"></div>
+        <div style="position:absolute; left:5px; top:8px; bottom:8px; width:2px; background:rgba(20,235,163,0.25);"></div>
 
         {% for pos in prog.positions %}
         <div style="position:relative; margin-bottom:{% if forloop.last %}0{% else %}20{% endif %}px;">
           <!-- Dot -->
-          <div style="position:absolute; left:-22px; top:4px; width:12px; height:12px; border-radius:50%; background:{% if forloop.first %}rgba(0,180,255,0.8){% else %}rgba(0,150,255,0.4){% endif %}; border:2px solid rgba(0,20,40,1); z-index:2;"></div>
+          <div style="position:absolute; left:-22px; top:4px; width:12px; height:12px; border-radius:50%; background:{% if forloop.first %}rgba(20,235,163,0.8){% else %}rgba(20,235,163,0.4){% endif %}; border:2px solid rgba(0,20,40,1); z-index:2;"></div>
           <div style="font-size:15px; font-weight:600; color:rgba(255,255,255,0.9);">{{ pos.role }}</div>
           {% if pos.description %}
-          <div style="font-size:13px; color:rgba(0,180,255,0.7); margin-top:2px;">{{ pos.description }}</div>
+          <div style="font-size:13px; color:rgba(20,235,163,0.7); margin-top:2px;">{{ pos.description }}</div>
           {% endif %}
           <div style="font-size:13px; color:rgba(255,255,255,0.4); margin-top:2px;">{{ pos.start }} – {{ pos.end }}</div>
           {% if pos.attachment != "" %}
-          <a href="{{ pos.attachment | relative_url }}" target="_blank" style="font-size:12px; color:rgba(0,180,255,0.7); text-decoration:none; margin-top:6px; display:inline-flex; align-items:center; gap:4px;" onmouseover="this.style.color='rgba(0,200,255,1)'" onmouseout="this.style.color='rgba(0,180,255,0.7)'">
+          <a href="{{ pos.attachment | relative_url }}" target="_blank" style="font-size:12px; color:rgba(20,235,163,0.7); text-decoration:none; margin-top:6px; display:inline-flex; align-items:center; gap:4px;" onmouseover="this.style.color='rgba(20,235,163,1)'" onmouseout="this.style.color='rgba(20,235,163,0.7)'">
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
             Ver certificado
           </a>
@@ -634,7 +634,7 @@ layout: base
     {% endfor %}
 
     <!-- ═══ LOGROS ═══ -->
-    <h3 style="font-size:15px; font-weight:700; color:rgba(0,180,255,0.9); text-transform:uppercase; letter-spacing:2px; margin-bottom:20px; display:flex; align-items:center; gap:8px;">
+    <h3 style="font-size:15px; font-weight:700; color:rgba(20,235,163,0.9); text-transform:uppercase; letter-spacing:2px; margin-bottom:20px; display:flex; align-items:center; gap:8px;">
       <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
       Logros
     </h3>

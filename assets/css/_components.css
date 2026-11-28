@@ -129,7 +129,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0068FF, #00D2FF);
+  background: linear-gradient(135deg, #10B981, #34D399);
 }
 
 .article-body ol > li {
@@ -152,19 +152,19 @@
   font-size: 0.75rem;
   font-weight: 700;
   color: white;
-  background: linear-gradient(135deg, #0068FF, #00D2FF);
+  background: linear-gradient(135deg, #10B981, #34D399);
   border-radius: 50%;
 }
 
 /* ── Links ── */
 .article-body a {
-  color: #38bdf8;
+  color: #41EFB5;
   text-decoration: none;
-  border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+  border-bottom: 1px solid rgba(65,239,181, 0.3);
   transition: border-color 0.2s;
 }
 .article-body a:hover {
-  border-bottom-color: #38bdf8;
+  border-bottom-color: #41EFB5;
 }
 
 /* ── Código inline ── */
@@ -187,8 +187,8 @@
 .article-body blockquote {
   margin: 1.75rem 0;
   padding: 1rem 1.25rem;
-  border-left: 3px solid rgba(0, 104, 255, 0.5);
-  background: rgba(0, 104, 255, 0.05);
+  border-left: 3px solid rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.05);
   border-radius: 0 0.75rem 0.75rem 0;
   color: #94a3b8;
   font-style: italic;
@@ -272,9 +272,9 @@
 
 /* Info (azul) */
 .callout-info {
-  background: rgba(0, 104, 255, 0.06);
-  border-color: rgba(0, 104, 255, 0.2);
-  border-left: 4px solid #0068FF;
+  background: rgba(16, 185, 129, 0.06);
+  border-color: rgba(16, 185, 129, 0.2);
+  border-left: 4px solid #10B981;
 }
 .callout-info::before { content: '💡'; }
 
@@ -325,7 +325,7 @@
   background: none !important;
   border: none !important;
   font-size: 1.1rem;
-  color: #38bdf8 !important;
+  color: #41EFB5 !important;
   padding: 0 !important;
 }
 
@@ -347,7 +347,7 @@
   flex-wrap: wrap;
 }
 .objetivos-badge {
-  background: linear-gradient(135deg, #0068FF, #00D2FF);
+  background: linear-gradient(135deg, #10B981, #34D399);
   color: white;
   padding: 8px 16px;
   border-radius: 10px;
@@ -358,7 +358,7 @@
   font-size: 0.85rem;
   letter-spacing: 0.05em;
   flex-shrink: 0;
-  box-shadow: 0 4px 14px rgba(0, 104, 255, 0.3);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
 }
 .objetivos-lead {
   margin: 0;
@@ -394,7 +394,7 @@
 .objetivos-list svg {
   min-width: 20px;
   margin-top: 3px;
-  color: #00D2FF;
+  color: #34D399;
 }
 
 /* ================================================================

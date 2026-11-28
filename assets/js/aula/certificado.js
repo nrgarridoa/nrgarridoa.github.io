@@ -44,10 +44,10 @@ function qrSvg(url) {
 }
 
 function certHtml(d, url) {
-  const grad = 'linear-gradient(135deg,#0068FF,#00D2FF)';
+  const grad = 'linear-gradient(135deg,#10B981,#34D399)';
   const hours = `${esc(d.hours)} ${Number(d.hours) === 1 ? 'hora académica' : 'horas académicas'}`;
   return `<div id="cert" style="position:absolute;left:0;top:0;width:${W}px;height:${H}px;background:#fff;color:#0A192F;font-family:Inter,Arial,sans-serif;overflow:hidden;transform-origin:0 0;">
-    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="position:absolute;inset:0" fill="none" stroke="#0068FF" stroke-opacity=".09" stroke-width="1.2">
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="position:absolute;inset:0" fill="none" stroke="#10B981" stroke-opacity=".09" stroke-width="1.2">
       ${contours(980, 690, [60, 105, 150, 195, 240, 285, 330, 375], 1.1)}${contours(120, 90, [50, 90, 130, 170, 210], 2.3)}</svg>
     <div style="position:absolute;inset:26px;border:1px solid #CBD5E1;"></div>
     <div style="position:absolute;left:26px;right:26px;top:26px;height:8px;background:${grad};"></div>
@@ -59,7 +59,7 @@ function certHtml(d, url) {
         <div style="text-align:right;font-size:12px;color:#64748B;">Certificado N.º<br><strong style="font-size:14px;letter-spacing:.04em;color:#0A192F;">${esc(code)}</strong></div></div>
 
       <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
-        <div style="font:700 14px Inter,Arial,sans-serif;letter-spacing:.42em;color:#0068FF;">CERTIFICADO DE FINALIZACIÓN</div>
+        <div style="font:700 14px Inter,Arial,sans-serif;letter-spacing:.42em;color:#047857;">CERTIFICADO DE FINALIZACIÓN</div>
         <div style="margin-top:34px;font-size:16px;color:#64748B;">Se otorga a</div>
         <div style="margin-top:12px;font:800 50px/1.1 Montserrat,Inter,Arial,sans-serif;letter-spacing:-.01em;">${esc(d.name)}</div>
         <div style="margin:18px 0 20px;width:240px;height:4px;border-radius:2px;background:${grad};"></div>
@@ -72,7 +72,7 @@ function certHtml(d, url) {
           <div style="font-size:12px;color:#64748B;margin-top:2px;">Ingeniero de Minas · Instructor</div></div>
         <div style="width:96px;height:96px;border-radius:50%;background:${grad};padding:5px;box-shadow:0 0 0 4px #fff,0 0 0 5px #CBD5E1;">
           <div style="width:100%;height:100%;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;">
-            <div style="font:800 22px Montserrat,Inter,Arial,sans-serif;color:#0068FF;line-height:1;">NG</div>
+            <div style="font:800 22px Montserrat,Inter,Arial,sans-serif;color:#047857;line-height:1;">NG</div>
             <div style="font-size:8px;letter-spacing:.2em;color:#64748B;margin-top:4px;">CURSOS</div></div></div>
         <div style="width:300px;display:flex;align-items:center;justify-content:flex-end;gap:14px;">
           <div style="text-align:right;font-size:11px;color:#64748B;line-height:1.5;">Verifica la autenticidad<br>escaneando el código o en<br><strong style="color:#0A192F;">${esc(location.host)}/certificado</strong></div>
@@ -115,7 +115,7 @@ async function loadCourse(courseId) {
       <div class="no-print mb-6 flex flex-wrap items-center justify-between gap-3">
         <div class="inline-flex items-center gap-2 rounded-lg border border-emerald-400/40 bg-emerald-500/10 px-3.5 py-2 text-sm font-medium text-emerald-300">${ICON.check} Certificado verificado · emitido por Nilson Garrido</div>
         <div class="flex flex-wrap gap-2">
-          <button id="pdf" class="${btn}" style="background:linear-gradient(135deg,#0068FF,#00D2FF);border-color:transparent;">${ICON.down} Descargar PDF</button>
+          <button id="pdf" class="${btn}" style="background:linear-gradient(135deg,#10B981,#34D399);border-color:transparent;color:#04140E;">${ICON.down} Descargar PDF</button>
           <a href="${esc(li)}" target="_blank" rel="noopener noreferrer" class="${btn}">${ICON.li} Añadir a LinkedIn</a>
           <button id="copy" class="${btn}">${ICON.link} <span id="copy-l">Copiar enlace</span></button></div></div>
       <div id="stage" style="position:relative;width:100%;height:${H}px;border-radius:12px;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.45);">${certHtml(d, url)}</div>
@@ -128,7 +128,7 @@ async function loadCourse(courseId) {
             <div class="flex justify-between gap-4"><dt class="text-white/50">Emitido</dt><dd>${esc(fmt(d.issuedAt))}</dd></div>
             <div class="flex justify-between gap-4"><dt class="text-white/50">Código</dt><dd class="font-mono text-xs">${esc(code)}</dd></div></dl></div>
         ${course ? `<div class="rounded-2xl border border-white/10 bg-white/5 p-5"><h2 class="text-sm font-semibold uppercase tracking-wider text-white/50">Contenido del curso</h2>
-          <ul class="mt-3 space-y-1.5 text-sm text-white/80">${course.modules.map((m) => `<li class="flex gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"></span><span>${esc(m.title)}</span></li>`).join('')}</ul></div>` : ''}
+          <ul class="mt-3 space-y-1.5 text-sm text-white/80">${course.modules.map((m) => `<li class="flex gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>${esc(m.title)}</span></li>`).join('')}</ul></div>` : ''}
       </div>`;
 
     const stage = document.getElementById('stage'), cert = document.getElementById('cert');

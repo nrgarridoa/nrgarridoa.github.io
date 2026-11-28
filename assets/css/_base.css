@@ -11,8 +11,8 @@
     --color-surface:       15 23 42;       /* #0F172A  slate-900         */
     --color-surface-2:     30 41 59;       /* #1E293B  slate-800         */
 
-    --color-primary:       0 104 255;      /* #0068FF  azul principal    */
-    --color-primary-hover: 0 210 255;      /* #00D2FF  cyan hover        */
+    --color-primary:       16 185 129;     /* #10B981  verde de marca    */
+    --color-primary-hover: 52 211 153;     /* #34D399  verde claro       */
 
     --color-text:          226 232 240;    /* #E2E8F0  texto principal   */
     --color-text-muted:    148 163 184;    /* #94A3B8  texto secundario  */

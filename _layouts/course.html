@@ -27,7 +27,7 @@ layout: default
     <div>
       <div class="flex flex-wrap items-center gap-3">
         {% if page.category or page.area %}
-          <span class="text-xs uppercase tracking-[0.18em] text-sky-300/80 font-semibold">{{ page.category }}{% if page.category and page.area %} · {% endif %}{{ page.area }}</span>
+          <span class="text-xs uppercase tracking-[0.18em] text-emerald-300/80 font-semibold">{{ page.category }}{% if page.category and page.area %} · {% endif %}{{ page.area }}</span>
         {% endif %}
         {% if page.status == "in_development" %}
           <span class="rounded-md bg-amber-400/90 text-slate-900 text-[11px] font-semibold px-2 py-0.5">En desarrollo</span>
@@ -45,8 +45,8 @@ layout: default
 
       <div class="mt-7 flex flex-wrap items-center gap-3">
         <button type="button" onclick="window.dispatchEvent(new CustomEvent('open-apply', { detail: { course: {{ page.slug | jsonify | escape }} } }))"
-                class="inline-flex items-center rounded-lg px-6 py-3 text-sm font-semibold text-white"
-                style="background:linear-gradient(135deg, #0068FF, #00D2FF); box-shadow:0 2px 8px rgba(0,194,255,0.25);">Postular a este curso</button>
+                class="inline-flex items-center rounded-lg px-6 py-3 text-sm font-semibold text-[#04140E]"
+                style="background:linear-gradient(135deg, #10B981, #34D399); box-shadow:0 2px 8px rgba(52,211,153,0.25);">Postular a este curso</button>
         <a href="#temario" class="inline-flex items-center rounded-lg border border-white/15 px-5 py-3 text-sm text-white/80 hover:text-white hover:border-white/30 transition">Ver temario</a>
       </div>
       {% if page.status == "in_development" %}
@@ -55,7 +55,7 @@ layout: default
     </div>
 
     <div class="relative">
-      <div class="absolute -inset-4 rounded-[2rem] opacity-40 blur-2xl" style="background:radial-gradient(60% 60% at 50% 50%, rgba(0,104,255,.55), transparent);"></div>
+      <div class="absolute -inset-4 rounded-[2rem] opacity-40 blur-2xl" style="background:radial-gradient(60% 60% at 50% 50%, rgba(16,185,129,.55), transparent);"></div>
       <img src="{{ _img | relative_url }}" alt="{{ page.title | escape }}" width="1200" height="630"
            class="relative w-full rounded-2xl border border-white/10 object-cover shadow-soft">
     </div>
@@ -120,7 +120,7 @@ layout: default
               <ol class="space-y-2">
                 {% for s in m.sessions %}
                 <li class="flex items-start gap-3 rounded-lg bg-white/5 px-3 py-2.5">
-                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full {% if s.status == 'soon' %}bg-amber-300/70{% else %}bg-sky-400{% endif %}"></span>
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full {% if s.status == 'soon' %}bg-amber-300/70{% else %}bg-emerald-400{% endif %}"></span>
                   <div class="min-w-0 flex-1">
                     <p class="text-sm font-medium">{{ s.title }}</p>
                     {% if s.summary %}<p class="text-xs text-white/60 mt-0.5">{{ s.summary }}</p>{% endif %}
@@ -164,17 +164,17 @@ layout: default
         {% include components/section-header.html title="Cómo acceder" %}
         <ol class="mt-5 grid gap-4 md:grid-cols-3">
           <li class="rounded-xl border border-white/10 bg-white/5 p-4">
-            <span class="flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-white" style="background:linear-gradient(135deg, #0068FF, #00D2FF);">1</span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-[#04140E]" style="background:linear-gradient(135deg, #10B981, #34D399);">1</span>
             <p class="mt-3 font-semibold">Postula</p>
             <p class="mt-1 text-sm text-white/65">Con tu cuenta de Google y tu perfil de LinkedIn. Cuéntame qué esperas aplicar.</p>
           </li>
           <li class="rounded-xl border border-white/10 bg-white/5 p-4">
-            <span class="flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-white" style="background:linear-gradient(135deg, #0068FF, #00D2FF);">2</span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-[#04140E]" style="background:linear-gradient(135deg, #10B981, #34D399);">2</span>
             <p class="mt-3 font-semibold">Revisión</p>
             <p class="mt-1 text-sm text-white/65">Reviso tu perfil y asigno los cupos según el interés de cada postulante. Te aviso por correo.</p>
           </li>
           <li class="rounded-xl border border-white/10 bg-white/5 p-4">
-            <span class="flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-white" style="background:linear-gradient(135deg, #0068FF, #00D2FF);">3</span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-[#04140E]" style="background:linear-gradient(135deg, #10B981, #34D399);">3</span>
             <p class="mt-3 font-semibold">Aprende</p>
             <p class="mt-1 text-sm text-white/65">Ingresa al aula con la misma cuenta de Google y avanza a tu ritmo.</p>
           </li>
@@ -212,8 +212,8 @@ layout: default
           <div class="flex justify-between gap-4"><dt class="text-white/50">Acceso</dt><dd class="text-right">{{ page.access }}</dd></div>
         </dl>
         <button type="button" onclick="window.dispatchEvent(new CustomEvent('open-apply', { detail: { course: {{ page.slug | jsonify | escape }} } }))"
-                class="mt-5 flex w-full items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold text-white"
-                style="background:linear-gradient(135deg, #0068FF, #00D2FF); box-shadow:0 2px 8px rgba(0,194,255,0.25);">Postular a este curso</button>
+                class="mt-5 flex w-full items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold text-[#04140E]"
+                style="background:linear-gradient(135deg, #10B981, #34D399); box-shadow:0 2px 8px rgba(52,211,153,0.25);">Postular a este curso</button>
         <p class="mt-3 text-xs text-white/50">Los cupos se asignan según el perfil y el interés de cada postulante.</p>
       </div>
       <a href="{{ '/aula/' | relative_url }}" class="flex items-center justify-center rounded-lg border border-white/15 px-4 py-2.5 text-sm text-white/80 hover:text-white hover:border-white/30 transition">Ya tengo acceso: entrar al aula</a>
@@ -245,8 +245,8 @@ layout: default
       <p class="truncate text-sm font-semibold">{{ page.title }}</p>
     </div>
     <button type="button" onclick="window.dispatchEvent(new CustomEvent('open-apply', { detail: { course: {{ page.slug | jsonify | escape }} } }))"
-            class="shrink-0 rounded-lg px-5 py-2.5 text-sm font-semibold text-white"
-            style="background:linear-gradient(135deg, #0068FF, #00D2FF);">Postular</button>
+            class="shrink-0 rounded-lg px-5 py-2.5 text-sm font-semibold text-[#04140E]"
+            style="background:linear-gradient(135deg, #10B981, #34D399);">Postular</button>
   </div>
 </div>
 

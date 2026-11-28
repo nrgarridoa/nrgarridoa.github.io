@@ -9,7 +9,7 @@
 {% assign _n_sessions = 0 %}
 {% for m in include.item.modules %}{% assign _n_sessions = _n_sessions | plus: m.sessions.size %}{% endfor %}
 
-<article class="group h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] shadow-soft transition duration-300 hover:-translate-y-1 hover:border-sky-300/40 hover:shadow-[0_24px_50px_-24px_rgba(0,194,255,0.35)]">
+<article class="group h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] shadow-soft transition duration-300 hover:-translate-y-1 hover:border-emerald-300/40 hover:shadow-[0_24px_50px_-24px_rgba(52,211,153,0.35)]">
   <a href="{{ include.item.url | relative_url }}" class="flex h-full flex-col">
     <div class="relative overflow-hidden">
       <img src="{{ _img | relative_url }}" alt="Portada del curso {{ include.item.title | escape }}"
@@ -22,7 +22,7 @@
     </div>
     <div class="flex flex-1 flex-col p-5">
       {% if include.item.category or include.item.area %}
-        <p class="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-sky-300/90">{{ include.item.category }}{% if include.item.category and include.item.area %} · {% endif %}{{ include.item.area }}</p>
+        <p class="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-300/90">{{ include.item.category }}{% if include.item.category and include.item.area %} · {% endif %}{{ include.item.area }}</p>
       {% endif %}
       <h3 class="font-display text-lg font-bold leading-snug">{{ include.item.title }}</h3>
       {% if include.item.subtitle %}
@@ -39,7 +39,7 @@
           <span>{{ _n_sessions }} sesiones</span>
           <span>{{ include.item.hours }} h</span>
         </div>
-        <span class="inline-flex items-center gap-1 text-sm font-semibold text-sky-300 transition group-hover:gap-2">Ver curso
+        <span class="inline-flex items-center gap-1 text-sm font-semibold text-emerald-300 transition group-hover:gap-2">Ver curso
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </div>

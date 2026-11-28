@@ -29,11 +29,11 @@ permalink: /projects/
     <div class="flex flex-wrap items-center gap-3">
       <span class="text-xs text-white/40 uppercase tracking-wider font-semibold w-14">Tags</span>
       <button @click="selected='Todos'"
-              :class="selected==='Todos' ? 'bg-accent text-white border-accent shadow-sm' : 'bg-white/5 text-white/70 border-white/10 hover:bg-white/10 hover:text-white/90'"
+              :class="selected==='Todos' ? 'bg-accent text-[#04140E] border-accent shadow-sm' : 'bg-white/5 text-white/70 border-white/10 hover:bg-white/10 hover:text-white/90'"
               class="px-3.5 py-1.5 rounded-lg text-sm font-medium border transition">Todos</button>
       {% for tag in unique %}
         <button @click="selected='{{ tag }}'"
-                :class="selected==='{{ tag }}' ? 'bg-accent text-white border-accent shadow-sm' : 'bg-white/5 text-white/70 border-white/10 hover:bg-white/10 hover:text-white/90'"
+                :class="selected==='{{ tag }}' ? 'bg-accent text-[#04140E] border-accent shadow-sm' : 'bg-white/5 text-white/70 border-white/10 hover:bg-white/10 hover:text-white/90'"
                 class="px-3.5 py-1.5 rounded-lg text-sm font-medium border transition">{{ tag }}</button>
       {% endfor %}
     </div>

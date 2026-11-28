@@ -16,9 +16,9 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        base: "#0A192F",
-        accent: "#0068FF",
-        accent2: "#00D2FF",
+        base: "#0B1120",
+        accent: "#10B981",
+        accent2: "#34D399",
         // El aula virtual (body.aula) usa tema claro: estas variables permiten reasignar el blanco y los tonos
         // claros de acento a sus equivalentes oscuros sin tocar el resto del sitio (los valores por defecto son los de siempre).
         white: "rgb(var(--c-white, 255 255 255) / <alpha-value>)",
