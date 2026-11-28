@@ -20,20 +20,19 @@ W, H = 1280, 640
 FONTS = Path(os.environ.get('WINDIR', 'C:/Windows')) / 'Fonts'
 F = lambda name, size: ImageFont.truetype(str(FONTS / name), size)
 
+# Identidad de marca: el fondo, los puntos y los colores de texto son los mismos en todos los cursos.
+# Solo cambian el titulo, las tecnologias y la visualizacion de la derecha (que debe representar el curso).
+BRAND = dict(top=(0, 52, 45), bottom=(0, 74, 62), panel_glow=(0, 108, 90), accent=(125, 211, 175), accent2=(167, 243, 208),
+             dots=((139, 195, 74), (255, 160, 0), (239, 83, 80)))
 THEMES = {
-    'geologia': dict(top=(0, 52, 45), bottom=(0, 74, 62), panel_glow=(0, 108, 90), accent=(125, 211, 175), accent2=(167, 243, 208),
-                     dots=((139, 195, 74), (255, 160, 0), (239, 83, 80)),
-                     title=['Python para', 'Geología'], subtitle='De los datos de sondaje al mapa de leyes',
+    'geologia': dict(BRAND, title=['Python para', 'Geología'], subtitle='De los datos de sondaje al mapa de leyes',
                      tools='Pandas  ·  GeoPandas  ·  Matplotlib  ·  Kriging'),
-    'pbi': dict(top=(10, 28, 56), bottom=(17, 52, 98), panel_glow=(30, 86, 160), accent=(255, 214, 79), accent2=(170, 200, 245),
-                dots=((242, 200, 17), (74, 144, 226), (160, 174, 192)),
-                title=['Power BI', 'para Minería'], subtitle='Del dato operativo al dashboard',
+    'pbi': dict(BRAND, title=['Power BI', 'para Minería'], subtitle='Del dato operativo al dashboard',
                 tools='DAX  ·  Power Query  ·  Modelado  ·  Reportes'),
-    'python': dict(top=(22, 36, 44), bottom=(34, 58, 70), panel_glow=(30, 110, 120), accent=(240, 170, 110), accent2=(190, 220, 225),
-                   dots=((111, 207, 151), (240, 170, 110), (130, 170, 230)),
-                   title=['Python para', 'Minería'], subtitle='Análisis de datos y modelos para operaciones',
+    'python': dict(BRAND, title=['Python para', 'Minería'], subtitle='Análisis de datos y modelos para operaciones',
                    tools='Pandas  ·  Matplotlib  ·  scikit-learn  ·  Plotly'),
 }
+GREEN, MINT, AMBER, RED = '#34D399', '#6EE7B7', '#FBBF24', '#F87171'
 
 
 def gradient(size, top, bottom):
@@ -127,56 +126,66 @@ def _png(fig):
     return img
 
 
+def _style_ax(ax, size=8):
+    for sp in ax.spines.values(): sp.set_visible(False)
+    ax.patch.set_alpha(0)
+    ax.tick_params(colors=(.76, .9, .86), labelsize=size, length=0)
+    ax.grid(axis='y', color='white', alpha=.10, zorder=0)
+
+
 def pbi_panel(size):
-    """Maqueta de un tablero: tres indicadores, barras mensuales y una linea de tendencia."""
+    """Tablero de operaciones de una mina: indicadores, produccion mensual contra meta y disponibilidad por flota."""
     w, h = size
     rng = np.random.default_rng(7)
-    img = Image.new('RGBA', size, (6, 20, 44, 215)); d = ImageDraw.Draw(img)
-    kpis = [('Producción', '1,86 Mt', '+4,2 %'), ('Ley Cu', '0,68 %', '+0,03'), ('Disponib.', '87,4 %', '-1,1 %')]
+    img = Image.new('RGBA', size, (2, 33, 28, 210)); d = ImageDraw.Draw(img)
+    kpis = [('Producción', '1,86 Mt', '+4,2 %', True), ('Ley Cu', '0,68 %', '+0,03', True), ('Disponib.', '87,4 %', '-1,1 %', False)]
     kw = (w - 48) // 3
-    for i, (lab, val, dl) in enumerate(kpis):
+    for i, (lab, val, dl, up) in enumerate(kpis):
         x = 16 + i * (kw + 8)
-        d.rounded_rectangle([x, 18, x + kw, 100], radius=12, fill=(255, 255, 255, 22), outline=(255, 255, 255, 40))
-        d.text((x + 12, 26), lab, font=F('segoeui.ttf', 13), fill=(190, 210, 240))
+        d.rounded_rectangle([x, 18, x + kw, 100], radius=12, fill=(255, 255, 255, 20), outline=(255, 255, 255, 40))
+        d.text((x + 12, 26), lab, font=F('segoeui.ttf', 13), fill=(190, 230, 215))
         d.text((x + 12, 46), val, font=F('segoeuib.ttf', 24), fill=(255, 255, 255))
-        d.text((x + 12, 78), dl, font=F('segoeuib.ttf', 13), fill=(242, 200, 17) if dl[0] == '+' else (255, 138, 120))
-    fig = _fig((w - 32, 250)); ax = fig.add_axes([.07, .14, .9, .78]); ax.patch.set_alpha(0)
-    m = np.arange(12); prod = 70 + 18 * np.sin(m / 2.2) + rng.normal(0, 4, 12); meta = np.full(12, 78)
-    ax.bar(m, prod, color=['#F2C811' if v >= 78 else '#4A90E2' for v in prod], width=.62, zorder=3)
-    ax.plot(m, meta, color='white', lw=1.4, ls='--', alpha=.7, zorder=4)
-    for sp in ax.spines.values(): sp.set_visible(False)
-    ax.tick_params(colors=(.7, .8, .95), labelsize=8, length=0); ax.set_xticks(m); ax.set_xticklabels(list('ENEFMAMJJASOND'[:0] or 'ENFMAMJJASON'))
-    ax.set_yticks([0, 40, 80]); ax.grid(axis='y', color='white', alpha=.1, zorder=0)
-    img.alpha_composite(_png(fig), (16, 112))
-    fig = _fig((w - 32, 150)); ax = fig.add_axes([.07, .16, .9, .7]); ax.patch.set_alpha(0)
-    x = np.arange(60); y = np.cumsum(rng.normal(.25, 1.1, 60)) + 40
-    ax.fill_between(x, y, y.min() - 2, color='#4A90E2', alpha=.25); ax.plot(x, y, color='#7DB4FF', lw=2.2)
-    for sp in ax.spines.values(): sp.set_visible(False)
-    ax.set_xticks([]); ax.set_yticks([]); ax.grid(axis='y', color='white', alpha=.1)
-    img.alpha_composite(_png(fig), (16, 372))
-    d.text((18, 366), 'Tendencia de ley', font=F('segoeui.ttf', 13), fill=(190, 210, 240))
+        d.text((x + 12, 78), dl, font=F('segoeuib.ttf', 13), fill=(110, 231, 183) if up else (248, 135, 120))
+    d.text((18, 112), 'Producción mensual vs. meta (kt)', font=F('segoeui.ttf', 13), fill=(190, 230, 215))
+    fig = _fig((w - 32, 185)); ax = fig.add_axes([.07, .13, .9, .78]); _style_ax(ax)
+    m = np.arange(12); prod = 150 + 34 * np.sin(m / 2.0) + rng.normal(0, 6, 12); meta = 158
+    ax.bar(m, prod, color=[AMBER if v >= meta else GREEN for v in prod], width=.62, zorder=3)
+    ax.axhline(meta, color='white', lw=1.3, ls='--', alpha=.75, zorder=4)
+    ax.set_xticks(m); ax.set_xticklabels(list('ENFMAMJJASON')); ax.set_yticks([0, 80, 160])
+    img.alpha_composite(_png(fig), (16, 130))
+    d.text((18, 322), 'Disponibilidad por flota', font=F('segoeui.ttf', 13), fill=(190, 230, 215))
+    fig = _fig((w - 32, 100)); ax = fig.add_axes([.2, .08, .74, .84]); _style_ax(ax); ax.grid(False)
+    fleets = ['Camiones', 'Palas', 'Perforadoras', 'Cargadores']; vals = [88, 91, 84, 79]
+    ax.barh(range(4)[::-1], vals, color=[GREEN, GREEN, GREEN, AMBER], height=.55, zorder=3)
+    ax.set_yticks(range(4)[::-1]); ax.set_yticklabels(fleets); ax.set_xlim(0, 100); ax.set_xticks([])
+    for y, v in zip(range(4)[::-1], vals): ax.text(v + 1.5, y, f'{v} %', color='white', va='center', fontsize=8)
+    img.alpha_composite(_png(fig), (16, 336))
     return img
 
 
 def python_panel(size):
-    """Distribucion de leyes (histograma con cola larga) y dispersion con ajuste."""
+    """Analisis de datos de operacion: produccion por turno con media movil y anomalias, y ciclos por pala."""
     w, h = size
     rng = np.random.default_rng(11)
-    fig = _fig(size)
-    img_bg = Image.new('RGBA', size, (14, 30, 38, 215))
-    ax = fig.add_axes([.09, .56, .84, .36]); ax.patch.set_alpha(0)
-    g = rng.lognormal(-1.6, .9, 900)
-    ax.hist(g, bins=42, color='#6FCF97', alpha=.92, edgecolor=(0, 0, 0, .0))
-    ax.axvline(np.mean(g), color='#F0AA6E', lw=2, ls='--'); ax.axvline(np.median(g), color='#82AAE6', lw=2, ls='--')
-    ax.set_xlim(0, 1.6)
-    ax2 = fig.add_axes([.09, .09, .84, .36]); ax2.patch.set_alpha(0)
-    x = rng.uniform(0, 1, 120); y = .3 + .8 * x + rng.normal(0, .12, 120)
-    ax2.scatter(x, y, s=26, c=x, cmap='YlGn', edgecolors='white', linewidths=.3, alpha=.95); ax2.plot([0, 1], [.3, 1.1], color='#F0AA6E', lw=2.2)
-    for a in (ax, ax2):
-        for sp in a.spines.values(): sp.set_visible(False)
-        a.tick_params(colors=(.72, .84, .86), labelsize=8, length=0); a.grid(axis='y', color='white', alpha=.1)
-    img_bg.alpha_composite(_png(fig))
-    return img_bg
+    img = Image.new('RGBA', size, (2, 33, 28, 210)); d = ImageDraw.Draw(img)
+    d.text((18, 14), 'Tonelaje por turno (t) · media móvil y anomalías', font=F('segoeui.ttf', 13), fill=(190, 230, 215))
+    fig = _fig((w - 32, 195)); ax = fig.add_axes([.08, .12, .89, .8]); _style_ax(ax)
+    n = 90; t = np.arange(n); y = 4200 + 260 * np.sin(t / 7) + rng.normal(0, 170, n)
+    ma = np.convolve(y, np.ones(7) / 7, mode='same'); ma[:3] = np.nan; ma[-3:] = np.nan
+    out = np.abs(y - 4200 - 260 * np.sin(t / 7)) > 300
+    ax.plot(t, y, color=MINT, lw=1.2, alpha=.55); ax.plot(t, ma, color=GREEN, lw=2.6, zorder=4)
+    ax.scatter(t[out], y[out], s=34, color=AMBER, edgecolors='white', linewidths=.6, zorder=5)
+    ax.set_xticks([]); ax.set_yticks([3800, 4200, 4600])
+    img.alpha_composite(_png(fig), (16, 34))
+    d.text((18, 244), 'Tiempo de ciclo por pala (min)', font=F('segoeui.ttf', 13), fill=(190, 230, 215))
+    fig = _fig((w - 32, 178)); ax = fig.add_axes([.08, .16, .89, .78]); _style_ax(ax)
+    data = [rng.normal(m, s, 60) for m, s in ((26, 3.2), (24, 2.6), (29, 4.5), (25, 3.0))]
+    bp = ax.boxplot(data, patch_artist=True, widths=.5, medianprops=dict(color='white', lw=1.6), whiskerprops=dict(color=(1, 1, 1, .55)),
+                    capprops=dict(color=(1, 1, 1, .55)), flierprops=dict(marker='o', markerfacecolor=AMBER, markeredgecolor='none', markersize=4))
+    for box, col in zip(bp['boxes'], [GREEN, GREEN, AMBER, GREEN]): box.set(facecolor=col, alpha=.85, edgecolor='none')
+    ax.set_xticklabels(['PL-01', 'PL-02', 'PL-03', 'PL-04']); ax.set_yticks([20, 30, 40])
+    img.alpha_composite(_png(fig), (16, 260))
+    return img
 
 
 def code_card(width=318, lines=None, bg=(2, 33, 28, 232)):
@@ -221,11 +230,12 @@ def build(theme_key, out, course_dir):
     frame = Image.new('RGBA', (pw, ph), (0, 38, 32, 150)); frame.alpha_composite(panel_img)
     img.paste(frame, (panel_x + 50, 50), mask)
     ImageDraw.Draw(img).rounded_rectangle([panel_x + 50, 50, panel_x + 50 + pw - 1, 50 + ph - 1], radius=22, outline=(255, 255, 255, 46), width=1)
-    cards = {'geologia': None, 'python': [[('df', '#E5E7EB'), (' = ', '#CBD5E1'), ('pd.read_csv', '#C4B5FD'), ('(', '#CBD5E1'), ('"ensayes.csv"', '#6EE7B7'), (')', '#CBD5E1')],
-                                          [('df', '#E5E7EB'), ('.groupby(', '#CBD5E1'), ('"pala"', '#6EE7B7'), (')', '#CBD5E1'), ('["tph"]', '#6EE7B7'), ('.mean()', '#CBD5E1')]],
-             'pbi': [[('Ley Cu', '#FFD64F'), (' = ', '#CBD5E1'), ('DIVIDE', '#C4B5FD'), ('(', '#CBD5E1')],
+    cards = {'geologia': None,
+             'python': [[('turnos', '#E5E7EB'), (' = ', '#CBD5E1'), ('pd.read_csv', '#C4B5FD'), ('(', '#CBD5E1'), ('"turnos.csv"', '#6EE7B7'), (')', '#CBD5E1')],
+                        [('turnos', '#E5E7EB'), ('.groupby(', '#CBD5E1'), ('"pala"', '#6EE7B7'), (').ciclo.mean()', '#CBD5E1')]],
+             'pbi': [[('Ley Cu', '#FBBF24'), (' = ', '#CBD5E1'), ('DIVIDE', '#C4B5FD'), ('(', '#CBD5E1')],
                      [('    SUM', '#C4B5FD'), ('(Cu_fino), ', '#CBD5E1'), ('SUM', '#C4B5FD'), ('(Tonelaje))', '#CBD5E1')]]}
-    cc = code_card(lines=cards[theme_key], bg={'geologia': (2, 33, 28, 232), 'pbi': (5, 18, 40, 236), 'python': (9, 22, 29, 236)}[theme_key])
+    cc = code_card(lines=cards[theme_key])
     img.alpha_composite(cc, (panel_x + 50 - 34, 50 + ph - cc.height - 22))
 
     d = ImageDraw.Draw(img)
