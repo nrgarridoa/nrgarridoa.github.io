@@ -6,9 +6,7 @@ description: "Ingeniero de minas · Analítica · Power BI · Python · ML"
 
 <!--Hero-->
 <section id="hero" class="relative overflow-hidden">
-  <!-- blobs animados -->
-  <div aria-hidden="true" class="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full blur-3xl opacity-30 bg-accent animate-float"></div>
-  <div aria-hidden="true" class="pointer-events-none absolute top-20 -right-24 h-80 w-80 rounded-full blur-3xl opacity-30 bg-accent2 animate-float"></div>
+
 
   <!-- ↓ antes: py-24  -->
   <!-- ↓ ahora: pt-20 pb-8 (md:pt-24 md:pb-10) para acercar el perfil -->
@@ -145,34 +143,6 @@ description: "Ingeniero de minas · Analítica · Power BI · Python · ML"
   </div>
 </section>
 
-<section id="cursos" class="max-w-7xl mx-auto px-6 pt-8 pb-16">
-  <header class="mb-8 flex flex-wrap items-end justify-between gap-4">
-    <div>
-      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-50 tracking-tight">Cursos</h2>
-      <div class="mt-2 h-px w-16 rounded-full bg-gradient-to-r from-emerald-400/70 to-emerald-500/70"></div>
-    </div>
-    <a href="/cursos/" class="text-sm font-semibold text-emerald-300 hover:text-emerald-200">Ver todos los cursos →</a>
-  </header>
-  {% assign home_courses = site.courses | where_exp: 'c', 'c.status != "draft"' | sort: 'order' %}
-  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-    {% for c in home_courses limit:3 %}{% include components/course-card.html item=c %}{% endfor %}
-  </div>
-</section>
-
-<section id="proyectos" class="max-w-7xl mx-auto px-6 pt-8 pb-16">
-  <header class="mb-8 flex flex-wrap items-end justify-between gap-4">
-    <div>
-      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-50 tracking-tight">Proyectos destacados</h2>
-      <div class="mt-2 h-px w-16 rounded-full bg-gradient-to-r from-emerald-400/70 to-emerald-500/70"></div>
-    </div>
-    <a href="/projects/" class="text-sm font-semibold text-emerald-300 hover:text-emerald-200">Ver todos los proyectos →</a>
-  </header>
-  {% assign home_projects = site.projects | sort: 'date' | reverse %}
-  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-    {% for p in home_projects limit:3 %}{% include components/project-card.html item=p %}{% endfor %}
-  </div>
-</section>
-
 <!--Logros y certificaciones-->
 <section id="awards" class="max-w-7xl mx-auto px-6 pt-12 pb-16">
   <header class="mb-8 md:mb-10">
@@ -246,6 +216,35 @@ description: "Ingeniero de minas · Analítica · Power BI · Python · ML"
     </div>
   </div>
 </section>
+
+<section id="cursos" class="max-w-7xl mx-auto px-6 pt-8 pb-16">
+  <header class="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-50 tracking-tight">Cursos</h2>
+      <div class="mt-2 h-px w-16 rounded-full bg-gradient-to-r from-emerald-400/70 to-emerald-500/70"></div>
+    </div>
+    <a href="/cursos/" class="text-sm font-semibold text-emerald-300 hover:text-emerald-200">Ver todos los cursos →</a>
+  </header>
+  {% assign home_courses = site.courses | where_exp: 'c', 'c.status != "draft"' | sort: 'order' %}
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {% for c in home_courses limit:3 %}{% include components/course-card.html item=c %}{% endfor %}
+  </div>
+</section>
+
+<section id="proyectos" class="max-w-7xl mx-auto px-6 pt-8 pb-16">
+  <header class="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-50 tracking-tight">Proyectos destacados</h2>
+      <div class="mt-2 h-px w-16 rounded-full bg-gradient-to-r from-emerald-400/70 to-emerald-500/70"></div>
+    </div>
+    <a href="/projects/" class="text-sm font-semibold text-emerald-300 hover:text-emerald-200">Ver todos los proyectos →</a>
+  </header>
+  {% assign home_projects = site.projects | sort: 'date' | reverse %}
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {% for p in home_projects limit:3 %}{% include components/project-card.html item=p %}{% endfor %}
+  </div>
+</section>
+
 
 <!--Contacto-->
 <!-- Contacto (CTA + Formspree) -->

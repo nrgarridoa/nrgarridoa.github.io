@@ -225,17 +225,13 @@
 .ppv-note { display:inline-block; margin-top:0.75rem; background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:0.5rem 0.75rem }
 
 
-/* ── Fondo de marca: azul noche con brillos verdes (mismo lenguaje que las portadas) ── */
+/* ── Fondo de marca: degradado continuo de verde profundo a azul noche (sin manchas) ── */
 body.bg-base {
   background-color: #0B1120;
-  background-image:
-    radial-gradient(1100px 640px at 88% -6%, rgba(16,185,129,.17), transparent 62%),
-    radial-gradient(900px 560px at -8% 8%, rgba(16,185,129,.09), transparent 60%),
-    radial-gradient(1000px 720px at 50% 108%, rgba(16,185,129,.11), transparent 65%),
-    linear-gradient(180deg, #0B1120 0%, #0A1A1D 50%, #0B1120 100%);
+  background-image: linear-gradient(172deg, #0C3B33 0%, #0B2229 16%, #0B1424 38%, #0B1120 52%, #0A1A1F 78%, #0C2E28 100%);
   background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
-@media (min-width: 768px) { body.bg-base { background-attachment: fixed; } }
 
 /* ── Contraste de textos pequeños sobre el fondo oscuro (no afecta al aula) ── */
 body.bg-base .text-white\/40 { color: rgb(255 255 255 / .62); }
