@@ -1205,12 +1205,12 @@ function filterStudents() {
 }
 
 // Descarga la lista de alumnos con su avance en un CSV (abre bien en Excel).
-function exportCsv() {
+function exportCsv(only) {
   const A = S.admin;
   const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const rows = [['Nombre', 'Correo', 'Activo', 'Curso', 'Avance %', 'Actividades completadas', 'Actividades totales', 'Alta'].map(q).join(',')];
-  for (const e of A.enrollments) {
-    const cs = (e.courses || []).map((id) => S.catalog.find((c) => c.id === id)).filter(Boolean);
+  for (const e of A.enrollments.filter((x) => !only || (x.courses || []).includes(only))) {
+    const cs = (e.courses || []).filter((id) => !only || id === only).map((id) => S.catalog.find((c) => c.id === id)).filter(Boolean);
     if (!cs.length) rows.push([e.name, e.email, e.active !== false ? 'Sí' : 'No', '', '', '', '', e.createdAt || ''].map(q).join(','));
     for (const c of cs) {
       const pr = A.progress[e.email]?.[c.id];
@@ -1258,7 +1258,13 @@ const relItems = (c) => c.modules.flatMap((m) => [...m.sessions.filter((x) => x.
 
 function adminView() {
   const A = S.admin;
-  const tab = ['resumen', 'postulaciones', 'alumnos', 'liberar', 'certificados', 'contenido'].includes(parseRoute().tab) ? parseRoute().tab : 'resumen';
+  // Dos niveles: inicio (resumen y postulaciones) y dentro de un curso (alumnos, liberar, contenido, certificados).
+  const R = parseRoute();
+  const cid = R.cid && S.catalog.some((x) => x.id === R.cid) ? R.cid : '';
+  const tab = cid ? (['alumnos', 'liberar', 'contenido', 'certificados'].includes(R.tab) ? R.tab : 'alumnos') : (['resumen', 'postulaciones'].includes(R.tab) ? R.tab : 'resumen');
+  const curso = cid ? S.catalog.find((x) => x.id === cid) : null;
+  if (cid) A.courseId = cid;
+  const scoped = cid ? A.enrollments.filter((e) => (e.courses || []).includes(cid)) : [];
   const pendingApps = A.apps.filter((a) => a.status === 'pending');
   const doneApps = A.apps.filter((a) => a.status !== 'pending');
   const pendingCerts = A.certs.filter((x) => x.status !== 'issued');
@@ -1308,10 +1314,13 @@ function adminView() {
   const quizCount = (c) => Object.values(S.priv[c.id]?.quizzes || {}).filter((z) => (z.questions || []).length).length;
 
   /* ---- pestañas ---- */
-  const tabs = [['resumen', 'Resumen', ''], ['postulaciones', 'Postulaciones', badge(pendingApps.length, true)],
-    ['alumnos', 'Alumnos', badge(A.enrollments.length, false)], ['liberar', 'Liberar', ''], ['certificados', 'Certificados', badge(pendingCerts.length, true)], ['contenido', 'Contenido', '']];
+  const cPending = A.certs.filter((x) => x.courseId === cid && x.status !== 'issued');
+  const cIssued = A.certs.filter((x) => x.courseId === cid && x.status === 'issued');
+  const tabs = cid ? [['alumnos', 'Alumnos', badge(scoped.length, false)], ['liberar', 'Liberar', ''], ['contenido', 'Contenido', ''], ['certificados', 'Certificados', badge(cPending.length, true)]]
+    : [['resumen', 'Cursos y resumen', ''], ['postulaciones', 'Postulaciones', badge(pendingApps.length, true)]];
+  const base = cid ? `#/admin/c/${cid}/` : '#/admin/';
   const nav = `<nav class="mb-7 flex gap-1 overflow-x-auto border-b border-white/10" aria-label="Secciones de administración">${tabs.map(([k, label, b]) =>
-    `<a href="#/admin/${k}" ${k === tab ? 'aria-current="page"' : ''} class="-mb-px shrink-0 border-b-2 px-4 py-2.5 text-sm transition ${k === tab ? 'border-emerald-400 font-semibold text-white' : 'border-transparent text-white/60 hover:text-white'}">${label}${b}</a>`).join('')}</nav>`;
+    `<a href="${base}${k}" ${k === tab ? 'aria-current="page"' : ''} class="-mb-px shrink-0 border-b-2 px-4 py-2.5 text-sm transition ${k === tab ? 'border-emerald-400 font-semibold text-white' : 'border-transparent text-white/60 hover:text-white'}">${label}${b}</a>`).join('')}</nav>`;
 
   let body = '';
 
@@ -1321,14 +1330,22 @@ function adminView() {
       <p class="mt-1 font-display text-2xl font-bold ${warn ? 'text-amber-300' : ''}">${value}</p><p class="text-xs text-white/50">${sub}</p></div>`;
     const attention = pendingApps.length || pendingCerts.length
       ? `${pendingApps.length ? `<div><div class="mb-2 flex items-center justify-between"><h3 class="text-sm font-semibold">Postulaciones pendientes</h3><a href="#/admin/postulaciones" class="text-xs text-cyan-300 hover:text-cyan-200">Ver todas</a></div><div class="space-y-3">${pendingApps.slice(0, 3).map(appCard).join('')}</div></div>` : ''}
-         ${pendingCerts.length ? `<div><div class="mb-2 flex items-center justify-between"><h3 class="text-sm font-semibold">Certificados por aprobar</h3><a href="#/admin/certificados" class="text-xs text-cyan-300 hover:text-cyan-200">Ver todos</a></div><div class="space-y-3">${pendingCerts.slice(0, 3).map(certCard).join('')}</div></div>` : ''}`
+         ${pendingCerts.length ? `<div><div class="mb-2 flex items-center justify-between"><h3 class="text-sm font-semibold">Certificados por aprobar</h3><a href="#/admin/c/${esc(pendingCerts[0].courseId)}/certificados" class="text-xs text-cyan-300 hover:text-cyan-200">Abrir curso</a></div><div class="space-y-3">${pendingCerts.slice(0, 3).map(certCard).join('')}</div></div>` : ''}`
       : `<div class="${card} px-5 py-6 text-center"><p class="font-semibold text-emerald-300">Todo al día</p><p class="mt-1 text-sm text-white/60">No tienes postulaciones ni certificados pendientes.</p></div>`;
-    const courseRows = S.catalog.map((c) => {
+    const courseCards = S.catalog.map((c) => {
       const enrolled = A.enrollments.filter((e) => (e.courses || []).includes(c.id));
       const ap = enrolled.length ? Math.round(enrolled.reduce((n, e) => n + progOf(e.email, c.id), 0) / enrolled.length) : null;
-      return `<tr class="border-t border-white/10"><td class="py-3 pr-4 text-sm font-medium">${esc(c.title)}${c.status === 'in_development' ? ' <span class="ml-1 rounded bg-amber-400/90 px-1.5 py-0.5 text-[10px] font-semibold text-slate-900">En desarrollo</span>' : ''}</td>
-        <td class="py-3 pr-4 text-sm text-white/70">${enrolled.length}</td><td class="py-3 pr-4 text-sm text-white/70">${ap === null ? '—' : ap + '%'}</td>
-        <td class="py-3 pr-4 text-sm text-white/70">${coverage(c)} de ${sessCount(c)}</td><td class="py-3 text-sm text-white/70">${quizCount(c)}</td></tr>`;
+      const pc = A.certs.filter((x) => x.courseId === c.id && x.status !== 'issued').length;
+      return `<a href="#/admin/c/${esc(c.id)}/alumnos" class="${card} au-lift group flex flex-col overflow-hidden">
+        <img src="${esc(c.cover)}" alt="" class="aspect-[2/1] w-full object-cover">
+        <div class="flex flex-1 flex-col p-4"><p class="font-display text-base font-bold leading-snug">${esc(c.title)}${c.status === 'in_development' ? ' <span class="ml-1 rounded bg-amber-400/90 px-1.5 py-0.5 align-middle text-[10px] font-semibold text-slate-900">En desarrollo</span>' : ''}</p>
+          <dl class="mt-3 grid grid-cols-4 gap-2 text-center">
+            <div><dt class="text-[10px] uppercase tracking-wider text-white/40">Alumnos</dt><dd class="text-sm font-semibold">${enrolled.length}</dd></div>
+            <div><dt class="text-[10px] uppercase tracking-wider text-white/40">Avance</dt><dd class="text-sm font-semibold">${ap === null ? '—' : ap + '%'}</dd></div>
+            <div><dt class="text-[10px] uppercase tracking-wider text-white/40">Con video</dt><dd class="text-sm font-semibold">${coverage(c)}/${sessCount(c)}</dd></div>
+            <div><dt class="text-[10px] uppercase tracking-wider text-white/40">Eval.</dt><dd class="text-sm font-semibold">${quizCount(c)}</dd></div></dl>
+          <p class="mt-3 flex items-center justify-between text-sm font-semibold text-emerald-300">Administrar este curso <span aria-hidden="true">→</span></p>
+          ${pc ? `<p class="mt-1 text-xs text-amber-300">${pc} certificado${pc === 1 ? '' : 's'} por aprobar</p>` : ''}</div></a>`;
     }).join('');
     body = `<div class="mb-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
         ${stat('Alumnos activos', activeN, `de ${A.enrollments.length} registrados`)}
@@ -1337,10 +1354,8 @@ function adminView() {
         ${stat('Avance promedio', avgProg === null ? '—' : avgProg + '%', 'de los alumnos inscritos')}
       </div>
       <section class="mb-8 space-y-5"><h2 class="text-sm font-semibold uppercase tracking-wider text-white/50">Requiere tu atención</h2>${attention}</section>
-      <section><h2 class="mb-3 text-sm font-semibold uppercase tracking-wider text-white/50">Cursos</h2>
-        <div class="${card} overflow-x-auto px-5 py-2"><table class="w-full text-left"><thead><tr class="text-[11px] uppercase tracking-wider text-white/40">
-          <th class="py-3 pr-4 font-medium">Curso</th><th class="py-3 pr-4 font-medium">Alumnos</th><th class="py-3 pr-4 font-medium">Avance</th><th class="py-3 pr-4 font-medium">Sesiones con contenido</th><th class="py-3 font-medium">Evaluaciones</th></tr></thead>
-          <tbody>${courseRows}</tbody></table></div></section>`;
+      <section><h2 class="mb-3 text-sm font-semibold uppercase tracking-wider text-white/50">Cursos · elige uno para administrarlo</h2>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">${courseCards}</div></section>`;
   }
 
   /* ---- POSTULACIONES ---- */
@@ -1366,7 +1381,7 @@ function adminView() {
       return `<div class="mt-3 border-t border-white/10 pt-3"><p class="text-xs text-white/50">Evaluaciones de este alumno: intentos, minutos y plazo. Vacío = valores del curso.</p><div class="mt-2 space-y-1.5">${rows}</div></div>`;
     };
     const relPanel = (e) => {
-      const cs = (e.courses || []).map((id) => S.catalog.find((x) => x.id === id)).filter(Boolean);
+      const cs = [curso];
       if (!cs.length) return '';
       const tot = (c) => sessionsOf(c).length + c.modules.filter((m) => hasQuiz(c.id, m.id)).length;
       const sum = cs.map((c) => (e.releaseAll?.includes(c.id) ? 'todo' : `${relIds(c, e)}/${tot(c)}`)).join(' · ');
@@ -1389,12 +1404,12 @@ function adminView() {
         <summary class="flex cursor-pointer list-none items-center justify-between px-3.5 py-2.5 text-sm"><span class="font-medium">Contenido liberado</span><span class="text-xs text-white/50">${esc(sum)}</span></summary>
         <div class="px-3.5 pb-3.5">${secs}</div></details>`;
     };
-    const groupOpts = [...new Set(A.enrollments.flatMap((e) => e.groups || []))].sort();
-    const checks = S.catalog.map((c) => `<label class="inline-flex cursor-pointer items-center gap-1.5 text-sm"><input type="checkbox" name="new-course" value="${esc(c.id)}"> ${esc(c.title)}</label>`).join('');
-    const rows = A.enrollments.map((e) => {
-      const chips = S.catalog.map((c) => `<label class="cursor-pointer"><input type="checkbox" class="peer sr-only" data-act="enr-course" data-email="${esc(e.email)}" data-cid="${esc(c.id)}" ${(e.courses || []).includes(c.id) ? 'checked' : ''}>
+    const groupOpts = [...new Set(scoped.flatMap((e) => e.groups || []))].sort();
+    const checks = `<label class="inline-flex items-center gap-1.5 text-sm text-white/70"><input type="checkbox" name="new-course" value="${esc(curso.id)}" checked disabled> Se inscribe en ${esc(curso.title)}</label>`;
+    const rows = scoped.map((e) => {
+      const chips = [curso].map((c) => `<label class="cursor-pointer"><input type="checkbox" class="peer sr-only" data-act="enr-course" data-email="${esc(e.email)}" data-cid="${esc(c.id)}" ${(e.courses || []).includes(c.id) ? 'checked' : ''}>
         <span class="inline-flex items-center rounded-lg border border-white/10 px-2.5 py-1 text-xs text-white/40 transition peer-checked:border-emerald-400/40 peer-checked:bg-emerald-400/10 peer-checked:text-emerald-200 peer-focus-visible:ring-2 peer-focus-visible:ring-cyan-400/60">${esc(c.title)}</span></label>`).join('');
-      const bars = (e.courses || []).map((cid) => { const c = S.catalog.find((x) => x.id === cid); if (!c) return ''; const n = progOf(e.email, cid);
+      const bars = [cid].map((cid) => { const c = S.catalog.find((x) => x.id === cid); if (!c) return ''; const n = progOf(e.email, cid);
         return `<div class="min-w-[9rem] flex-1"><div class="mb-1 flex justify-between text-[11px] text-white/45"><span class="truncate pr-2">${esc(c.title)}</span><span>${n}%</span></div>${bar(n)}</div>`; }).join('');
       return `<div data-row data-search="${esc(((e.name || '') + ' ' + e.email).toLowerCase())}" data-courses=",${esc((e.courses || []).join(','))}," data-groups=",${esc((e.groups || []).join(','))}," class="${card} p-4">
         <div class="flex flex-wrap items-start justify-between gap-3">
@@ -1410,9 +1425,9 @@ function adminView() {
     }).join('');
     body = `<div class="mb-5 flex flex-wrap items-center gap-3">
         <input id="al-q" type="search" placeholder="Buscar por nombre o correo…" class="${input} sm:w-72" aria-label="Buscar alumno">
-        <select id="al-course" class="rounded-lg border border-white/10 bg-base px-3 py-2 text-sm text-white/90" aria-label="Filtrar por curso"><option value="">Todos los cursos</option>${S.catalog.map((c) => `<option value="${esc(c.id)}">${esc(c.title)}</option>`).join('')}</select>
+        <input type="hidden" id="al-course" value="${esc(cid)}">
         <select id="al-group" class="rounded-lg border border-white/10 bg-base px-3 py-2 text-sm text-white/90" aria-label="Filtrar por grupo"><option value="">Todos los grupos</option>${groupOpts.map((g) => `<option value="${esc(g)}">${esc(g)}</option>`).join('')}</select>
-        <span id="al-count" class="text-sm text-white/50">${A.enrollments.length} alumno${A.enrollments.length === 1 ? '' : 's'}</span>
+        <span id="al-count" class="text-sm text-white/50">${scoped.length} alumno${scoped.length === 1 ? '' : 's'}</span>
         <div class="ml-auto flex gap-2"><button data-act="export-csv" class="${ghost}">Exportar CSV</button></div></div>
       <details class="${card} mb-5"><summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-semibold"><span>Agregar alumno manualmente</span>${ICON.chev}</summary>
         <form data-act="enr-add" class="grid items-end gap-3 border-t border-white/10 p-4 md:grid-cols-[1fr_1fr_auto]">
@@ -1421,14 +1436,14 @@ function adminView() {
           <button class="${btnPrimary}" style="${gradient}">Agregar</button>
           <div class="flex flex-wrap gap-x-5 gap-y-2 md:col-span-3">${checks}</div></form></details>
       <div class="space-y-3">${rows}</div>
-      <p id="al-empty" class="${A.enrollments.length ? 'hidden ' : ''}${card} px-5 py-8 text-center text-sm text-white/55">${A.enrollments.length ? 'Ningún alumno coincide con la búsqueda.' : 'Aún no hay alumnos.'}</p>`;
+      <p id="al-empty" class="${scoped.length ? 'hidden ' : ''}${card} px-5 py-8 text-center text-sm text-white/55">${scoped.length ? 'Ningún alumno coincide con la búsqueda.' : 'Aún no hay alumnos en este curso. Se agregan al aprobar una postulación o con «Agregar alumno manualmente».'}</p>`;
   }
 
   /* ---- LIBERAR (clase en vivo) ---- */
   if (tab === 'liberar') {
     const L = A.live || (A.live = { cid: '', group: '', item: '', off: new Set() });
-    if (!S.catalog.some((x) => x.id === L.cid)) L.cid = S.catalog[0]?.id;
-    const c = S.catalog.find((x) => x.id === L.cid);
+    if (L.cid !== cid) { L.cid = cid; L.group = ''; L.item = ''; L.off = new Set(); }
+    const c = curso;
     const items = relItems(c);
     if (!items.some((x) => x.id === L.item)) L.item = items[0]?.id || '';
     const inCourse = A.enrollments.filter((e) => e.active !== false && (e.courses || []).includes(c.id));
@@ -1449,7 +1464,6 @@ function adminView() {
     }).join('');
     body = `<p class="mb-4 text-sm text-white/60">Elige el curso y la sesión, marca a los alumnos presentes y libera. Aparece en su pantalla al instante, sin que recarguen. Las evaluaciones se habilitan solas al liberar todo su módulo, y también puedes liberarlas aparte eligiéndolas en la lista.</p>
       <div class="mb-5 flex flex-wrap items-center gap-3">
-        <select data-act="live-course" class="${sel}" aria-label="Curso">${S.catalog.map((x) => `<option value="${esc(x.id)}" ${x.id === c.id ? 'selected' : ''}>${esc(x.title)}</option>`).join('')}</select>
         <select data-act="live-group" class="${sel}" aria-label="Grupo"><option value="">Todos los grupos</option>${groups.map((g) => `<option value="${esc(g)}" ${g === L.group ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select>
         <select data-act="live-item" class="${sel} min-w-0 flex-1 sm:max-w-xl" aria-label="Sesión">${itemOpts}</select></div>
       <div class="mb-4 flex flex-wrap gap-2">
@@ -1469,16 +1483,16 @@ function adminView() {
 
   /* ---- CERTIFICADOS ---- */
   if (tab === 'certificados') {
-    body = `<p class="mb-4 text-sm text-white/60">Los alumnos lo solicitan al completar un curso. Antes de aprobar, revisa su progreso: es un dato que registra el propio alumno.</p>
-      <h2 class="mb-3 text-sm font-semibold uppercase tracking-wider text-white/50">Por aprobar${badge(pendingCerts.length, true)}</h2>
-      <div class="space-y-3">${pendingCerts.map(certCard).join('') || `<div class="${card} px-5 py-6 text-center text-sm text-white/55">Sin solicitudes pendientes.</div>`}</div>
-      <h2 class="mb-3 mt-8 text-sm font-semibold uppercase tracking-wider text-white/50">Emitidos${badge(issuedCerts.length, false)}</h2>
-      <div class="space-y-3">${issuedCerts.map(certCard).join('') || `<div class="${card} px-5 py-6 text-center text-sm text-white/55">Aún no has emitido certificados.</div>`}</div>`;
+    body = `<p class="mb-4 text-sm text-white/60">Los alumnos de este curso lo solicitan al completarlo. Antes de aprobar, revisa su progreso: es un dato que registra el propio alumno.</p>
+      <h2 class="mb-3 text-sm font-semibold uppercase tracking-wider text-white/50">Por aprobar${badge(cPending.length, true)}</h2>
+      <div class="space-y-3">${cPending.map(certCard).join('') || `<div class="${card} px-5 py-6 text-center text-sm text-white/55">Sin solicitudes pendientes.</div>`}</div>
+      <h2 class="mb-3 mt-8 text-sm font-semibold uppercase tracking-wider text-white/50">Emitidos${badge(cIssued.length, false)}</h2>
+      <div class="space-y-3">${cIssued.map(certCard).join('') || `<div class="${card} px-5 py-6 text-center text-sm text-white/55">Aún no has emitido certificados de este curso.</div>`}</div>`;
   }
 
   /* ---- CONTENIDO ---- */
   if (tab === 'contenido') {
-    const course = S.catalog.find((c) => c.id === A.courseId) || S.catalog[0];
+    const course = curso;
     const pv = S.priv[course.id] || {};
     const ovs = pv.sessions || {};
     const mods = course.modules.map((m, mi) => {
@@ -1511,7 +1525,7 @@ function adminView() {
     }).join('');
     body = `<div class="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div><p class="text-sm text-white/60">La estructura (módulos y sesiones) sale de la vitrina. Aquí agregas el video, los materiales y las evaluaciones.</p></div>
-        <select data-act="admin-course" class="rounded-lg border border-white/10 bg-base px-3 py-2 text-sm" aria-label="Curso">${S.catalog.map((c) => `<option value="${esc(c.id)}" ${c.id === course.id ? 'selected' : ''}>${esc(c.title)}</option>`).join('')}</select></div>
+</div>
       <details class="${card} mb-5"><summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm"><span>Formato de las evaluaciones</span>${ICON.chev}</summary>
         <div class="border-t border-white/10 px-4 py-3 text-xs leading-relaxed text-white/60"><code>?</code> pregunta · <code>-</code> opción incorrecta · <code>+</code> opción correcta (una sola) · <code>=</code> explicación opcional. Deja una línea en blanco entre preguntas. Un módulo sin texto no tiene evaluación. Las respuestas correctas no llegan al navegador del alumno: las corrige el servidor.</div></details>
       <div class="${card} mb-5 flex flex-wrap items-center justify-between gap-3 px-4 py-3"><div><p class="text-sm font-medium">Cargar evaluaciones desde un archivo</p><p class="text-xs text-white/50">Archivo .json con las evaluaciones de los módulos. Llena los formularios de abajo para que los revises; no se publica nada hasta que pulses Guardar contenido.</p></div>
@@ -1523,7 +1537,9 @@ function adminView() {
   }
 
   return `${topbar('admin')}
-  <h1 class="mb-5 font-display text-2xl font-bold">Administración</h1>
+  ${cid ? `<nav class="mb-1 text-sm" aria-label="Ruta"><a href="#/admin" class="text-emerald-300 hover:text-emerald-200">← Todos los cursos</a></nav>
+  <h1 class="mb-5 flex flex-wrap items-center gap-3 font-display text-2xl font-bold">${esc(curso.title)}<span class="rounded-full border border-white/15 px-2.5 py-0.5 text-xs font-medium text-white/60">Administración del curso</span></h1>`
+    : `<h1 class="mb-5 font-display text-2xl font-bold">Administración</h1>`}
   ${flash}${nav}${body}`;
 }
 
@@ -1531,7 +1547,7 @@ function adminView() {
 function parseRoute() {
   const p = location.hash.replace(/^#\/?/, '').split('/');
   if (p[0] === 'c' && p[1]) return { v: 'course', cid: p[1], sid: p[2] };
-  if (p[0] === 'admin') return { v: 'admin', tab: p[1] || '' };
+  if (p[0] === 'admin') return p[1] === 'c' && p[2] ? { v: 'admin', cid: p[2], tab: p[3] || '' } : { v: 'admin', tab: p[1] || '' };
   if (p[0] === 'certs') return { v: 'certs' };
   return { v: 'home' };
 }
@@ -1549,11 +1565,12 @@ async function render() {
     const noAccess = !S.isAdmin && (!S.enr || S.enr.active === false || !(S.enr.courses || []).length);
     if (noAccess) { root.innerHTML = noAccessView(); return; }
     if (r.v === 'certs') {
-      if (S.isAdmin) { location.hash = '#/admin/certificados'; return; }
+      if (S.isAdmin) { location.hash = '#/admin'; return; }
       root.innerHTML = certsView();
     } else if (r.v === 'admin') {
       if (!S.isAdmin) { location.hash = '#/'; return; }
       if (!S.admin) { root.innerHTML = `${topbar('admin')}<p class="text-white/60 text-sm">Cargando…</p>`; await loadAdmin(); }
+      for (const c of S.catalog) if (!(c.id in S.priv)) S.priv[c.id] = (await S.api.getPrivate(c.id, true)) || {};
       root.innerHTML = adminView();
     } else if (r.v === 'course') {
       if (!(r.cid in S.priv)) S.priv[r.cid] = (await S.api.getPrivate(r.cid, S.isAdmin)) || {};
@@ -1678,9 +1695,10 @@ root.addEventListener('submit', async (e) => {
   e.preventDefault();
   const f = e.target;
   const email = norm(f.email.value);
-  const courses = [...f.querySelectorAll('[name=new-course]:checked')].map((i) => i.value);
+  const prev = S.admin?.enrollments.find((x) => x.email === email);
+  const courses = [...new Set([...(prev?.courses || []), S.admin.courseId])];
   try {
-    await S.api.saveEnrollment(email, { name: f.name.value.trim(), courses, active: true, createdAt: new Date().toISOString() });
+    await S.api.saveEnrollment(email, { name: f.name.value.trim() || prev?.name || '', courses, active: true, ...(prev ? {} : { createdAt: new Date().toISOString() }) });
     S.admin = null; await render();
   } catch (err) { alert('Error: ' + (err.message || err)); }
 });
@@ -1804,7 +1822,7 @@ root.addEventListener('click', async (e) => {
       await S.api.requestCert(code, data);
       S.certs.push({ code, ...data }); await render();
     }
-    if (act === 'export-csv') exportCsv();
+    if (act === 'export-csv') exportCsv(S.admin.courseId);
     if (act === 'enr-delete') {
       if (!confirm('¿Eliminar a ' + b.dataset.email + '? Perderá el acceso.')) return;
       await S.api.deleteEnrollment(b.dataset.email); S.admin = null; await render();
