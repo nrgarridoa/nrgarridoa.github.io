@@ -10,8 +10,21 @@ sitemap: false
 
 
 
-<div id="aula-root" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 min-h-[60vh]">
-  <p class="text-white/60 text-sm">Cargando aula…</p>
+<!-- Conexiones y modulos que el aula necesita, pedidos desde ya para acortar la espera -->
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js">
+
+<div id="aula-root" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 min-h-[60vh]" aria-busy="true">
+  <div class="au-skel" role="status" aria-label="Cargando aula">
+    <div class="au-skel-line" style="width:12rem;height:2rem"></div>
+    <div class="au-skel-line" style="width:20rem;height:1rem;margin-top:.6rem"></div>
+    <div class="au-skel-row"><div class="au-skel-box"></div><div class="au-skel-box"></div><div class="au-skel-box"></div></div>
+    <div class="au-skel-box" style="height:12rem;margin-top:1.5rem"></div>
+  </div>
 </div>
 <noscript><p class="max-w-3xl mx-auto px-6 py-10 text-white/70">El aula virtual requiere JavaScript.</p></noscript>
 

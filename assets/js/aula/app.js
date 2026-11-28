@@ -110,15 +110,16 @@ async function firebaseApi() {
     getEnrollment: (e) => read(F.doc(db, 'enrollments', e)),
     // Contenido privado: documento del curso (solo datos generales) + un documento por sesion/evaluacion
     // en courses/{curso}/content/{id}. Las reglas solo dejan leer los liberados al alumno.
-    getPrivate: async (c, asAdmin) => {
+    getPrivate: async (c, asAdmin, light) => {
       const meta = (await read(F.doc(db, 'courses', c)).catch(() => null)) || {};
       const out = { pass: meta.pass, requiredSessions: meta.requiredSessions || 0, requiredQuizzes: meta.requiredQuizzes || 0, quizMeta: meta.quizMeta || {}, sessions: {}, quizzes: {} };
-      if (asAdmin) {
+      if (asAdmin && !light) {
         (await F.getDocs(F.collection(db, 'courses', c, 'content'))).forEach((d) => {
           if (d.id.startsWith('q-')) out.quizzes[d.id.slice(2)] = d.data(); else out.sessions[d.id] = d.data();
         });
         out.quizMeta = Object.fromEntries(Object.entries(out.quizzes).map(([m, z]) => [m, { ...(meta.quizMeta?.[m] || {}), n: (z.questions || []).length }]));
       }
+      if (light) out._light = true;
       return out;
     },
     getItem: (c, item) => read(F.doc(db, 'courses', c, 'content', item)),
@@ -348,7 +349,7 @@ async function loadUserData() {
   S.prog = {}; S.priv = {};
   if (!S.isAdmin && !S.unwatch) S.unwatch = S.api.watchEnrollment(S.user.email, onEnrChange);
   await Promise.all(myCourses().map(async (c) => {
-    S.priv[c.id] = (await S.api.getPrivate(c.id, S.isAdmin)) || {};
+    S.priv[c.id] = (await S.api.getPrivate(c.id, S.isAdmin, S.isAdmin)) || {};   // el admin entra con lo ligero; el contenido completo se pide al abrir un curso o la administracion
     S.prog[c.id] = (await S.api.getProgress(S.user.email, c.id)) || {};
   }));
   S.certs = await S.api.listMyCerts(S.user.email);
@@ -1178,7 +1179,7 @@ function courseView(cid, sid) {
 /* ---------- administración ---------- */
 async function loadAdmin() {
   const enrollments = (await S.api.listEnrollments()).sort((a, b) => a.email.localeCompare(b.email));
-  await Promise.all(S.catalog.map(async (c) => { if (!(c.id in S.priv)) S.priv[c.id] = (await S.api.getPrivate(c.id, true)) || {}; }));
+  await Promise.all(S.catalog.map(async (c) => { if (!(c.id in S.priv) || S.priv[c.id]._light) S.priv[c.id] = (await S.api.getPrivate(c.id, true)) || {}; }));
   const progress = {};
   await Promise.all(enrollments.flatMap((e) => (e.courses || []).map(async (cid) => {
     (progress[e.email] ||= {})[cid] = (await S.api.getProgress(e.email, cid)) || {};
@@ -1570,10 +1571,10 @@ async function render() {
     } else if (r.v === 'admin') {
       if (!S.isAdmin) { location.hash = '#/'; return; }
       if (!S.admin) { root.innerHTML = `${topbar('admin')}<p class="text-white/60 text-sm">Cargando…</p>`; await loadAdmin(); }
-      for (const c of S.catalog) if (!(c.id in S.priv)) S.priv[c.id] = (await S.api.getPrivate(c.id, true)) || {};
+      for (const c of S.catalog) if (!(c.id in S.priv) || S.priv[c.id]._light) S.priv[c.id] = (await S.api.getPrivate(c.id, true)) || {};
       root.innerHTML = adminView();
     } else if (r.v === 'course') {
-      if (!(r.cid in S.priv)) S.priv[r.cid] = (await S.api.getPrivate(r.cid, S.isAdmin)) || {};
+      if (!(r.cid in S.priv) || S.priv[r.cid]._light) S.priv[r.cid] = (await S.api.getPrivate(r.cid, S.isAdmin)) || {};
       { const cc = S.catalog.find((x) => x.id === r.cid); if (cc && myCourses().includes(cc)) await ensureItem(r.cid, curOf(cc, r.sid)); }
       { // evaluación: información previa o pantalla completa
         const cc = S.catalog.find((x) => x.id === r.cid), it = cc && myCourses().includes(cc) ? curOf(cc, r.sid) : null;
@@ -1639,7 +1640,7 @@ root.addEventListener('change', async (e) => {
   try {
     if (act === 'admin-course') {
       S.admin.courseId = t.value;
-      if (!(t.value in S.priv)) S.priv[t.value] = (await S.api.getPrivate(t.value, true)) || {};
+      if (!(t.value in S.priv) || S.priv[t.value]._light) S.priv[t.value] = (await S.api.getPrivate(t.value, true)) || {};
       root.innerHTML = adminView();
     }
     if (act === 'quiz-import') {

@@ -19,28 +19,27 @@ permalink: /cursos/
 {% assign cats = cats | uniq | sort %}
 {% assign areas = areas | uniq | sort %}
 
-{% assign levels = "" | split: "" %}
-{% for c in items %}{% if c.level %}{% assign levels = levels | push: c.level %}{% endif %}{% endfor %}
-{% assign levels = levels | uniq | sort %}
+
 
 <script>
+  const ITEMS = [
+      {% for c in items %}{ f: {% if c.featured %}true{% else %}false{% endif %}, cat: {{ c.category | default: '' | jsonify }}, area: {{ c.area | default: '' | jsonify }}, level: [{% assign lv = c.level | replace: '–', '-' | split: '-' %}{% for l in lv %}{{ l | strip | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}], x: {{ c.title | append: ' ' | append: c.subtitle | append: ' ' | append: c.tools | join: ' ' | jsonify }} }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ];
   window.COURSES_DATA = {
     groups: [
       { id: 'cat', label: 'Herramienta', all: 'Todas las herramientas', values: {{ cats | jsonify }} },
       { id: 'area', label: 'Área', all: 'Todas las áreas', values: {{ areas | jsonify }} },
-      { id: 'level', label: 'Nivel', all: 'Todos los niveles', values: {{ levels | jsonify }} }
-    ].filter((g) => g.values.length > 1),
-    items: [
-      {% for c in items %}{ f: {% if c.featured %}true{% else %}false{% endif %}, cat: {{ c.category | default: '' | jsonify }}, area: {{ c.area | default: '' | jsonify }}, level: {{ c.level | default: '' | jsonify }}, x: {{ c.title | append: ' ' | append: c.subtitle | append: ' ' | append: c.tools | join: ' ' | jsonify }} }{% unless forloop.last %},{% endunless %}
-      {% endfor %}
-    ]
+      { id: 'level', label: 'Nivel', all: 'Todos los niveles', values: ['Básico', 'Intermedio', 'Avanzado'] }
+    ].map((g) => (g.id === 'level' ? { ...g, values: g.values.filter((v) => ITEMS.some((it) => it.level.includes(v))) } : g)).filter((g) => g.values.length > 1),
+    items: ITEMS
   };
   document.addEventListener('alpine:init', () => {
     Alpine.data('coursesFilter', () => ({
       items: window.COURSES_DATA.items, groups: window.COURSES_DATA.groups,
       q: '', sel: {}, open: '',
       init() { this.groups.forEach((g) => { this.sel[g.id] = ''; }); },
-      has(it, g, v) { return it[g.id] === v; },
+      has(it, g, v) { const x = it[g.id]; return Array.isArray(x) ? x.includes(v) : x === v; },
       ok(i, skip) {
         const it = this.items[i], q = this.q.trim().toLowerCase();
         if (q && !it.x.toLowerCase().includes(q)) return false;

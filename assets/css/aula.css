@@ -278,3 +278,12 @@ body.aula .bg-white\/\[\.03\], body.aula .bg-white\/\[0\.03\], body.aula .bg-whi
 .nb-cells > .nb-cell:last-child > .nb-add { opacity: 1; }
 .nb-add-top { opacity: 0; height: 22px; }
 @media (hover: none) { .nb-add, .nb-add-top, .nb-ctools { opacity: 1; } }
+
+/* Esqueleto de carga: se ve al instante mientras arranca el aula */
+.au-skel-line, .au-skel-box { background: linear-gradient(90deg, #E5EAF0 25%, #F1F4F8 50%, #E5EAF0 75%); background-size: 200% 100%; border-radius: 12px; animation: au-shimmer 1.4s ease-in-out infinite; }
+.au-skel-line { border-radius: 8px; }
+.au-skel-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+.au-skel-box { height: 6rem; }
+@keyframes au-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+@media (max-width: 640px) { .au-skel-row { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .au-skel-line, .au-skel-box { animation: none; } }
