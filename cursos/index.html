@@ -7,6 +7,9 @@ permalink: /cursos/
 
 {% assign items = site.courses | where_exp: 'c','c.status != "draft"' | where_exp: 'c','c.status != "hidden"' | sort: 'order' %}
 
+{% assign featured = items | where: 'featured', true | first %}
+{% assign total_hours = 0 %}{% assign total_sessions = 0 %}
+{% for c in items %}{% assign total_hours = total_hours | plus: c.hours %}{% for m in c.modules %}{% assign total_sessions = total_sessions | plus: m.sessions.size %}{% endfor %}{% endfor %}
 {% assign cats = "" | split: "" %}
 {% assign areas = "" | split: "" %}
 {% for c in items %}
@@ -16,7 +19,7 @@ permalink: /cursos/
 {% assign cats = cats | uniq | sort %}
 {% assign areas = areas | uniq | sort %}
 
-{% capture items_json %}[{% for c in items %}{"c":{{ c.category | default: '' | jsonify }},"a":{{ c.area | default: '' | jsonify }},"t":{{ c.title | append: ' ' | append: c.subtitle | append: ' ' | append: c.tools | join: ' ' | downcase | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]{% endcapture %}
+{% capture items_json %}[{% for c in items %}{"f":{% if c.featured %}true{% else %}false{% endif %},"c":{{ c.category | default: '' | jsonify }},"a":{{ c.area | default: '' | jsonify }},"t":{{ c.title | append: ' ' | append: c.subtitle | append: ' ' | append: c.tools | join: ' ' | downcase | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]{% endcapture %}
 
 <section class="max-w-6xl mx-auto px-6 py-12"
          x-data="{
@@ -28,15 +31,55 @@ permalink: /cursos/
                && (this.area === 'Todos' || it.a === this.area)
                && (!this.q.trim() || it.t.includes(this.q.trim().toLowerCase()));
            },
+           show(i) { return this.ok(i) && (this.filtered || !this.items[i].f) },
            get n() { return this.items.filter((_, i) => this.ok(i)).length },
            get filtered() { return this.q.trim() !== '' || this.cat !== 'Todos' || this.area !== 'Todos' },
            reset() { this.q = ''; this.cat = 'Todos'; this.area = 'Todos'; }
          }">
 
-  <header class="mb-8 max-w-3xl">
-    <h1 class="text-3xl font-display font-bold">Cursos</h1>
-    <p class="text-white/70 mt-2">Formación técnica y aplicada, con contenido y práctica en un aula virtual.</p>
+  <header class="mb-10 flex flex-wrap items-end justify-between gap-6">
+    <div class="max-w-3xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-300/90">Cursos · Aula virtual</p>
+      <h1 class="mt-2 text-3xl sm:text-4xl font-display font-bold leading-tight">Aprende con datos y casos de minería</h1>
+      <p class="mt-3 text-white/70 max-w-2xl">Formación técnica y aplicada: contenido ordenado por módulos, práctica con notebooks que se ejecutan en el aula y evaluaciones con certificado verificable.</p>
+    </div>
+    {% if items.size > 0 %}
+    <dl class="flex gap-3 text-center">
+      <div class="rounded-xl border border-white/10 bg-white/5 px-4 py-2.5"><dt class="text-[11px] uppercase tracking-wider text-white/50">Cursos</dt><dd class="font-display text-xl font-bold">{{ items.size }}</dd></div>
+      <div class="rounded-xl border border-white/10 bg-white/5 px-4 py-2.5"><dt class="text-[11px] uppercase tracking-wider text-white/50">Sesiones</dt><dd class="font-display text-xl font-bold">{{ total_sessions }}</dd></div>
+      <div class="rounded-xl border border-white/10 bg-white/5 px-4 py-2.5"><dt class="text-[11px] uppercase tracking-wider text-white/50">Horas</dt><dd class="font-display text-xl font-bold">{{ total_hours }}</dd></div>
+    </dl>
+    {% endif %}
   </header>
+
+  {% if featured %}
+  <!-- Curso destacado -->
+  <article x-show="!filtered" class="group mb-10 grid overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] shadow-soft lg:grid-cols-12">
+    <a href="{{ featured.url | relative_url }}" class="relative block overflow-hidden lg:col-span-7" aria-label="Ver {{ featured.title | escape }}">
+      <img src="{{ featured.cover | default: site.assets.default_course_cover | relative_url }}" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-125 object-cover opacity-90 blur-2xl">
+      <div class="relative flex h-full items-center">
+        <img src="{{ featured.cover | default: site.assets.default_course_cover | relative_url }}" alt="Portada del curso {{ featured.title | escape }}" width="1280" height="640" fetchpriority="high"
+             class="w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]">
+      </div>
+      {% if featured.status == "in_development" %}<span class="absolute left-4 top-4 rounded-full bg-amber-400 px-3 py-1 text-xs font-bold text-slate-900 shadow">En desarrollo</span>{% endif %}
+    </a>
+    <div class="flex flex-col p-6 sm:p-8 lg:col-span-5">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-sky-300/90">Destacado · {{ featured.category }}{% if featured.area %} · {{ featured.area }}{% endif %}</p>
+      <h2 class="mt-2 font-display text-2xl font-bold leading-tight">{{ featured.title }}</h2>
+      <p class="mt-2 text-sm leading-relaxed text-white/70">{{ featured.subtitle }}</p>
+      <ul class="mt-4 space-y-2 text-sm text-white/80">
+        {% for o in featured.outcomes limit:3 %}
+        <li class="flex gap-2"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>{{ o }}</span></li>
+        {% endfor %}
+      </ul>
+      <div class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-white/60"><span>{{ featured.modules.size }} módulos</span><span>{{ featured.hours }} horas</span><span>{{ featured.level }}</span><span>{{ featured.modality }}</span></div>
+      <div class="mt-auto flex flex-wrap gap-3 pt-6">
+        <a href="{{ featured.url | relative_url }}" class="inline-flex items-center rounded-lg px-5 py-2.5 text-sm font-semibold text-white" style="background:linear-gradient(135deg,#0068FF,#00D2FF);">Ver temario completo</a>
+        <button type="button" onclick="window.dispatchEvent(new CustomEvent('open-apply',{detail:{course:'{{ featured.slug }}'}}))" class="rounded-lg border border-white/20 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10">Postular</button>
+      </div>
+    </div>
+  </article>
+  {% endif %}
 
   {% if items.size > 0 %}
   <!-- Filtros -->
@@ -71,7 +114,7 @@ permalink: /cursos/
   {% else %}
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {% for course in items %}
-        <div x-show="ok({{ forloop.index0 }})" x-transition>
+        <div x-show="show({{ forloop.index0 }})" x-transition>
           {% include components/course-card.html item=course %}
         </div>
       {% endfor %}
@@ -82,16 +125,21 @@ permalink: /cursos/
     </div>
   {% endif %}
 
-  <!-- Acceso -->
-  <div class="mt-12 rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8 flex flex-wrap items-center justify-between gap-6">
-    <div class="max-w-2xl">
-      <h2 class="text-lg font-bold">Acceso por postulación</h2>
-      <p class="mt-2 text-white/70 text-sm">
-        Los cursos no son de inscripción abierta. Los cupos se asignan según el perfil profesional o académico y el interés de cada postulante. Cuéntame quién eres y qué esperas aplicar, y revisaré tu postulación.
-      </p>
+  <!-- Como acceder -->
+  <div class="mt-14">
+    <h2 class="font-display text-xl font-bold">Cómo acceder</h2>
+    <ol class="mt-4 grid gap-4 sm:grid-cols-3">
+      <li class="rounded-2xl border border-white/10 bg-white/5 p-5"><span class="flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-white" style="background:linear-gradient(135deg,#0068FF,#00D2FF)">1</span>
+        <p class="mt-3 font-semibold">Postula</p><p class="mt-1 text-sm text-white/65">Con tu cuenta de Google y tu perfil de LinkedIn. Cuéntame qué esperas aplicar.</p></li>
+      <li class="rounded-2xl border border-white/10 bg-white/5 p-5"><span class="flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-white" style="background:linear-gradient(135deg,#0068FF,#00D2FF)">2</span>
+        <p class="mt-3 font-semibold">Revisión</p><p class="mt-1 text-sm text-white/65">Reviso cada perfil y asigno los cupos según el interés y la experiencia. Te aviso por correo.</p></li>
+      <li class="rounded-2xl border border-white/10 bg-white/5 p-5"><span class="flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-white" style="background:linear-gradient(135deg,#0068FF,#00D2FF)">3</span>
+        <p class="mt-3 font-semibold">Aprende en el aula</p><p class="mt-1 text-sm text-white/65">Ingresas con la misma cuenta de Google y avanzas a tu ritmo, con práctica y evaluaciones.</p></li>
+    </ol>
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6">
+      <p class="max-w-2xl text-sm text-white/70">Los cursos no son de inscripción abierta: los cupos se asignan según el perfil profesional o académico de cada postulante.</p>
+      <button type="button" onclick="window.dispatchEvent(new CustomEvent('open-apply'))" class="rounded-lg px-5 py-2.5 text-sm font-semibold text-white" style="background:linear-gradient(135deg,#0068FF,#00D2FF)">Postular a un curso</button>
     </div>
-    <button type="button" onclick="window.dispatchEvent(new CustomEvent('open-apply'))"
-            class="rounded-lg border border-white/20 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition">Postular a un curso</button>
   </div>
 </section>
 

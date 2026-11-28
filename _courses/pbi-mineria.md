@@ -3,7 +3,7 @@ title: "Power BI para Minería"
 subtitle: "De los datos operativos al dashboard: modelado, DAX y reportería aplicados a operaciones mineras."
 date: 2026-11-25
 status: published   # published | in_development | draft
-cover: /assets/courses/pbi-mineria/cover.svg
+cover: /assets/courses/pbi-mineria/cover.png
 order: 1
 category: "Power BI"   # herramienta/tecnología: genera el filtro en /cursos/
 area: "Minería"            # área de aplicación: genera el filtro en /cursos/

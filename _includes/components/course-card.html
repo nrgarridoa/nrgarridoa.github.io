@@ -9,34 +9,38 @@
 {% assign _n_sessions = 0 %}
 {% for m in include.item.modules %}{% assign _n_sessions = _n_sessions | plus: m.sessions.size %}{% endfor %}
 
-<article class="group rounded-2xl overflow-hidden border border-white/10 bg-white/5 shadow-soft h-full">
-  <a href="{{ include.item.url | relative_url }}" class="flex flex-col h-full">
-    <div class="relative">
-      <img src="{{ _img | relative_url }}" alt="{{ include.item.title | escape }}"
-           width="1200" height="630" loading="lazy"
-           class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-[1.02]">
+<article class="group h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] shadow-soft transition duration-300 hover:-translate-y-1 hover:border-sky-300/40 hover:shadow-[0_24px_50px_-24px_rgba(0,194,255,0.35)]">
+  <a href="{{ include.item.url | relative_url }}" class="flex h-full flex-col">
+    <div class="relative overflow-hidden">
+      <img src="{{ _img | relative_url }}" alt="Portada del curso {{ include.item.title | escape }}"
+           width="1280" height="640" loading="lazy"
+           class="aspect-[2/1] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/35 to-transparent"></div>
       {% if include.item.status == "in_development" %}
-        <span class="absolute top-3 left-3 rounded-md bg-amber-400/90 text-slate-900 text-[11px] font-semibold px-2 py-0.5">En desarrollo</span>
+        <span class="absolute left-3 top-3 rounded-full bg-amber-400 px-2.5 py-0.5 text-[11px] font-bold text-slate-900 shadow">En desarrollo</span>
       {% endif %}
     </div>
-    <div class="p-4 flex flex-col flex-1">
+    <div class="flex flex-1 flex-col p-5">
       {% if include.item.category or include.item.area %}
-        <p class="text-[11px] uppercase tracking-wider text-sky-300/80 mb-1">{{ include.item.category }}{% if include.item.category and include.item.area %} · {% endif %}{{ include.item.area }}</p>
+        <p class="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-sky-300/90">{{ include.item.category }}{% if include.item.category and include.item.area %} · {% endif %}{{ include.item.area }}</p>
       {% endif %}
-      <h3 class="font-semibold">{{ include.item.title }}</h3>
+      <h3 class="font-display text-lg font-bold leading-snug">{{ include.item.title }}</h3>
       {% if include.item.subtitle %}
-        <p class="mt-1 text-sm text-white/70 line-clamp-3">{{ include.item.subtitle }}</p>
+        <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-white/70">{{ include.item.subtitle }}</p>
       {% endif %}
-      <div class="mt-3 flex flex-wrap gap-2">
-        {% for s in include.item.tools limit:3 %}
-          <span class="text-[11px] rounded-md bg-white/5 px-2 py-0.5 text-white/70">{{ s }}</span>
+      <div class="mt-3 flex flex-wrap gap-1.5">
+        {% for s in include.item.tools limit:4 %}
+          <span class="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] text-white/75">{{ s }}</span>
         {% endfor %}
       </div>
-      <div class="mt-auto pt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-white/60">
-        <span>{{ include.item.modules.size }} módulos</span>
-        <span>{{ _n_sessions }} sesiones</span>
-        <span>{{ include.item.hours }} h</span>
-        <span>{{ include.item.level }}</span>
+      <div class="mt-auto flex items-center justify-between gap-3 border-t border-white/10 pt-4 mt-5">
+        <div class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-white/60">
+          <span>{{ include.item.modules.size }} módulos</span>
+          <span>{{ _n_sessions }} sesiones</span>
+          <span>{{ include.item.hours }} h</span>
+        </div>
+        <span class="inline-flex items-center gap-1 text-sm font-semibold text-sky-300 transition group-hover:gap-2">Ver curso
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </div>
   </a>

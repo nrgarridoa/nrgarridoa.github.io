@@ -3,7 +3,7 @@ title: "Python para Minería"
 subtitle: "Análisis de datos, visualización y modelos predictivos con Python sobre casos reales de la industria minera."
 date: 2026-11-25
 status: published   # published | in_development | draft
-cover: /assets/courses/python-mineria/cover.svg
+cover: /assets/courses/python-mineria/cover.png
 order: 2
 category: "Python"   # herramienta/tecnología: genera el filtro en /cursos/
 area: "Minería"            # área de aplicación: genera el filtro en /cursos/
