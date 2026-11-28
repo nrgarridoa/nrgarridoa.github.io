@@ -43,7 +43,7 @@ function parseVideo(v) {
   if (!v) return null;
   let m;
   if ((m = v.match(/drive\.google\.com\/file\/d\/([\w-]+)/))) return { src: `https://drive.google.com/file/d/${m[1]}/preview` };
-  if ((m = v.match(/(?:youtu\.be\/|[?&]v=|embed\/)([\w-]{11})/))) return { src: `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0` };
+  if ((m = v.match(/(?:youtu\.be\/|[?&]v=|embed\/)([\w-]{11})/))) return { src: `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0`, yt: m[1] };
   return null;
 }
 
@@ -142,7 +142,8 @@ async function firebaseApi() {
     getProgress: (e, c) => read(F.doc(db, 'users', e, 'progress', c)).catch(() => null),
     saveProgress: (e, c, data) => {
       // una sesion desmarcada se borra del mapa (las reglas del certificado cuentan las completadas)
-      const d = data.done ? { ...data, done: Object.fromEntries(Object.entries(data.done).map(([k, v]) => [k, v === false ? F.deleteField() : v])) } : data;
+      let d = data.done ? { ...data, done: Object.fromEntries(Object.entries(data.done).map(([k, v]) => [k, v === false ? F.deleteField() : v])) } : data;
+      if (d.doneAt) d = { ...d, doneAt: Object.fromEntries(Object.entries(d.doneAt).map(([k, v]) => [k, v === null ? F.deleteField() : v])) };
       return F.setDoc(F.doc(db, 'users', e, 'progress', c), { ...d, updatedAt: F.serverTimestamp() }, { merge: true });
     },
     listEnrollments: async () => (await F.getDocs(F.collection(db, 'enrollments'))).docs.map((d) => ({ email: d.id, ...d.data() })),
@@ -193,6 +194,11 @@ function demoApi() {
   if (qs.has('complete')) {
     ['m1', 'm2', 'm3', 'm4', 'm5'].forEach((m) => [1, 2, 3].forEach((n) => { allDone[`${m}s${n}`] = true; }));
     prog['alumno@gmail.com|pbi-mineria'] = { done: allDone, quiz: { m1: { score: 100, passed: true, attempts: 1, best: 100 } } };
+  }
+  if (qs.has('activity')) {
+    const day = (n, h = 10) => { const d = new Date(); d.setDate(d.getDate() - n); d.setHours(h, 0, 0, 0); return d.toISOString(); };
+    Object.assign(prog['alumno@gmail.com|pbi-mineria'], { done: { m1s1: true, m1s2: true, m1s3: true, m2s1: true }, doneAt: { m1s1: day(3), m1s2: day(2), m1s3: day(1, 9), m2s1: day(0, 8) },
+      quiz: { m1: { score: 90, best: 90, attempts: 1, passed: true, at: day(1, 11) } } });
   }
   const certs = [];
   if (qs.has('pending')) certs.push({ code: 'NG-DEMO-PEND-0001', ownerEmail: 'maria@gmail.com', name: 'María Pérez', courseId: 'pbi-mineria', courseTitle: 'Power BI para Minería', hours: 24, status: 'pending', requestedAt: new Date().toISOString() });
@@ -405,6 +411,66 @@ function viewerHtml(cid, cur) {
 }
 
 const canRunPython = () => typeof WebAssembly === 'object' && typeof Worker === 'function' && !(navigator.deviceMemory && navigator.deviceMemory < 2);
+// ---- Video de YouTube: se retoma donde el alumno se quedó (la posición se guarda en su progreso) ----
+let ytApi;
+const loadYT = () => (ytApi ||= new Promise((res, rej) => {
+  if (window.YT?.Player) return res(window.YT);
+  window.onYouTubeIframeAPIReady = () => res(window.YT);
+  const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.onerror = () => { ytApi = null; rej(new Error('yt')); };
+  document.head.appendChild(sc); setTimeout(() => { if (!window.YT?.Player) { ytApi = null; rej(new Error('yt')); } }, 8000);
+}));
+const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+function disposeYT() {
+  const y = S.yt; if (!y) return;
+  clearInterval(y.timer); y.flush?.();
+  try { y.player?.destroy(); } catch { /* ya destruido */ }
+  S.yt = null;
+}
+async function initYouTube() {
+  disposeYT();
+  const host = root.querySelector('.au-video'), sec = root.querySelector('[data-session]'); if (!host || !sec) return;
+  const cid = sec.dataset.course, sid = sec.dataset.session, id = host.dataset.yt, info = document.getElementById('yt-info');
+  const p = S.prog[cid] || (S.prog[cid] = {}), saved = p.video?.[sid] || null;
+  const y = (S.yt = { host, player: null, timer: null });
+  let lastSaved = saved?.t || 0;
+  const record = (force) => {
+    const pl = y.player; if (!pl?.getCurrentTime) return;
+    const t = Math.floor(pl.getCurrentTime() || 0), d = Math.floor(pl.getDuration() || 0); if (!d) return;
+    const cur = (p.video ||= {})[sid] || {};
+    const val = { t, d, max: Math.max(cur.max || 0, Math.min(100, Math.round((t / d) * 100))), at: new Date().toISOString() };
+    p.video[sid] = val;
+    if (force || Math.abs(t - lastSaved) >= 15) { lastSaved = t; S.api.saveProgress(S.user.email, cid, { video: { [sid]: val } }).catch(() => {}); }
+  };
+  y.flush = () => record(true);
+  try {
+    const YT = await loadYT();
+    if (S.yt !== y) return;
+    const resume = saved && saved.t >= 15 && saved.d && saved.t < saved.d - 15 ? saved.t : 0;
+    y.player = new YT.Player('yt-player', {
+      host: 'https://www.youtube-nocookie.com', videoId: id, width: '100%', height: '100%',
+      playerVars: { rel: 0, modestbranding: 1, playsinline: 1, start: resume },
+      events: {
+        onReady: () => {
+          if (resume && info) {
+            info.className = 'mt-2 flex items-center gap-3 text-xs text-white/60';
+            info.innerHTML = `<span>Retomamos donde lo dejaste (${mmss(resume)}).</span><button type="button" data-act="yt-restart" class="underline decoration-dotted underline-offset-2 hover:text-emerald-300">Ver desde el inicio</button>`;
+            setTimeout(() => { if (S.yt === y) info.className = 'hidden'; }, 12000);
+          }
+        },
+        onStateChange: (e) => {
+          clearInterval(y.timer);
+          if (e.data === 1) y.timer = setInterval(() => record(false), 4000);
+          else if (e.data === 2 || e.data === 0) record(true);
+        },
+      },
+    });
+  } catch {
+    // sin acceso a la API de YouTube: se muestra el reproductor normal, sin guardar posición
+    if (S.yt === y) host.innerHTML = `<div class="aspect-video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(id)}?rel=0" title="Video" class="h-full w-full" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+  }
+}
+window.addEventListener('pagehide', () => S.yt?.flush?.());
+
 function disposeNb() {
   const x = S.sess;
   if (x) { x.clase?.dispose(); x.practica?.dispose(); x.kernel?.dispose(); }
@@ -676,12 +742,49 @@ function lastActive(cs) {
   return best;
 }
 
+// Actividad del alumno: sesiones completadas y evaluaciones aprobadas, con su fecha.
+const dayKey = (d) => new Date(d).toLocaleDateString('en-CA');
+function activityEvents(cs) {
+  const ev = [];
+  for (const c of cs) {
+    const p = S.prog[c.id] || {}, seq = seqOf(c);
+    for (const [sid, at] of Object.entries(p.doneAt || {})) if (at && p.done?.[sid]) ev.push({ at, title: seq.find((x) => x.id === sid)?.title || sid, course: c.title, cid: c.id, sid, kind: 'sesión' });
+    for (const [mid, q] of Object.entries(p.quiz || {})) if (q?.passed && q.at) ev.push({ at: q.at, title: `Evaluación aprobada (${q.best ?? q.score}%)`, course: c.title, cid: c.id, sid: 'q-' + mid, kind: 'evaluación' });
+  }
+  return ev.filter((e) => !Number.isNaN(Date.parse(e.at))).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+}
+const agoText = (iso) => {
+  const d = Math.round((new Date(dayKey(Date.now())) - new Date(dayKey(iso))) / 86400000);
+  return d <= 0 ? 'hoy' : d === 1 ? 'ayer' : d < 7 ? `hace ${d} días` : fmtDate(iso);
+};
+function activityPanel(cs) {
+  const ev = activityEvents(cs);
+  const per = {}; ev.forEach((e) => { const k = dayKey(e.at); per[k] = (per[k] || 0) + 1; });
+  const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - (6 - i)); return { k: dayKey(d), label: d.toLocaleDateString('es-PE', { weekday: 'short' }).replace('.', '').slice(0, 3), n: per[dayKey(d)] || 0, today: i === 6 }; });
+  const week = days.reduce((n, d) => n + d.n, 0), max = Math.max(1, ...days.map((d) => d.n));
+  let streak = 0; { const d = new Date(); if (!per[dayKey(d)]) d.setDate(d.getDate() - 1); while (per[dayKey(d)]) { streak++; d.setDate(d.getDate() - 1); } }
+  const bars = days.map((d) => `<div class="flex flex-1 flex-col items-center gap-1.5"><span class="text-[11px] font-semibold ${d.n ? 'text-emerald-300' : 'text-transparent'}">${d.n || 0}</span>
+      <div class="flex h-36 w-full items-end justify-center"><div class="w-full max-w-[34px] rounded-t-lg" style="height:${d.n ? Math.max(14, Math.round((d.n / max) * 100)) : 5}%;background:${d.today ? 'linear-gradient(180deg,#34D399,#10B981)' : d.n ? '#A7F3D0' : '#E2E8F0'}"></div></div>
+      <span class="text-[11px] uppercase ${d.today ? 'font-bold text-white' : 'text-white/45'}">${esc(d.label)}</span></div>`).join('');
+  const recent = ev.slice(0, 5).map((e) => `<li><a href="#/c/${esc(e.cid)}/${esc(e.sid)}" class="au-lift flex items-start gap-3 rounded-xl border border-white/10 px-3 py-2 text-sm"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white">${ICON.check}</span>
+      <span class="min-w-0 flex-1"><span class="block truncate font-medium">${esc(e.title)}</span><span class="block truncate text-xs text-white/45">${esc(e.course)} · ${esc(agoText(e.at))}</span></span></a></li>`).join('');
+  return `<section class="mb-8 grid gap-4 lg:grid-cols-3">
+    <div class="${card} p-5 lg:col-span-2"><div class="flex flex-wrap items-baseline justify-between gap-2"><h2 class="au-sec">Tu actividad de la semana</h2>
+        <p class="text-sm text-white/60"><strong class="text-white">${week}</strong> ${week === 1 ? 'actividad' : 'actividades'}${streak >= 2 ? ` · racha de <strong class="text-white">${streak}</strong> días` : ''}</p></div>
+      <div class="mt-4 flex gap-2">${bars}</div>
+      ${ev.length ? '' : '<p class="mt-3 text-sm text-white/55">Cuando completes sesiones o apruebes evaluaciones, verás aquí tu ritmo semanal.</p>'}</div>
+    <div class="${card} p-5"><h2 class="au-sec">Actividad reciente</h2>
+      ${recent ? `<ul class="mt-3 space-y-2">${recent}</ul>` : '<p class="mt-3 text-sm text-white/55">Todavía no hay actividad registrada.</p>'}</div></section>`;
+}
+
 function homeView() {
   const cs = myCourses();
   const first = esc((S.user.name || '').split(' ')[0]);
   const issued = S.certs.filter((x) => x.status === 'issued');
   const totalDone = cs.reduce((n, c) => n + doneCount(c, S.prog[c.id] || {}), 0);
   const totalAll = cs.reduce((n, c) => n + trackable(c).length, 0);
+  const bests = cs.flatMap((c) => Object.values(S.prog[c.id]?.quiz || {}).map((q) => q?.best).filter((n) => Number.isFinite(n)));
+  const avgQuiz = bests.length ? Math.round(bests.reduce((a, b) => a + b, 0) / bests.length) : null;
   const stat = (icon, label, value, sub) => `<div class="${card} au-stat"><span class="au-sicon">${icon}</span>
     <div><p class="text-[11px] font-semibold uppercase tracking-wider text-white/45">${label}</p><p class="font-display text-2xl font-extrabold leading-tight">${value}</p><p class="text-xs text-white/50">${sub}</p></div></div>`;
 
@@ -733,9 +836,10 @@ function homeView() {
     <div class="mb-8 grid gap-3 sm:grid-cols-3">
       ${stat(ICON.book, 'Cursos', cs.length, 'asignados')}
       ${stat(ICON.tick, 'Actividades', totalDone, `de ${totalAll} completadas`)}
-      ${stat(ICON.award, 'Certificados', issued.length, 'emitidos')}
+      ${stat(ICON.award, 'Evaluaciones', avgQuiz === null ? '—' : avgQuiz + '%', 'promedio de tus mejores resultados')}
     </div>
     ${hero}
+    ${activityPanel(cs)}
     <h2 class="au-sec mb-4">Mis cursos</h2>
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">${cards}</div>
     ${certs}`;
@@ -758,7 +862,7 @@ function sidebarHtml(c, cur, p) {
         : done ? `<span class="au-node done">${ICON.check}</span>`
         : `<span class="au-node ${q ? 'quiz' : ''} ${isCur ? 'cur' : ''}"></span>`;
       return `<li>${node}<a href="#/c/${esc(c.id)}/${esc(x.id)}" ${isCur ? 'aria-current="page"' : ''} class="au-it ${isCur ? 'is-cur' : ''} ${(soon || lockd) ? 'is-lock' : ''}">
-        <span class="block">${q ? ICON.quiz.replace('class="', 'class="mr-1 inline -mt-0.5 text-cyan-300 ') : ''}${esc(x.title)}</span><small>${esc(x.duration || '')}${soon ? ' · Próximamente' : lockd ? ' · Bloqueada' : ''}${p.ex?.[x.id]?.total ? ` · ${p.ex[x.id].ok.length}/${p.ex[x.id].total} ejercicios` : ''}</small></a></li>`;
+        <span class="block">${q ? ICON.quiz.replace('class="', 'class="mr-1 inline -mt-0.5 text-cyan-300 ') : ''}${esc(x.title)}</span><small>${esc(x.duration || '')}${soon ? ' · Próximamente' : lockd ? ' · Bloqueada' : ''}${p.ex?.[x.id]?.total ? ` · ${p.ex[x.id].ok.length}/${p.ex[x.id].total} ejercicios` : ''}${p.video?.[x.id]?.max > 0 && p.video[x.id].max < 100 && !done ? ` · visto ${p.video[x.id].max}%` : ''}</small></a></li>`;
     }).join('');
     return `<details class="au-m" ${hasCur ? 'open' : ''}>
       <summary class="au-msum">${ring(modPct, modPct + '%', full)}
@@ -1005,6 +1109,8 @@ function courseView(cid, sid) {
     const media = soon
       ? `<div class="${card} mt-6 flex flex-col items-center px-6 py-14 text-center"><span class="text-white/40">${ICON.lock.replace('h-4 w-4', 'h-7 w-7')}</span>
           <p class="mt-3 font-semibold">Esta sesión se publicará próximamente</p><p class="mt-1 text-sm text-white/60">Podrás verla aquí en cuanto esté disponible.</p></div>`
+      : video?.yt ? `<div class="au-video mt-6 overflow-hidden rounded-2xl border border-white/10 bg-black shadow-soft" data-yt="${esc(video.yt)}"><div class="aspect-video"><div id="yt-player" class="h-full w-full"></div></div></div>
+          <div id="yt-info" class="mt-2 hidden items-center gap-3 text-xs text-white/60"></div>`
       : video ? `<div class="mt-6 aspect-video overflow-hidden rounded-2xl border border-white/10 bg-black shadow-soft">
           <iframe src="${esc(video.src)}" title="${esc(cur.title)}" class="h-full w-full" allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` : '';
 
@@ -1453,6 +1559,7 @@ async function render() {
         document.querySelectorAll('[data-act=vtab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === (S.vtab || 'clase'))));
         document.getElementById('vnote')?.classList.add('hidden');
       } else initViewer();
+      initYouTube();
       { const sd = document.getElementById('side-d'), cu = sd?.querySelector('.is-cur'); if (sd && cu) sd.scrollTop = Math.max(0, cu.offsetTop - sd.clientHeight / 3); }
       const sec = root.querySelector('[data-session]');
       if (sec) {
@@ -1581,6 +1688,7 @@ root.addEventListener('click', async (e) => {
       finally { b.disabled = false; b.innerHTML = old; }
       return;
     }
+    if (act === 'yt-restart') { S.yt?.player?.seekTo?.(0, true); const i = document.getElementById('yt-info'); if (i) i.className = 'hidden'; return; }
     if (act === 'notes-toggle') {
       const pn = document.getElementById('notes-panel'); pn.classList.toggle('hidden');
       const on = !pn.classList.contains('hidden'); localStorage.setItem('aula:notes', on ? '1' : '0');
@@ -1643,7 +1751,10 @@ root.addEventListener('click', async (e) => {
       const p = S.prog[cid] || (S.prog[cid] = {});
       const v = !p.done?.[sid];
       (p.done ||= {})[sid] = v;
-      await S.api.saveProgress(S.user.email, cid, { done: { [sid]: v } });
+      const patch = { done: { [sid]: v } };
+      if (v) { const at = new Date().toISOString(); (p.doneAt ||= {})[sid] = at; patch.doneAt = { [sid]: at }; }
+      else { if (p.doneAt) delete p.doneAt[sid]; patch.doneAt = { [sid]: null }; }
+      await S.api.saveProgress(S.user.email, cid, patch);
       const note = document.getElementById('note')?.value;
       await render();
       if (note != null) { const n = document.getElementById('note'); if (n) n.value = note; }
@@ -1743,7 +1854,7 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft' && sec.dataset.prev) location.hash = sec.dataset.prev;
 });
 
-window.addEventListener('hashchange', () => { examStop(); S.exam = null; const k = location.hash.split('/'); if (S.sess && S.nbKey !== `${k[2]}|${k[3]}`) disposeNb(); render(); });
+window.addEventListener('hashchange', () => { disposeYT(); examStop(); S.exam = null; const k = location.hash.split('/'); if (S.sess && S.nbKey !== `${k[2]}|${k[3]}`) disposeNb(); render(); });
 window.addEventListener('beforeunload', (e) => { if (examFocus()) { e.preventDefault(); e.returnValue = ''; } });
 
 /* ---------- arranque ---------- */
