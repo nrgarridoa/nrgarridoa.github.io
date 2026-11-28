@@ -221,6 +221,13 @@ def code_card(width=318, lines=None, bg=(2, 33, 28, 232)):
     return im
 
 
+CARDS = {'geologia': None,
+         'python': [[('turnos', '#E5E7EB'), (' = ', '#CBD5E1'), ('pd.read_csv', '#C4B5FD'), ('(', '#CBD5E1'), ('"turnos.csv"', '#6EE7B7'), (')', '#CBD5E1')],
+                    [('turnos', '#E5E7EB'), ('.groupby(', '#CBD5E1'), ('"pala"', '#6EE7B7'), (').ciclo.mean()', '#CBD5E1')]],
+         'pbi': [[('Ley Cu', '#FBBF24'), (' = ', '#CBD5E1'), ('DIVIDE', '#C4B5FD'), ('(', '#CBD5E1')],
+                 [('    SUM', '#C4B5FD'), ('(Cu_fino), ', '#CBD5E1'), ('SUM', '#C4B5FD'), ('(Tonelaje))', '#CBD5E1')]]}
+
+
 def build(theme_key, out, course_dir):
     t = THEMES[theme_key]
     img = gradient((W, H), t['top'], t['bottom']).convert('RGBA')
@@ -241,12 +248,7 @@ def build(theme_key, out, course_dir):
     frame = Image.new('RGBA', (pw, ph), (0, 38, 32, 150)); frame.alpha_composite(panel_img)
     img.paste(frame, (panel_x + 50, 50), mask)
     ImageDraw.Draw(img).rounded_rectangle([panel_x + 50, 50, panel_x + 50 + pw - 1, 50 + ph - 1], radius=22, outline=(255, 255, 255, 46), width=1)
-    cards = {'geologia': None,
-             'python': [[('turnos', '#E5E7EB'), (' = ', '#CBD5E1'), ('pd.read_csv', '#C4B5FD'), ('(', '#CBD5E1'), ('"turnos.csv"', '#6EE7B7'), (')', '#CBD5E1')],
-                        [('turnos', '#E5E7EB'), ('.groupby(', '#CBD5E1'), ('"pala"', '#6EE7B7'), (').ciclo.mean()', '#CBD5E1')]],
-             'pbi': [[('Ley Cu', '#FBBF24'), (' = ', '#CBD5E1'), ('DIVIDE', '#C4B5FD'), ('(', '#CBD5E1')],
-                     [('    SUM', '#C4B5FD'), ('(Cu_fino), ', '#CBD5E1'), ('SUM', '#C4B5FD'), ('(Tonelaje))', '#CBD5E1')]]}
-    cc = code_card(lines=cards[theme_key])
+    cc = code_card(lines=CARDS[theme_key])
     img.alpha_composite(cc, (panel_x + 50 - 34, 50 + ph - cc.height - 22))
 
     d = ImageDraw.Draw(img)
@@ -264,7 +266,29 @@ def build(theme_key, out, course_dir):
     return out
 
 
+def art(theme_key, out, course_dir, size=(1400, 520)):
+    """Version grafica sin texto (banner 'Continua donde lo dejaste' del aula): mismo fondo de marca y visual del curso."""
+    t = THEMES[theme_key]; AW, AH = size
+    img = gradient(size, t['top'], t['bottom']).convert('RGBA')
+    pw, ph = 430, 540
+    panel_img = {'geologia': lambda: geology_panel(course_dir, (pw, ph)), 'pbi': lambda: pbi_panel((pw, ph)), 'python': lambda: python_panel((pw, ph))}[theme_key]()
+    mask = Image.new('L', (pw, ph), 0); ImageDraw.Draw(mask).rounded_rectangle([0, 0, pw - 1, ph - 1], radius=22, fill=255)
+    frame = Image.new('RGBA', (pw, ph), (0, 38, 32, 150)); frame.alpha_composite(panel_img)
+    box = Image.new('RGBA', (pw, ph), (0, 0, 0, 0)); box.paste(frame, (0, 0), mask)
+    ImageDraw.Draw(box).rounded_rectangle([0, 0, pw - 1, ph - 1], radius=22, outline=(255, 255, 255, 46), width=2)
+    sc = (AH - 100) / ph; box = box.resize((int(pw * sc), int(ph * sc)), Image.LANCZOS)
+    px = AW - box.width - 60
+    img = glow(img, (px + box.width // 2, AH // 2), 420, t['panel_glow'], .6)
+    img.alpha_composite(box, (px, 50))
+    cc = code_card(lines=None if theme_key == 'geologia' else CARDS[theme_key])
+    img.alpha_composite(cc, (px - cc.width + 60, AH - cc.height - 62))
+    d = ImageDraw.Draw(img)
+    for i, c in enumerate(t['dots']): d.ellipse([60 + i * 30, 44, 60 + i * 30 + 19, 63], fill=c + (255,))
+    img.convert('RGB').save(out, optimize=True)
+    return out
+
+
 if __name__ == '__main__':
     key, out = sys.argv[1], sys.argv[2]
     cd = sys.argv[3] if len(sys.argv) > 3 else os.environ.get('COURSE_DIR', '.')
-    print(build(key, out, cd))
+    print((art if os.environ.get('ART') else build)(key, out, cd))

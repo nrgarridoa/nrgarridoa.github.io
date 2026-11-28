@@ -794,7 +794,7 @@ function homeView() {
     const p = S.prog[cur.id] || {};
     const ls = seqOf(cur).find((s) => s.id === p.last);
     const n = pct(cur, p);
-    hero = `<section class="au-hero mb-8"><img src="${esc(cur.cover)}" alt="">
+    hero = `<section class="au-hero mb-8"><img src="${esc(cur.cover.replace(/cover\.png$/, 'art.png'))}" alt="" onerror="this.onerror=null;this.src='${esc(cur.cover)}'">
       <div class="max-w-xl p-6 sm:p-8">
         <p class="au-eyebrow">Continúa donde lo dejaste</p>
         <h2 class="mt-2 font-display text-2xl font-extrabold leading-tight">${esc(cur.title)}</h2>
@@ -812,7 +812,7 @@ function homeView() {
     const chip = n === 100 ? '<span class="absolute left-3 top-3 rounded-full bg-emerald-500 px-2.5 py-0.5 text-[11px] font-bold text-[#04140E]">Completado</span>'
       : c.status === 'in_development' ? '<span class="absolute left-3 top-3 rounded-full bg-amber-400 px-2.5 py-0.5 text-[11px] font-bold text-slate-900">En desarrollo</span>' : '';
     return `<article class="${card} au-lift flex flex-col overflow-hidden">
-      <div class="relative"><img src="${esc(c.cover)}" alt="" class="aspect-[1200/630] w-full object-cover" loading="lazy"><div class="pointer-events-none absolute inset-x-0 bottom-0 h-16" style="background:linear-gradient(transparent,#fff)"></div>${chip}</div>
+      <div class="relative"><img src="${esc(c.cover)}" alt="Portada de ${esc(c.title)}" class="aspect-[2/1] w-full object-cover" loading="lazy">${chip}</div>
       <div class="flex flex-1 flex-col p-5 pt-3">
         <h3 class="font-display text-lg font-bold leading-snug">${esc(c.title)}</h3>
         <p class="mt-1 line-clamp-2 text-sm text-white/65">${esc(c.subtitle)}</p>

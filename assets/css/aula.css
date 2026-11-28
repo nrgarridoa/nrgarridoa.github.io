@@ -78,7 +78,7 @@ body.aula ::selection { background: rgba(16,185,129,.25); }
 
 /* ---------- inicio ---------- */
 .au-hero { position: relative; overflow: hidden; border-radius: 22px; border: 1px solid #BBF7D0; background: linear-gradient(120deg, #ECFDF5, #F0FDFA 55%, #FFFFFF); box-shadow: var(--au-shadow); }
-.au-hero img { position: absolute; right: 0; top: 0; height: 100%; width: 54%; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 50%); mask-image: linear-gradient(90deg, transparent, #000 50%); }
+.au-hero img { position: absolute; right: 0; top: 0; height: 100%; width: 60%; object-fit: cover; object-position: right center; -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%); mask-image: linear-gradient(90deg, transparent, #000 38%); }
 .au-hero > div { position: relative; z-index: 1; }
 @media (max-width: 767px) { .au-hero img { width: 100%; opacity: .16; -webkit-mask-image: none; mask-image: none; } }
 .au-stat { display: flex; align-items: center; gap: .9rem; padding: .95rem 1.05rem; }
