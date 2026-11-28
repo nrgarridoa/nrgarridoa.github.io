@@ -29,7 +29,7 @@ def icon_svg(scale, rounded):
 
 def png(page, svg, size):
     page.set_viewport_size({'width': size, 'height': size})
-    page.set_content(f'<body style="margin:0;background:transparent"><div style="width:{size}px;height:{size}px">{svg.replace("width=\"64\" height=\"64\"", f"width=\"{size}\" height=\"{size}\"")}</div></body>')
+    page.set_content(f'<body style="margin:0;background:transparent"><div style="width:{size}px;height:{size}px">{svg.replace("width=\"64\" height=\"64\"", f"width=\"{size}\" height=\"{size}\"", 1)}</div></body>')
     return Image.open(io.BytesIO(page.screenshot(omit_background=True, clip={'x': 0, 'y': 0, 'width': size, 'height': size}))).convert('RGBA')
 
 
