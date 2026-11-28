@@ -5,53 +5,64 @@ description: "Proyectos de analítica, automatización y tecnología aplicada a 
 permalink: /projects/
 ---
 
-<section class="max-w-6xl mx-auto px-6 py-12"
+{% assign items = site.projects | where_exp: 'p','p.status != "draft"' | sort: 'date' | reverse %}
+{% assign all = "" | split: "" %}
+{% for p in items %}{% for t in p.tags %}{% assign all = all | push: t %}{% endfor %}{% endfor %}
+{% assign unique = all | uniq | sort %}
+
+<section class="max-w-7xl mx-auto px-6 py-12 md:py-16"
          x-data="{
-           selected: 'Todos',
-           matches(tags){ if(this.selected==='Todos') return true; return (tags||[]).includes(this.selected) }
-         }">
-  <header class="mb-8">
-    <h1 class="text-3xl font-display font-bold">Proyectos</h1>
-    <p class="text-white/70 mt-2">Power BI · Python · Streamlit · ML aplicado a minería</p>
+           selected: 'Todos', q: '', count: {{ items.size }},
+           matches(tags, text) {
+             const okTag = this.selected === 'Todos' || (tags || []).includes(this.selected);
+             const okTxt = !this.q || String(text).toLowerCase().includes(this.q.trim().toLowerCase());
+             return okTag && okTxt;
+           },
+           recount() { this.count = [...this.$root.querySelectorAll('[data-p]')].filter((e) => this.matches(JSON.parse(e.dataset.tags), e.dataset.text)).length; }
+         }"
+         x-init="$watch('selected', () => recount()); $watch('q', () => recount())">
+
+  <header class="max-w-3xl">
+    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300/90">Portafolio</p>
+    <h1 class="mt-2 text-3xl sm:text-4xl font-display font-bold leading-tight">Proyectos</h1>
+    <p class="mt-3 text-white/70">Dashboards, automatización y analítica aplicada a operaciones mineras: Power BI, Python, Streamlit y machine learning.</p>
   </header>
 
-  <!-- TAGS únicos (generados en build) -->
-  {% assign all = "" | split: "" %}
-  {% for p in site.projects %}
-    {% for t in p.tags %}
-      {% assign all = all | push: t %}
-    {% endfor %}
-  {% endfor %}
-  {% assign unique = all | uniq | sort %}
-
-  <!-- Filtros -->
-  <div class="mb-8 rounded-2xl bg-white/5 border border-white/10 p-5">
-    <div class="flex flex-wrap items-center gap-3">
-      <span class="text-xs text-white/40 uppercase tracking-wider font-semibold w-14">Tags</span>
-      <button @click="selected='Todos'"
-              :class="selected==='Todos' ? 'bg-accent text-[#04140E] border-accent shadow-sm' : 'bg-white/5 text-white/70 border-white/10 hover:bg-white/10 hover:text-white/90'"
-              class="px-3.5 py-1.5 rounded-lg text-sm font-medium border transition">Todos</button>
-      {% for tag in unique %}
-        <button @click="selected='{{ tag }}'"
-                :class="selected==='{{ tag }}' ? 'bg-accent text-[#04140E] border-accent shadow-sm' : 'bg-white/5 text-white/70 border-white/10 hover:bg-white/10 hover:text-white/90'"
-                class="px-3.5 py-1.5 rounded-lg text-sm font-medium border transition">{{ tag }}</button>
-      {% endfor %}
+  <!-- Buscador y filtros: una sola línea, sin cajas pesadas -->
+  <div class="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center">
+    <label class="relative block lg:w-72 lg:shrink-0">
+      <span class="sr-only">Buscar proyecto</span>
+      <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" x-model="q" placeholder="Buscar proyecto…" class="w-full rounded-full border border-white/10 bg-white/[0.04] py-2.5 pl-10 pr-4 text-sm placeholder-white/40 transition focus:border-emerald-300/50 focus:outline-none">
+    </label>
+    <div class="relative min-w-0 flex-1">
+      <div class="flex gap-2 overflow-x-auto pb-1 pr-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label="Filtrar por etiqueta">
+        <button @click="selected='Todos'"
+                :class="selected==='Todos' ? 'bg-accent text-[#04140E] border-accent' : 'border-white/10 text-white/70 hover:border-white/25 hover:text-white'"
+                class="shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition">Todos</button>
+        {% for tag in unique %}
+        <button @click="selected={{ tag | jsonify | escape }}"
+                :class="selected==={{ tag | jsonify | escape }} ? 'bg-accent text-[#04140E] border-accent' : 'border-white/10 text-white/70 hover:border-white/25 hover:text-white'"
+                class="shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition">{{ tag }}</button>
+        {% endfor %}
+      </div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-12" style="background:linear-gradient(90deg,transparent,rgba(11,17,32,.9))"></div>
     </div>
   </div>
 
-  {% assign items = site.projects
-    | where_exp: 'p','p.status != "draft"'
-    | sort: 'date' | reverse %}
+  <p class="mt-6 text-sm text-white/55" aria-live="polite"><span x-text="count"></span> <span x-text="count === 1 ? 'proyecto' : 'proyectos'"></span></p>
 
   {% if items.size == 0 %}
-    <p class="text-white/60">Aún no hay proyectos publicados.</p>
+    <p class="mt-6 text-white/60">Aún no hay proyectos publicados.</p>
   {% else %}
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {% for project in items %}
-        <div x-show="matches({{ project.tags | jsonify }})" x-transition>
+        {% assign hay = project.title | append: ' ' | append: project.subtitle | append: ' ' | append: project.tags | join: ' ' %}
+        <div data-p data-tags="{{ project.tags | jsonify | escape }}" data-text="{{ hay | escape }}" x-show="matches(JSON.parse($el.dataset.tags), $el.dataset.text)" x-transition>
           {% include components/project-card.html item=project %}
         </div>
       {% endfor %}
     </div>
+    <p x-show="count === 0" x-cloak class="mt-10 rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-10 text-center text-white/60">Ningún proyecto coincide con tu búsqueda.</p>
   {% endif %}
 </section>
