@@ -238,3 +238,5 @@ body.bg-base .text-white\/50 { color: rgb(255 255 255 / .70); }
 body.bg-base .text-white\/60 { color: rgb(255 255 255 / .76); }
 body.bg-base .text-slate-500 { color: #94a3b8; }
 body.bg-base .text-slate-400 { color: #a9b6c8; }
+
+[x-cloak] { display: none !important; }
