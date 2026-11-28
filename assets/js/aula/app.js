@@ -1319,7 +1319,7 @@ function adminView() {
   const tabs = cid ? [['alumnos', 'Alumnos', badge(scoped.length, false)], ['liberar', 'Liberar', ''], ['contenido', 'Contenido', ''], ['certificados', 'Certificados', badge(cPending.length, true)]]
     : [['resumen', 'Cursos y resumen', ''], ['postulaciones', 'Postulaciones', badge(pendingApps.length, true)]];
   const base = cid ? `#/admin/c/${cid}/` : '#/admin/';
-  const nav = `<nav class="mb-7 flex gap-1 overflow-x-auto border-b border-white/10" aria-label="Secciones de administración">${tabs.map(([k, label, b]) =>
+  const nav = `<nav class="mb-7 flex gap-1 overflow-x-auto overflow-y-hidden border-b border-white/10" aria-label="Secciones de administración">${tabs.map(([k, label, b]) =>
     `<a href="${base}${k}" ${k === tab ? 'aria-current="page"' : ''} class="-mb-px shrink-0 border-b-2 px-4 py-2.5 text-sm transition ${k === tab ? 'border-emerald-400 font-semibold text-white' : 'border-transparent text-white/60 hover:text-white'}">${label}${b}</a>`).join('')}</nav>`;
 
   let body = '';
