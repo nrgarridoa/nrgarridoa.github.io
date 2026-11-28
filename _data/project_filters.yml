@@ -1,0 +1,15 @@
+# Grupos de filtros de /projects/. Cada grupo es un desplegable; solo aparecen las etiquetas que algun proyecto usa.
+# Para sumar una herramienta o area nueva, agrega su nombre (igual que en las etiquetas del proyecto) a la lista del grupo.
+# Las etiquetas que no esten aqui (MWD, MTBF, Weibull...) siguen siendo buscables desde el cuadro de busqueda.
+- id: tech
+  label: Tecnología
+  all: Todas las tecnologías
+  tags: [Python, Power BI, Tableau, Excel, VBA, Streamlit, Dash, Plotly, DAX, Power Query, SQL, Machine Learning]
+- id: area
+  label: Área de aplicación
+  all: Todas las áreas
+  tags: [Minería, Geología, Voladura, Mantenimiento, Confiabilidad, Planeamiento, Finanzas, Commodities, Inversiones]
+- id: kind
+  label: Tipo
+  all: Todos los tipos
+  tags: [Dashboard, Automatización, Modelo predictivo]

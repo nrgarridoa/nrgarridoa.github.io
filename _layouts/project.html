@@ -18,11 +18,11 @@ layout: default
           {{ s }}
         </span>
       {% endfor %}
-      {% for t in page.tags %}
-        <span class="inline-flex items-center rounded-lg border border-white/10 px-2.5 py-1 text-xs text-white/60">
-          #{{ t }}
+      {% for t in page.tags %}{% unless page.stack contains t %}
+        <span class="inline-flex items-center rounded-lg border border-white/10 px-2.5 py-1 text-xs text-white/70">
+          {{ t }}
         </span>
-      {% endfor %}
+      {% endunless %}{% endfor %}
     </div>
 
     <!-- CTAs -->
