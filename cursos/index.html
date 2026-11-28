@@ -74,6 +74,13 @@ permalink: /cursos/
     {% endif %}
   </header>
 
+  {% if items.size > 0 %}
+  <!-- Filtros: arriba, antes del curso destacado -->
+  <div class="-mt-4 mb-8">
+  {% include components/filter-bar.html placeholder="Buscar por tema o herramienta…" search_label="Buscar cursos" singular="curso" plural="cursos" %}
+  </div>
+  {% endif %}
+
   {% if featured %}
   <!-- Curso destacado -->
   <article x-show="!active" class="group mb-10 grid overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] shadow-soft lg:grid-cols-12">
@@ -103,17 +110,10 @@ permalink: /cursos/
   </article>
   {% endif %}
 
-  {% if items.size > 0 %}
-  <!-- Filtros -->
-  <div class="mb-6 -mt-2">
-  {% include components/filter-bar.html placeholder="Buscar por tema o herramienta…" search_label="Buscar cursos" singular="curso" plural="cursos" %}
-  </div>
-  {% endif %}
-
   {% if items.size == 0 %}
     <p class="text-white/60">Pronto habrá cursos disponibles.</p>
   {% else %}
-    <div class="grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))]">
+    <div class="grid gap-6 md:grid-cols-2">
       {% for course in items %}
         <div x-show="show({{ forloop.index0 }})" x-transition>
           {% include components/course-card.html item=course %}
