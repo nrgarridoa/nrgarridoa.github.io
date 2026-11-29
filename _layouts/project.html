@@ -155,10 +155,19 @@ layout: default
   <section class="mt-14" x-data="{ imgs: [], i: -1, open(n) { this.i = n }, close() { this.i = -1 }, step(d) { this.i = (this.i + d + this.imgs.length) % this.imgs.length } }"
            x-init="imgs = [...$el.querySelectorAll('[data-full]')].map((e) => e.dataset.full)"
            @keydown.escape.window="close()" @keydown.arrow-right.window="i >= 0 && step(1)" @keydown.arrow-left.window="i >= 0 && step(-1)">
-    <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300/90">Galería</h2>
-    <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <style>.gal-track{scrollbar-width:none}.gal-track::-webkit-scrollbar{display:none}</style>
+    <div class="flex items-center justify-between gap-3">
+      <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300/90">Galería</h2>
+      {% if page.gallery.size > 1 %}
+      <div class="flex gap-2">
+        <button type="button" @click="$refs.track.scrollBy({ left: -$refs.track.clientWidth * 0.8, behavior: 'smooth' })" class="rounded-full border border-white/15 bg-white/5 p-2 text-white/80 transition hover:border-emerald-300/40 hover:text-white" aria-label="Anterior"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" @click="$refs.track.scrollBy({ left: $refs.track.clientWidth * 0.8, behavior: 'smooth' })" class="rounded-full border border-white/15 bg-white/5 p-2 text-white/80 transition hover:border-emerald-300/40 hover:text-white" aria-label="Siguiente"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      {% endif %}
+    </div>
+    <div x-ref="track" class="gal-track mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-1">
       {% for img in page.gallery %}
-      <button type="button" data-full="{{ img | relative_url }}" @click="open({{ forloop.index0 }})" class="group overflow-hidden rounded-xl border border-white/10 bg-[#0A141A] text-left transition hover:border-emerald-300/40" aria-label="Ampliar imagen {{ forloop.index }}">
+      <button type="button" data-full="{{ img | relative_url }}" @click="open({{ forloop.index0 }})" class="group w-[78%] shrink-0 snap-start overflow-hidden rounded-xl border border-white/10 bg-[#0A141A] text-left transition hover:border-emerald-300/40 sm:w-[46%] lg:w-[32%]" aria-label="Ampliar imagen {{ forloop.index }}">
         <img src="{{ img | relative_url }}" alt="Imagen {{ forloop.index }} de {{ page.title | escape }}" loading="lazy" class="aspect-[16/10] w-full object-cover transition duration-300 group-hover:scale-[1.03]">
       </button>
       {% endfor %}
