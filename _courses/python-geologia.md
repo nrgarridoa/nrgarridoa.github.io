@@ -2,7 +2,7 @@
 title: "Python para Geología"
 subtitle: "Procesamiento de datos geológicos, sondajes y modelamiento espacial con Python, desde cero y con datos de un proyecto de exploración."
 date: 2026-11-25
-status: in_development   # published | in_development | draft
+status: published   # published | in_development | draft
 cover: /assets/courses/python-geologia/cover.png
 order: 3
 featured: true   # aparece como curso destacado en /cursos/
