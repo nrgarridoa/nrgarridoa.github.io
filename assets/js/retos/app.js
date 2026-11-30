@@ -79,7 +79,7 @@ function createKernel() {
 if (cfg.engine === 'bi') {
   // Tablero: no hay editor ni kernel; el visual se arma con controles.
   const { mountBi } = await import('./bi.js' + Q);
-  if (!locked) mountBi($('[data-bi]'), cfg);
+  if (!locked) mountBi($('[data-bi]'), cfg, { slug, hilo: cfg.hilo, Q });
 } else {
 const IS_SQL = cfg.engine === 'sql';
 const LANG = IS_SQL ? 'SQL' : 'Python';

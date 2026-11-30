@@ -21,7 +21,7 @@ layout: default
 <link rel="stylesheet" href="{{ '/assets/css/retos.css' | relative_url }}?v={{ v }}">
 <script src="{{ '/assets/js/retos/store.js' | relative_url }}?v={{ v }}"></script>
 
-<article class="max-w-5xl mx-auto px-6 py-10 md:py-14">
+<article class="{% if page.engine == 'bi' %}max-w-6xl{% else %}max-w-5xl{% endif %} mx-auto px-6 py-10 md:py-14">
 
   <!-- Cabecera -->
   <a href="{{ '/retos/' | relative_url }}" class="inline-flex items-center gap-1.5 text-sm text-white/60 transition hover:text-white"><span aria-hidden="true">←</span> Todos los retos</a>
@@ -74,7 +74,7 @@ layout: default
     <section class="mt-8">
       <div class="flex flex-wrap items-end justify-between gap-2">
         <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300/90">Tablero</h2>
-        <p class="text-xs text-white/50">Arma el visual que necesites: eje, medida y filtros. Todo corre en tu navegador.</p>
+        <p class="text-xs text-white/50">Arrastra campos a Eje, Valores y Filtros, y escribe medidas en DAX. Todo corre en tu navegador.</p>
       </div>
       <div class="rt-bench mt-3"><div class="rt-bi" data-bi></div></div>
     </section>
@@ -150,6 +150,7 @@ layout: default
 
 <script type="application/json" id="reto-cfg">{
   "slug": {{ page.slug | jsonify }},
+  "hilo": {{ page.hilo | jsonify }},
   "after": {{ page.after | default: '' | jsonify }},
   "numeric": {% if page.numeric %}true{% else %}false{% endif %},
   "engine": {{ page.engine | default: 'python' | jsonify }},
