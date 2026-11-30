@@ -78,7 +78,7 @@ permalink: /retos/
   {% for h in hilos %}
   {% assign casos = site.retos | where: 'hilo', h.slug | sort: 'order' %}
   {% assign first_idx = idx %}
-  <section class="mb-14" x-show="[{% for c in casos %}{{ first_idx | plus: forloop.index0 }}{% unless forloop.last %},{% endunless %}{% endfor %}].some((i) => ok(i, null))">
+  <section class="mb-16 md:mb-20" x-show="[{% for c in casos %}{{ first_idx | plus: forloop.index0 }}{% unless forloop.last %},{% endunless %}{% endfor %}].some((i) => ok(i, null))">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div class="max-w-2xl">
         <p class="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">{{ h.mina }} · {{ h.tool }}</p>

@@ -8,6 +8,8 @@ module.exports = {
     "./_projects/**/*.md",
     "./_courses/**/*.md",
     "./cursos/**/*.html",
+    "./retos/**/*.html",
+    "./_retos/**/*.md",
     "./pages/**/*.html",
     "./articles/**/*.html",
     "./projects/**/*.html",

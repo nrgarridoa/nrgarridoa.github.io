@@ -51,8 +51,8 @@
 .rt-solution strong { color: #fff; }
 
 /* Ruta de un hilo (lista de Retos) */
-.rt-route { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); }
-.rt-case { position: relative; display: flex; flex-direction: column; gap: .5rem; padding: 1.1rem 1.15rem; border-radius: 16px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); transition: border-color .2s, transform .2s, background .2s; }
+.rt-route { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+.rt-case { position: relative; display: flex; flex-direction: column; gap: .65rem; padding: 1.35rem 1.4rem; min-height: 11.5rem; border-radius: 16px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); transition: border-color .2s, transform .2s, background .2s; }
 a.rt-case:hover { border-color: rgba(52,211,153,.5); transform: translateY(-2px); background: rgba(255,255,255,.06); }
 .rt-case[data-st="locked"] { opacity: .6; }
 .rt-case[data-st="done"] { border-color: rgba(52,211,153,.4); }
