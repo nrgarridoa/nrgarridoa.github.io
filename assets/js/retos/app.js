@@ -1,7 +1,12 @@
 // Motor de un caso de Retos: editor de Python, ejecución en el navegador (Pyodide, en un Worker), pistas y validación.
 // Reutiliza el kernel del aula (../aula/pyworker.js) y el editor del cuaderno (vendor/nbvendor.mjs).
-import { sanitizeOutputHtml } from '../../vendor/nbvendor.mjs';
-import { createSqlEngine } from './sqlengine.js';
+import * as NB from '../../vendor/nbvendor.mjs';
+const { sanitizeOutputHtml } = NB;
+
+
+// La versión (?v=) de este archivo se reenvía a los módulos que importa, para que un despliegue nuevo no mezcle versiones en caché.
+const Q = new URL(import.meta.url).search;
+const { createSqlEngine } = await import('./sqlengine.js' + Q);
 
 const S = window.RetosStore;
 const cfg = JSON.parse(document.getElementById('reto-cfg').textContent);
@@ -75,7 +80,7 @@ const IS_SQL = cfg.engine === 'sql';
 const LANG = IS_SQL ? 'SQL' : 'Python';
 const kernel = IS_SQL ? createSqlEngine(cfg) : createKernel();
 // El editor de SQL es otro paquete (resaltado de SQL); el de Python es el del aula.
-const { createEditor } = await import(IS_SQL ? '../../vendor/sqleditor.mjs' : '../../vendor/nbvendor.mjs');
+const { createEditor } = IS_SQL ? await import('../../vendor/sqleditor.mjs' + Q) : NB;
 
 /* ------------------------------------------------------------------ editor y salida */
 const statusEl = $('[data-status]');
