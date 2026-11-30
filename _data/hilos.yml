@@ -24,3 +24,9 @@
   mina: "Flota de camiones de Cerro Alto (ficticia)"
   tool: Power BI
   summary: "El tablero de gerencia dice 86 % de disponibilidad y nadie le cree. Arrastra campos, escribe medidas en DAX y descubre por qué un promedio puede mentir."
+- slug: costo-voladura
+  dir: voladuras
+  title: "Voladuras que cuestan de más"
+  mina: "Perforación y voladura de Cerro Alto (ficticia)"
+  tool: Excel
+  summary: "El costo de explosivos por tonelada se disparó y nadie sabe en qué malla. Fórmulas, búsquedas y tablas resumen para encontrar el sobrecosto."

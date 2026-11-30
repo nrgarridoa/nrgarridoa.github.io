@@ -128,3 +128,33 @@ a.rt-case:hover { border-color: rgba(52,211,153,.5); transform: translateY(-2px)
 .rt-b2-err2 { margin: .6rem 0 0; padding: .55rem .8rem; border-radius: 10px; background: #FEF2F2; color: #B91C1C; font-size: 13px; }
 .rt-guide { margin-top: .8rem; font-size: 13px; color: rgba(255,255,255,.7); } .rt-guide summary { cursor: pointer; color: #6EE7B7; font-weight: 600; } .rt-guide div { margin-top: .5rem; } .rt-guide p { margin: .35rem 0; }
 .rt-guide code { font: 12px "JetBrains Mono", ui-monospace, monospace; padding: .05rem .3rem; border-radius: 5px; background: rgba(255,255,255,.1); }
+
+/* Excel: hoja de cálculo */
+.rt-sheet { background: #fff; color: #0F172A; }
+.rt-xl-bar { display: flex; align-items: center; gap: .5rem; padding: .5rem .6rem; background: #0F1D24; border-bottom: 1px solid rgba(255,255,255,.1); }
+.rt-xl-name { width: 6.5rem; flex: none; padding: .35rem .5rem; border-radius: 7px; border: 1px solid rgba(255,255,255,.2); background: #0A141A; color: #fff; font: 12.5px "JetBrains Mono", ui-monospace, monospace; text-align: center; }
+.rt-xl-fx { flex: none; font: italic 700 13px Georgia, serif; color: #6EE7B7; padding: 0 .1rem; }
+.rt-xl-formula { flex: 1; min-width: 0; padding: .35rem .6rem; border-radius: 7px; border: 1px solid rgba(255,255,255,.2); background: #0A141A; color: #fff; font: 13px "JetBrains Mono", ui-monospace, monospace; }
+.rt-xl-name:focus, .rt-xl-formula:focus { outline: none; border-color: #34D399; }
+.rt-xl-grid { max-height: 27rem; overflow: auto; outline: none; background: #fff; }
+.rt-xl-grid:focus-visible { box-shadow: inset 0 0 0 2px #34D399; }
+.rt-xl-table { border-collapse: separate; border-spacing: 0; font: 13px Inter, sans-serif; user-select: none; }
+.rt-xl-table th, .rt-xl-table td { border-right: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0; height: 1.65rem; padding: 0 .5rem; white-space: nowrap; }
+.rt-xl-table thead th { position: sticky; top: 0; z-index: 2; background: #F1F5F9; color: #475569; font-weight: 600; min-width: 5.2rem; text-align: center; }
+.rt-xl-table .rt-xl-rh { position: sticky; left: 0; z-index: 1; background: #F1F5F9; color: #64748B; font-weight: 500; text-align: center; min-width: 2.6rem; }
+.rt-xl-table .rt-xl-corner { position: sticky; left: 0; top: 0; z-index: 3; background: #E2E8F0; min-width: 2.6rem; }
+.rt-xl-table th.on { background: #D1FAE5; color: #065F46; }
+.rt-xl-table td { background: #fff; max-width: 14rem; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.rt-xl-table td.num { text-align: right; }
+.rt-xl-table td.bool { text-align: center; }
+.rt-xl-table td.hdr { background: #ECFDF5; font-weight: 700; color: #065F46; }
+.rt-xl-table td.ed { background: #F0FDF4; }
+.rt-xl-table td.err { color: #DC2626; font-weight: 600; text-align: center; }
+.rt-xl-table td.sel { background: #D1FAE5; }
+.rt-xl-table td.cur { background: #fff; outline: 2px solid #059669; outline-offset: -2px; }
+.rt-xl-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; padding: .35rem .6rem; background: #F1F5F9; border-top: 1px solid #E2E8F0; }
+.rt-xl-tabs { display: flex; gap: .3rem; }
+.rt-xl-tabs button { padding: .25rem .85rem; border-radius: 7px 7px 0 0; font-size: 12.5px; color: #475569; background: #E2E8F0; cursor: pointer; }
+.rt-xl-tabs button.on { color: #065F46; background: #fff; font-weight: 700; box-shadow: 0 -2px 0 #059669 inset; }
+.rt-xl-stat { font-size: 12px; color: #475569; white-space: pre; }
+.rt-xl-guide { margin: 0; padding: .8rem 1rem 1rem; background: #0F1D24; }

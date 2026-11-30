@@ -80,6 +80,10 @@ if (cfg.engine === 'bi') {
   // Tablero: no hay editor ni kernel; el visual se arma con controles.
   const { mountBi } = await import('./bi.js' + Q);
   if (!locked) mountBi($('[data-bi]'), cfg, { slug, hilo: cfg.hilo, Q });
+} else if (cfg.engine === 'sheet') {
+  // Hoja de cálculo: el libro se conserva entre los casos de una misma historia (como un archivo de Excel).
+  const { mountSheet } = await import('./sheet.js' + Q);
+  if (!locked) mountSheet($('[data-sheet]'), cfg, { slug: cfg.hilo, Q });
 } else {
 const IS_SQL = cfg.engine === 'sql';
 const LANG = IS_SQL ? 'SQL' : 'Python';
