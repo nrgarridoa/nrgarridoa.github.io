@@ -1,0 +1,63 @@
+/* Retos: espacio de trabajo (editor + salida) y tarjetas de la ruta. Se carga solo en las páginas de Retos. */
+.rt-bench { border: 1px solid rgba(255,255,255,.12); border-radius: 18px; background: #0A141A; overflow: hidden; }
+.rt-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .6rem .85rem; border-bottom: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.04); }
+.rt-dots { display: inline-flex; gap: 6px; margin-right: .3rem; }
+.rt-dots i { width: 9px; height: 9px; border-radius: 99px; display: block; }
+.rt-btn { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .95rem; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .15s, transform .15s; }
+.rt-btn-run { color: #04140E; background: linear-gradient(135deg, #10B981, #34D399); }
+.rt-btn-run:hover { transform: translateY(-1px); }
+.rt-btn-run:disabled { opacity: .55; cursor: progress; transform: none; }
+.rt-btn-ghost { color: rgba(255,255,255,.75); border: 1px solid rgba(255,255,255,.14); background: transparent; }
+.rt-btn-ghost:hover { color: #fff; border-color: rgba(255,255,255,.3); }
+.rt-status { display: inline-flex; align-items: center; gap: .45rem; padding: .25rem .7rem; border-radius: 999px; font-size: 12px; color: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.12); margin-left: auto; max-width: 20rem; }
+.rt-status i { width: 8px; height: 8px; border-radius: 99px; background: #94A3B8; flex-shrink: 0; }
+.rt-status span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rt-status[data-s="idle"] i { background: #34D399; }
+.rt-status[data-s="loading"] i, .rt-status[data-s="busy"] i { background: #FBBF24; animation: rtpulse 1s ease-in-out infinite; }
+.rt-status[data-s="error"] i { background: #EF4444; }
+@keyframes rtpulse { 50% { opacity: .35; } }
+.rt-editor { background: #fff; }
+.rt-editor .cm-editor { min-height: 9rem; max-height: 28rem; }
+.rt-editor .cm-scroller { max-height: 28rem; overflow: auto; }
+.rt-out { background: #F8FAFC; border-top: 1px solid #E2E8F0; color: #0F172A; max-height: 32rem; overflow: auto; }
+.rt-out:empty { display: none; }
+.rt-pre { margin: 0; padding: .7rem 1rem; font: 13px/1.5 "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; color: #1E3A8A; }
+.rt-pre.is-err { color: #B91C1C; background: #FEF2F2; }
+.rt-pre.is-res { color: #0F172A; }
+.rt-muted { color: #64748B; font-family: inherit; font-size: 13px; }
+.rt-err-box { padding: .7rem 1rem; background: #FEF2F2; color: #B91C1C; font-size: 13px; }
+.rt-err { margin: 0; font: 12.5px/1.5 "JetBrains Mono", ui-monospace, monospace; white-space: pre-wrap; }
+.rt-html { padding: .6rem 1rem; overflow-x: auto; font-size: 13px; }
+.rt-html table { border-collapse: collapse; font-size: 13px; }
+.rt-html th, .rt-html td { border: 1px solid #E2E8F0; padding: .25rem .65rem; text-align: right; white-space: nowrap; }
+.rt-html th { background: #F1F5F9; }
+.rt-img { padding: .6rem 1rem; }
+.rt-img img { max-width: 100%; height: auto; }
+
+.rt-hints { display: grid; gap: .6rem; margin-top: .9rem; list-style: none; padding: 0; }
+.rt-hints li { display: flex; gap: .75rem; align-items: flex-start; padding: .7rem .9rem; border-radius: 12px; background: rgba(251,191,36,.08); border: 1px solid rgba(251,191,36,.25); font-size: 14px; line-height: 1.55; color: rgba(255,255,255,.85); }
+.rt-hn { flex: none; width: 22px; height: 22px; border-radius: 99px; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #1a1200; background: #FBBF24; }
+.rt-hints p { margin: 0; }
+
+.rt-ans-msg[data-s="ok"] { color: #6EE7B7; }
+.rt-ans-msg[data-s="bad"] { color: #FCA5A5; }
+
+/* Solución (HTML generado a partir del markdown del caso) */
+.rt-solution { color: rgba(255,255,255,.82); font-size: 15px; line-height: 1.7; }
+.rt-solution p { margin: .7rem 0; }
+.rt-solution pre { margin: .9rem 0; padding: .9rem 1rem; border-radius: 12px; background: #06101A; border: 1px solid rgba(255,255,255,.1); overflow-x: auto; font-size: 13px; line-height: 1.55; }
+.rt-solution code { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size: .9em; }
+.rt-solution :not(pre) > code { padding: .1rem .35rem; border-radius: 6px; background: rgba(255,255,255,.08); }
+.rt-solution strong { color: #fff; }
+
+/* Ruta de un hilo (lista de Retos) */
+.rt-route { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); }
+.rt-case { position: relative; display: flex; flex-direction: column; gap: .5rem; padding: 1.1rem 1.15rem; border-radius: 16px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); transition: border-color .2s, transform .2s, background .2s; }
+a.rt-case:hover { border-color: rgba(52,211,153,.5); transform: translateY(-2px); background: rgba(255,255,255,.06); }
+.rt-case[data-st="locked"] { opacity: .6; }
+.rt-case[data-st="done"] { border-color: rgba(52,211,153,.4); }
+.rt-num { font: 700 12px "JetBrains Mono", ui-monospace, monospace; letter-spacing: .08em; color: rgba(255,255,255,.5); }
+.rt-chip { display: inline-flex; align-items: center; gap: .3rem; padding: .12rem .6rem; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+.rt-chip[data-c="done"] { color: #6EE7B7; background: rgba(16,185,129,.15); }
+.rt-chip[data-c="open"] { color: #FDE68A; background: rgba(251,191,36,.14); }
+.rt-chip[data-c="locked"] { color: rgba(255,255,255,.55); background: rgba(255,255,255,.08); }

@@ -1,0 +1,155 @@
+pala,turno,inicio,fin,minutos,motivo
+PA-04,dia,2026-03-01 11:20,2026-03-01 11:44,24,Falta de camiones
+PA-03,dia,2026-03-01 13:47,2026-03-01 14:03,16,Falta de camiones
+PA-02,dia,2026-03-01 14:08,2026-03-01 14:59,51,Mantenimiento correctivo
+PA-01,dia,2026-03-01 16:04,2026-03-01 17:06,62,Mantenimiento correctivo
+PA-03,noche,2026-03-01 19:01,2026-03-01 20:35,94,Sin operador
+PA-02,noche,2026-03-02 04:02,2026-03-02 04:20,18,Falta de camiones
+PA-03,noche,2026-03-02 04:04,2026-03-02 04:23,19,Falta de camiones
+PA-02,dia,2026-03-02 11:41,2026-03-02 12:13,32,Voladura
+PA-02,dia,2026-03-02 15:33,2026-03-02 15:46,13,Falta de camiones
+PA-03,noche,2026-03-02 19:05,2026-03-02 20:50,105,Sin operador
+PA-04,noche,2026-03-03 02:36,2026-03-03 03:30,54,Mantenimiento correctivo
+PA-01,noche,2026-03-03 03:43,2026-03-03 03:53,10,Falta de camiones
+PA-01,noche,2026-03-03 05:00,2026-03-03 05:09,9,Sin operador
+PA-01,dia,2026-03-03 08:56,2026-03-03 09:34,38,Voladura
+PA-04,dia,2026-03-03 12:16,2026-03-03 12:53,37,Voladura
+PA-04,dia,2026-03-03 17:10,2026-03-03 17:27,17,Falta de camiones
+PA-03,noche,2026-03-03 19:08,2026-03-03 20:36,88,Sin operador
+PA-03,noche,2026-03-03 22:06,2026-03-03 22:28,22,Falta de camiones
+PA-02,noche,2026-03-04 03:18,2026-03-04 04:15,57,Mantenimiento correctivo
+PA-01,noche,2026-03-04 03:28,2026-03-04 04:35,67,Mantenimiento correctivo
+PA-04,dia,2026-03-04 10:26,2026-03-04 11:04,38,Mantenimiento correctivo
+PA-03,dia,2026-03-04 14:10,2026-03-04 14:40,30,Mantenimiento correctivo
+PA-02,dia,2026-03-04 14:20,2026-03-04 14:59,39,Voladura
+PA-02,dia,2026-03-04 17:01,2026-03-04 17:24,23,Falta de camiones
+PA-03,noche,2026-03-04 19:05,2026-03-04 20:56,111,Sin operador
+PA-03,noche,2026-03-04 21:08,2026-03-04 22:10,62,Mantenimiento correctivo
+PA-01,noche,2026-03-04 21:13,2026-03-04 21:26,13,Falta de camiones
+PA-02,noche,2026-03-04 22:25,2026-03-04 22:35,10,Falta de camiones
+PA-04,noche,2026-03-05 03:41,2026-03-05 03:53,12,Falta de camiones
+PA-03,noche,2026-03-05 05:27,2026-03-05 05:48,21,Falta de camiones
+PA-01,dia,2026-03-05 08:26,2026-03-05 09:29,63,Mantenimiento correctivo
+PA-03,noche,2026-03-05 19:07,2026-03-05 20:50,103,Sin operador
+PA-01,noche,2026-03-05 20:47,2026-03-05 21:07,20,Falta de camiones
+PA-03,noche,2026-03-06 02:51,2026-03-06 03:07,16,Falta de camiones
+PA-01,dia,2026-03-06 08:39,2026-03-06 09:18,39,Voladura
+PA-02,dia,2026-03-06 14:41,2026-03-06 14:53,12,Falta de camiones
+PA-01,dia,2026-03-06 17:03,2026-03-06 17:54,51,Mantenimiento correctivo
+PA-03,noche,2026-03-06 19:03,2026-03-06 20:48,105,Sin operador
+PA-03,noche,2026-03-06 20:48,2026-03-06 21:05,17,Falta de camiones
+PA-04,noche,2026-03-07 02:53,2026-03-07 03:46,53,Mantenimiento correctivo
+PA-03,noche,2026-03-07 19:05,2026-03-07 20:49,104,Sin operador
+PA-04,noche,2026-03-07 20:23,2026-03-07 20:35,12,Falta de camiones
+PA-03,noche,2026-03-07 20:49,2026-03-07 21:08,19,Falta de camiones
+PA-04,noche,2026-03-07 23:16,2026-03-08 00:22,66,Mantenimiento correctivo
+PA-02,dia,2026-03-08 09:33,2026-03-08 09:53,20,Voladura
+PA-04,dia,2026-03-08 16:10,2026-03-08 16:48,38,Voladura
+PA-02,dia,2026-03-08 17:40,2026-03-08 18:00,20,Falta de camiones
+PA-01,dia,2026-03-08 17:51,2026-03-08 18:08,17,Falta de camiones
+PA-03,noche,2026-03-08 19:03,2026-03-08 20:37,94,Sin operador
+PA-02,noche,2026-03-08 21:21,2026-03-08 21:38,17,Falta de camiones
+PA-03,dia,2026-03-09 12:46,2026-03-09 13:22,36,Voladura
+PA-03,noche,2026-03-09 19:02,2026-03-09 20:31,89,Sin operador
+PA-04,noche,2026-03-09 20:28,2026-03-09 20:51,23,Falta de camiones
+PA-02,noche,2026-03-09 23:18,2026-03-09 23:35,17,Falta de camiones
+PA-03,noche,2026-03-10 00:27,2026-03-10 01:01,34,Mantenimiento correctivo
+PA-01,noche,2026-03-10 02:33,2026-03-10 02:48,15,Falta de camiones
+PA-02,dia,2026-03-10 08:52,2026-03-10 09:07,15,Falta de camiones
+PA-04,dia,2026-03-10 10:50,2026-03-10 11:09,19,Falta de camiones
+PA-01,dia,2026-03-10 11:00,2026-03-10 11:34,34,Voladura
+PA-03,noche,2026-03-10 19:01,2026-03-10 20:37,96,Sin operador
+PA-02,noche,2026-03-10 19:59,2026-03-10 20:18,19,Falta de camiones
+PA-01,noche,2026-03-11 03:53,2026-03-11 04:17,24,Falta de camiones
+PA-03,dia,2026-03-11 10:23,2026-03-11 11:07,44,Mantenimiento correctivo
+PA-01,dia,2026-03-11 12:04,2026-03-11 12:20,16,Falta de camiones
+PA-04,dia,2026-03-11 16:41,2026-03-11 17:25,44,Mantenimiento correctivo
+PA-03,noche,2026-03-11 19:02,2026-03-11 20:46,104,Sin operador
+PA-04,noche,2026-03-11 21:21,2026-03-11 22:09,48,Mantenimiento correctivo
+PA-01,noche,2026-03-12 01:44,2026-03-12 02:05,21,Falta de camiones
+PA-04,dia,2026-03-12 14:11,2026-03-12 14:25,14,Falta de camiones
+PA-03,noche,2026-03-12 19:09,2026-03-12 20:45,96,Sin operador
+PA-03,noche,2026-03-13 01:50,2026-03-13 02:56,66,Mantenimiento correctivo
+PA-03,noche,2026-03-13 05:20,2026-03-13 05:36,16,Falta de camiones
+PA-01,dia,2026-03-13 12:41,2026-03-13 12:59,18,Falta de camiones
+PA-03,dia,2026-03-13 17:17,2026-03-13 17:35,18,Falta de camiones
+PA-03,noche,2026-03-13 19:04,2026-03-13 20:28,84,Sin operador
+PA-01,noche,2026-03-13 21:06,2026-03-13 21:31,25,Falta de camiones
+PA-04,noche,2026-03-14 06:10,2026-03-14 06:28,18,Falta de camiones
+PA-03,dia,2026-03-14 15:16,2026-03-14 15:47,31,Voladura
+PA-03,noche,2026-03-14 19:07,2026-03-14 20:30,83,Sin operador
+PA-04,noche,2026-03-15 04:23,2026-03-15 05:32,69,Mantenimiento correctivo
+PA-03,noche,2026-03-15 05:34,2026-03-15 05:59,25,Falta de camiones
+PA-03,noche,2026-03-15 19:02,2026-03-15 20:40,98,Sin operador
+PA-04,noche,2026-03-15 21:11,2026-03-15 21:35,24,Falta de camiones
+PA-02,noche,2026-03-16 03:01,2026-03-16 03:26,25,Falta de camiones
+PA-03,noche,2026-03-16 03:32,2026-03-16 03:53,21,Falta de camiones
+PA-01,dia,2026-03-16 10:02,2026-03-16 10:29,27,Voladura
+PA-01,dia,2026-03-16 11:36,2026-03-16 11:53,17,Falta de camiones
+PA-04,dia,2026-03-16 15:06,2026-03-16 15:17,11,Falta de camiones
+PA-03,dia,2026-03-16 15:26,2026-03-16 15:43,17,Falta de camiones
+PA-03,noche,2026-03-16 19:02,2026-03-16 20:45,103,Sin operador
+PA-04,noche,2026-03-16 22:03,2026-03-16 22:13,10,Falta de camiones
+PA-03,dia,2026-03-17 10:29,2026-03-17 10:50,21,Falta de camiones
+PA-01,dia,2026-03-17 11:20,2026-03-17 11:35,15,Sin operador
+PA-03,noche,2026-03-17 19:07,2026-03-17 20:56,109,Sin operador
+PA-02,noche,2026-03-17 20:34,2026-03-17 20:49,15,Sin operador
+PA-02,noche,2026-03-18 01:15,2026-03-18 01:57,42,Mantenimiento correctivo
+PA-03,noche,2026-03-18 02:23,2026-03-18 03:15,52,Mantenimiento correctivo
+PA-02,dia,2026-03-18 08:23,2026-03-18 09:33,70,Mantenimiento correctivo
+PA-01,dia,2026-03-18 09:18,2026-03-18 09:40,22,Falta de camiones
+PA-03,dia,2026-03-18 11:53,2026-03-18 12:03,10,Falta de camiones
+PA-03,noche,2026-03-18 19:07,2026-03-18 20:49,102,Sin operador
+PA-02,dia,2026-03-19 08:22,2026-03-19 09:02,40,Voladura
+PA-02,dia,2026-03-19 11:17,2026-03-19 11:59,42,Mantenimiento correctivo
+PA-03,dia,2026-03-19 14:29,2026-03-19 14:52,23,Falta de camiones
+PA-03,noche,2026-03-19 19:05,2026-03-19 20:48,103,Sin operador
+PA-04,noche,2026-03-19 23:51,2026-03-20 00:08,17,Falta de camiones
+PA-03,noche,2026-03-20 19:08,2026-03-20 20:50,102,Sin operador
+PA-03,noche,2026-03-20 21:26,2026-03-20 21:41,15,Falta de camiones
+PA-01,noche,2026-03-20 21:41,2026-03-20 22:01,20,Falta de camiones
+PA-02,dia,2026-03-21 10:12,2026-03-21 10:26,14,Sin operador
+PA-02,dia,2026-03-21 10:26,2026-03-21 11:14,48,Mantenimiento correctivo
+PA-02,dia,2026-03-21 13:34,2026-03-21 13:45,11,Falta de camiones
+PA-01,dia,2026-03-21 13:48,2026-03-21 14:09,21,Falta de camiones
+PA-03,noche,2026-03-21 19:04,2026-03-21 20:41,97,Sin operador
+PA-03,noche,2026-03-21 22:47,2026-03-21 23:11,24,Falta de camiones
+PA-04,dia,2026-03-22 11:23,2026-03-22 11:57,34,Voladura
+PA-03,noche,2026-03-22 19:05,2026-03-22 20:27,82,Sin operador
+PA-02,noche,2026-03-22 19:36,2026-03-22 19:55,19,Falta de camiones
+PA-04,noche,2026-03-22 21:10,2026-03-22 21:23,13,Falta de camiones
+PA-03,noche,2026-03-23 05:22,2026-03-23 05:36,14,Falta de camiones
+PA-03,dia,2026-03-23 09:47,2026-03-23 10:57,70,Mantenimiento correctivo
+PA-01,dia,2026-03-23 12:22,2026-03-23 12:36,14,Falta de camiones
+PA-01,dia,2026-03-23 13:49,2026-03-23 14:25,36,Voladura
+PA-02,dia,2026-03-23 15:41,2026-03-23 16:00,19,Falta de camiones
+PA-03,noche,2026-03-23 19:03,2026-03-23 20:43,100,Sin operador
+PA-02,noche,2026-03-23 23:41,2026-03-24 00:02,21,Falta de camiones
+PA-01,dia,2026-03-24 07:33,2026-03-24 07:44,11,Sin operador
+PA-03,noche,2026-03-24 19:00,2026-03-24 20:48,108,Sin operador
+PA-04,noche,2026-03-24 20:49,2026-03-24 21:59,70,Mantenimiento correctivo
+PA-04,noche,2026-03-25 02:40,2026-03-25 02:58,18,Falta de camiones
+PA-02,noche,2026-03-25 04:29,2026-03-25 04:43,14,Falta de camiones
+PA-04,dia,2026-03-25 13:05,2026-03-25 13:58,53,Mantenimiento correctivo
+PA-01,dia,2026-03-25 13:30,2026-03-25 13:45,15,Sin operador
+PA-03,noche,2026-03-25 19:09,2026-03-25 20:49,100,Sin operador
+PA-04,noche,2026-03-25 22:44,2026-03-25 23:08,24,Falta de camiones
+PA-03,noche,2026-03-26 02:07,2026-03-26 02:31,24,Falta de camiones
+PA-01,noche,2026-03-26 02:43,2026-03-26 03:14,31,Mantenimiento correctivo
+PA-03,dia,2026-03-26 10:17,2026-03-26 10:51,34,Mantenimiento correctivo
+PA-02,dia,2026-03-26 17:25,2026-03-26 17:41,16,Falta de camiones
+PA-03,noche,2026-03-26 19:07,2026-03-26 20:31,84,Sin operador
+PA-02,noche,2026-03-27 04:10,2026-03-27 04:24,14,Falta de camiones
+PA-04,dia,2026-03-27 12:54,2026-03-27 13:09,15,Falta de camiones
+PA-02,dia,2026-03-27 15:14,2026-03-27 15:25,11,Sin operador
+PA-01,dia,2026-03-27 16:04,2026-03-27 16:50,46,Mantenimiento correctivo
+PA-03,dia,2026-03-27 17:40,2026-03-27 17:55,15,Falta de camiones
+PA-03,noche,2026-03-27 19:00,2026-03-27 20:48,108,Sin operador
+PA-03,noche,2026-03-27 20:48,2026-03-27 20:58,10,Falta de camiones
+PA-02,noche,2026-03-28 05:58,2026-03-28 06:16,18,Falta de camiones
+PA-01,dia,2026-03-28 13:47,2026-03-28 14:13,26,Voladura
+PA-03,noche,2026-03-28 19:02,2026-03-28 20:35,93,Sin operador
+PA-04,noche,2026-03-28 21:20,2026-03-28 21:42,22,Falta de camiones
+PA-04,noche,2026-03-28 23:30,2026-03-29 00:03,33,Mantenimiento correctivo
+PA-01,noche,2026-03-29 00:16,2026-03-29 00:31,15,Falta de camiones
+PA-03,noche,2026-03-29 01:26,2026-03-29 01:40,14,Falta de camiones

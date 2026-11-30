@@ -1,0 +1,146 @@
+---
+layout: default
+---
+{% comment %}
+  Ficha de un caso de Retos. Estructura fija: cabecera · escenario y misión · datos · espacio de trabajo · pistas y respuesta · resultado.
+  El avance vive en el navegador (assets/js/retos/store.js); el motor es assets/js/retos/app.js.
+{% endcomment %}
+{% assign hilo = site.data.hilos | where: 'slug', page.hilo | first %}
+{% assign casos = site.retos | where: 'hilo', page.hilo | sort: 'order' %}
+{% assign nxt = nil %}{% assign prv = nil %}{% assign pos = 0 %}{% assign found = false %}
+{% for c in casos %}
+  {% if found and nxt == nil %}{% assign nxt = c %}{% endif %}
+  {% if c.url == page.url %}{% assign found = true %}{% assign pos = forloop.index %}{% endif %}
+  {% unless found %}{% assign prv = c %}{% endunless %}
+{% endfor %}
+{% assign prev_case = site.retos | where: 'slug', page.after | first %}
+{% assign dir = '/assets/retos/' | append: hilo.dir | append: '/' %}
+{% assign curso = site.courses | where: 'slug', page.curso | first %}
+
+<link rel="stylesheet" href="{{ '/assets/css/retos.css' | relative_url }}">
+<script src="{{ '/assets/js/retos/store.js' | relative_url }}"></script>
+
+<article class="max-w-5xl mx-auto px-6 py-10 md:py-14">
+
+  <!-- Cabecera -->
+  <a href="{{ '/retos/' | relative_url }}" class="inline-flex items-center gap-1.5 text-sm text-white/60 transition hover:text-white"><span aria-hidden="true">←</span> Todos los retos</a>
+  <header class="mt-5">
+    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300/90">{{ hilo.title }} · Caso {{ pos }} de {{ casos.size }}</p>
+    <h1 class="mt-2 text-3xl font-display font-bold leading-tight sm:text-4xl">{{ page.title }}</h1>
+    <p class="mt-3 max-w-2xl text-white/70">{{ page.summary }}</p>
+    <ul class="mt-5 flex flex-wrap gap-2 text-xs">
+      <li class="rounded-full border border-emerald-300/30 bg-emerald-400/10 px-3 py-1 font-semibold text-emerald-200">{{ page.tool }}</li>
+      <li class="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-white/80">{{ page.level }}</li>
+      <li class="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-white/80">{{ page.area }}</li>
+      <li class="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-white/80">{{ page.minutes }} min</li>
+    </ul>
+  </header>
+
+  <!-- Caso bloqueado: se abre al resolver el anterior -->
+  <section data-lock hidden class="mt-10 rounded-2xl border border-white/12 bg-white/[0.04] p-6 sm:p-8">
+    <h2 class="font-display text-xl font-bold">Este caso aún está cerrado</h2>
+    <p class="mt-2 max-w-xl text-sm text-white/70">Se abre con el hallazgo del caso anterior{% if prev_case %}: «{{ prev_case.title }}»{% endif %}. Resuélvelo primero y vuelve aquí.</p>
+    {% if prev_case %}<a href="{{ prev_case.url | relative_url }}" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-[#04140E] transition hover:bg-accent2">Ir a «{{ prev_case.title }}»</a>{% endif %}
+  </section>
+
+  <div data-gated>
+    <!-- Escenario y misión -->
+    <section class="mt-10 grid gap-5 lg:grid-cols-5">
+      <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-6 lg:col-span-3">
+        <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300/90">Expediente</h2>
+        <p class="mt-3 leading-relaxed text-white/85">{{ page.escenario }}</p>
+      </div>
+      <div class="rounded-2xl border border-emerald-300/30 bg-emerald-400/[0.07] p-6 lg:col-span-2">
+        <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300/90">Tu misión</h2>
+        <p class="mt-3 font-display text-lg font-bold leading-snug">{{ page.mision }}</p>
+        <p class="mt-3 text-sm text-white/65">{{ page.formato }}</p>
+      </div>
+    </section>
+
+    <!-- Datos -->
+    <section class="mt-8">
+      <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300/90">Datos</h2>
+      <p class="mt-2 text-sm text-white/65">Estos archivos ya están cargados en tu espacio de trabajo: ábrelos por su nombre. También puedes descargarlos.</p>
+      <ul class="mt-3 flex flex-wrap gap-2">
+        {% for f in page.files %}
+        <li><a href="{{ dir | append: f | relative_url }}" download class="inline-flex items-center gap-2 rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1.5 font-mono text-[13px] text-white/85 transition hover:border-emerald-300/40 hover:text-white"><svg class="h-4 w-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>{{ f }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <!-- Espacio de trabajo -->
+    <section class="mt-8">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300/90">Espacio de trabajo</h2>
+        <p class="text-xs text-white/50">Python se ejecuta en tu navegador. La primera vez tarda unos segundos en descargarse.</p>
+      </div>
+      <div class="rt-bench mt-3">
+        <div class="rt-bar">
+          <span class="rt-dots" aria-hidden="true"><i style="background:#8BC34A"></i><i style="background:#FFA000"></i><i style="background:#EF5350"></i></span>
+          <button type="button" data-run class="rt-btn rt-btn-run"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 001.5.86l10.5-6.5a1 1 0 000-1.72L9.5 4.64A1 1 0 008 5.5z"/></svg>Ejecutar</button>
+          <button type="button" data-restart class="rt-btn rt-btn-ghost">Reiniciar Python</button>
+          <button type="button" data-restore class="rt-btn rt-btn-ghost">Código inicial</button>
+          <span class="rt-status" data-status data-s="idle"><i></i><span data-status-text>Python sin iniciar</span></span>
+        </div>
+        <div class="rt-editor" data-editor></div>
+        <div class="rt-out" data-out aria-live="polite"></div>
+      </div>
+      <p class="mt-2 text-xs text-white/45">Atajo: Shift + Enter ejecuta el código. Lo que escribes se guarda en este navegador.</p>
+    </section>
+
+    <!-- Pistas y respuesta -->
+    <section class="mt-10 grid gap-6 lg:grid-cols-2">
+      <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+        <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-amber-300/90">Pistas</h2>
+        <p class="mt-2 text-sm text-white/60" data-hint-note></p>
+        <ol class="rt-hints" data-hints></ol>
+        <button type="button" data-hint-btn class="mt-4 rounded-xl border border-amber-300/40 px-4 py-2 text-sm font-semibold text-amber-200 transition hover:bg-amber-300/10"></button>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+        <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300/90">Tu respuesta</h2>
+        <p class="mt-2 text-sm text-white/60" data-pts-now></p>
+        <form data-answer-form class="mt-4 flex flex-wrap gap-3" autocomplete="off">
+          <label class="sr-only" for="reto-answer">Respuesta</label>
+          <input id="reto-answer" data-answer type="text" placeholder="Escribe tu respuesta" class="min-w-0 flex-1 rounded-xl border border-white/15 bg-white/[0.05] px-4 py-2.5 text-sm placeholder-white/35 focus:border-emerald-300/60 focus:outline-none">
+          <button type="submit" class="rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-[#04140E] transition hover:bg-accent2">Enviar</button>
+        </form>
+        <p class="rt-ans-msg mt-3 text-sm" data-answer-msg role="status"></p>
+      </div>
+    </section>
+
+    <!-- Resultado: aparece al acertar -->
+    <section data-solved hidden class="mt-10 rounded-2xl border border-emerald-300/35 bg-emerald-400/[0.06] p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300/90">Caso resuelto</p>
+          <h2 class="mt-1 font-display text-2xl font-bold" data-earned></h2>
+        </div>
+        <p class="text-sm text-white/65" data-rank></p>
+      </div>
+      <div class="mt-5 rounded-xl border border-white/10 bg-white/[0.05] p-5">
+        <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300/90">Hallazgo</h3>
+        <p class="mt-2 leading-relaxed text-white/90">{{ page.hallazgo }}</p>
+      </div>
+      <h3 class="mt-7 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300/90">Solución comentada</h3>
+      <div class="rt-solution mt-2" data-solution></div>
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        {% if nxt %}<a href="{{ nxt.url | relative_url }}" class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-[#04140E] shadow-soft transition hover:bg-accent2">Siguiente caso: {{ nxt.title }} →</a>
+        {% else %}<a href="{{ '/retos/' | relative_url }}" class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-[#04140E] shadow-soft transition hover:bg-accent2">Expediente cerrado: ver todos los retos</a>{% endif %}
+        {% if curso %}<a href="{{ curso.url | relative_url }}" class="text-sm font-semibold text-emerald-300 hover:text-emerald-200">Aprende estas técnicas en el curso «{{ curso.title }}» →</a>{% endif %}
+      </div>
+    </section>
+  </div>
+</article>
+
+<template id="reto-solution">{{ content }}</template>
+
+<script type="application/json" id="reto-cfg">{
+  "slug": {{ page.slug | jsonify }},
+  "after": {{ page.after | default: '' | jsonify }},
+  "numeric": {% if page.numeric %}true{% else %}false{% endif %},
+  "starter": {{ page.starter | jsonify }},
+  "hints": {{ page.hints | jsonify }},
+  "answers": {{ page.answers | jsonify }},
+  "files": [{% for f in page.files %}{ "name": {{ f | jsonify }}, "url": {{ dir | append: f | relative_url | jsonify }} }{% unless forloop.last %},{% endunless %}{% endfor %}]
+}</script>
+<script type="module" src="{{ '/assets/js/retos/app.js' | relative_url }}"></script>

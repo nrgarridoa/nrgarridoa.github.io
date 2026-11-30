@@ -1,0 +1,8 @@
+# Historias de Retos. Cada hilo es independiente de los demás; los casos se ordenan con `order` en _retos/*.md.
+# dir = carpeta de datos en assets/retos/
+- slug: turno-noche
+  dir: cerro-alto
+  title: "El turno que no rinde"
+  mina: "Mina Cerro Alto (ficticia)"
+  tool: Python
+  summary: "El turno noche entrega menos mineral y nadie sabe por qué. Un mes de registros de carguío y acarreo, y tres pistas que seguir."

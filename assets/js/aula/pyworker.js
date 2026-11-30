@@ -20,13 +20,18 @@ self.onmessage = async (e) => {
   }
 };
 
-async function init({ zip, cwd }) {
+async function init({ zip, cwd, files }) {
   post({ type: 'status', msg: 'Descargando Python (solo la primera vez)…' });
   importScripts(BASE + 'pyodide.js');
   py = await loadPyodide({ indexURL: BASE });
   py.setStdout({ batched: (s) => current != null && post({ type: 'out', cell: current, stream: 'stdout', text: s + '\n' }) });
   py.setStderr({ batched: (s) => current != null && post({ type: 'out', cell: current, stream: 'stderr', text: s + '\n' }) });
   if (zip) py.unpackArchive(zip, 'zip', { extractDir: '/course' });
+  // Retos: archivos de datos sueltos (nombre -> texto) en la carpeta de trabajo
+  if (files) {
+    py.FS.mkdirTree(cwd || '/course');
+    for (const [name, text] of Object.entries(files)) py.FS.writeFile(`${cwd || '/course'}/${name}`, text);
+  }
   py.globals.set('CWD', cwd || '/course');
   py.runPython(KERNEL);
   post({ type: 'ready' });

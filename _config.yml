@@ -29,6 +29,9 @@ collections:
   courses:
     output: true
     permalink: /cursos/:name/
+  retos:
+    output: true
+    permalink: /retos/:name/
 
 # Valores por defecto (layouts y metadatos)
 defaults:
@@ -50,6 +53,11 @@ defaults:
     values:
       layout: course
       tags: []
+  - scope:
+      path: ""
+      type: "retos"
+    values:
+      layout: reto
 
 # Markdown engine
 markdown: kramdown
@@ -83,5 +91,6 @@ exclude:
   - .editorconfig
   - .nvmrc
   - readme-assets
+  - tools/retos
   - firestore.rules
   - apps-script

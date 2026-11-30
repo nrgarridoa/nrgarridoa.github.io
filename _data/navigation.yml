@@ -12,6 +12,8 @@ main:
     url: "/articles/"
   - label: "Cursos"
     url: "/cursos/"
+  - label: "Retos"
+    url: "/retos/"
   - label: "Aula"
     url: "/aula/"
   - label: "Contacto"

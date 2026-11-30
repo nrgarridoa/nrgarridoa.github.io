@@ -1,0 +1,114 @@
+---
+layout: default
+title: "Retos"
+description: "Casos de minería que se resuelven con datos, directamente en el navegador. Historias por temas: Python, SQL y más."
+permalink: /retos/
+---
+{% assign hilos = site.data.hilos %}
+{% assign tools = "" | split: "" %}{% assign areas = "" | split: "" %}
+{% for r in site.retos %}
+  {% assign tools = tools | push: r.tool %}{% assign areas = areas | push: r.area %}
+{% endfor %}
+{% assign tools = tools | uniq | sort %}{% assign areas = areas | uniq | sort %}
+
+<link rel="stylesheet" href="{{ '/assets/css/retos.css' | relative_url }}">
+<script src="{{ '/assets/js/retos/store.js' | relative_url }}"></script>
+<script>
+  const ITEMS = [
+    {% for h in hilos %}{% assign casos = site.retos | where: 'hilo', h.slug | sort: 'order' %}{% for c in casos %}{ s: {{ c.slug | jsonify }}, after: {{ c.after | default: '' | jsonify }}, tool: {{ c.tool | jsonify }}, area: {{ c.area | jsonify }}, level: {{ c.level | jsonify }}, x: {{ c.title | append: ' ' | append: c.summary | append: ' ' | append: h.title | jsonify }} }{% unless forloop.last and forloop.parentloop.last %},{% endunless %}
+    {% endfor %}{% endfor %}
+  ];
+  window.RETOS_DATA = {
+    groups: [
+      { id: 'tool', label: 'Herramienta', all: 'Todas las herramientas', values: {{ tools | jsonify }} },
+      { id: 'area', label: 'Área', all: 'Todas las áreas', values: {{ areas | jsonify }} },
+      { id: 'level', label: 'Nivel', all: 'Todos los niveles', values: ['Básico', 'Intermedio', 'Avanzado'] }
+    ].map((g) => (g.id === 'level' ? { ...g, values: g.values.filter((v) => ITEMS.some((it) => it.level === v)) } : g)).filter((g) => g.values.length > 1),
+    items: ITEMS
+  };
+  document.addEventListener('alpine:init', () => {
+    Alpine.data('retosFilter', () => ({
+      items: window.RETOS_DATA.items, groups: window.RETOS_DATA.groups,
+      q: '', sel: {}, open: '', pts: 0, solved: 0, rank: { name: 'Pasante', next: '', toNext: 0 },
+      init() {
+        this.groups.forEach((g) => { this.sel[g.id] = ''; });
+        const S = window.RetosStore;
+        this.pts = S.points(); this.solved = S.count(); this.rank = S.rank();
+      },
+      state(i) {
+        const S = window.RetosStore, it = this.items[i];
+        if (S.isSolved(it.s)) return 'done';
+        return it.after && !S.isSolved(it.after) ? 'locked' : 'open';
+      },
+      has(it, g, v) { return it[g.id] === v; },
+      ok(i, skip) {
+        const it = this.items[i], q = this.q.trim().toLowerCase();
+        if (q && !it.x.toLowerCase().includes(q)) return false;
+        return this.groups.every((g) => g.id === skip || !this.sel[g.id] || this.has(it, g, this.sel[g.id]));
+      },
+      get count() { return this.items.filter((_, i) => this.ok(i, null)).length; },
+      get active() { return this.q.trim() !== '' || this.groups.some((g) => this.sel[g.id] !== ''); },
+      options(g) { return g.values.filter((v) => this.sel[g.id] === v || this.items.some((it, i) => this.has(it, g, v) && this.ok(i, g.id))); },
+      pick(g, v) { this.sel[g.id] = v; this.open = ''; },
+      clear() { this.q = ''; this.groups.forEach((g) => { this.sel[g.id] = ''; }); this.open = ''; }
+    }));
+  });
+</script>
+
+<section class="max-w-7xl mx-auto px-6 py-12 md:py-16" x-data="retosFilter" @keydown.escape.window="open = ''">
+
+  <header class="mb-10 flex flex-wrap items-end justify-between gap-6">
+    <div class="max-w-3xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300/90">Retos · Datos aplicados a minería</p>
+      <h1 class="mt-2 text-3xl sm:text-4xl font-display font-bold leading-tight">Resuelve casos con datos reales de operación</h1>
+      <p class="mt-3 text-white/70 max-w-2xl">Cada historia es un expediente: un problema, los datos y un editor que corre en tu navegador, sin instalar nada. Un caso resuelto entrega el hallazgo que abre el siguiente.</p>
+    </div>
+    <dl class="flex gap-3 text-center">
+      <div class="rounded-xl border border-white/10 bg-white/5 px-4 py-2.5"><dt class="text-[11px] uppercase tracking-wider text-white/50">Puntos</dt><dd class="font-display text-xl font-bold" x-text="pts">0</dd></div>
+      <div class="rounded-xl border border-white/10 bg-white/5 px-4 py-2.5"><dt class="text-[11px] uppercase tracking-wider text-white/50">Resueltos</dt><dd class="font-display text-xl font-bold" x-text="solved">0</dd></div>
+      <div class="rounded-xl border border-emerald-300/30 bg-emerald-400/10 px-4 py-2.5"><dt class="text-[11px] uppercase tracking-wider text-emerald-200/80">Rango</dt><dd class="font-display text-xl font-bold" x-text="rank.name">Pasante</dd></div>
+    </dl>
+  </header>
+
+  <div class="-mt-4 mb-10">
+  {% include components/filter-bar.html placeholder="Buscar por tema o historia…" search_label="Buscar retos" singular="caso" plural="casos" %}
+  </div>
+
+  {% assign idx = 0 %}
+  {% for h in hilos %}
+  {% assign casos = site.retos | where: 'hilo', h.slug | sort: 'order' %}
+  {% assign first_idx = idx %}
+  <section class="mb-14" x-show="[{% for c in casos %}{{ first_idx | plus: forloop.index0 }}{% unless forloop.last %},{% endunless %}{% endfor %}].some((i) => ok(i, null))">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">{{ h.mina }} · {{ h.tool }}</p>
+        <h2 class="mt-1 font-display text-2xl font-bold">{{ h.title }}</h2>
+        <p class="mt-2 text-sm text-white/65">{{ h.summary }}</p>
+      </div>
+      <p class="text-sm text-white/50">{{ casos.size }} casos</p>
+    </div>
+    <div class="rt-route mt-6">
+      {% for c in casos %}
+      {% assign i = first_idx | plus: forloop.index0 %}
+      <a href="{{ c.url | relative_url }}" x-show="ok({{ i }}, null)" :data-st="state({{ i }})" class="rt-case">
+        <div class="flex items-center justify-between">
+          <span class="rt-num">CASO {{ c.order }}</span>
+          <span class="rt-chip" :data-c="state({{ i }})" x-text="state({{ i }}) === 'done' ? 'Resuelto' : state({{ i }}) === 'locked' ? 'Cerrado' : 'Disponible'"></span>
+        </div>
+        <h3 class="font-display text-lg font-bold leading-snug">{{ c.title }}</h3>
+        <p class="text-sm text-white/65">{{ c.summary }}</p>
+        <p class="mt-auto pt-2 text-xs text-white/45">{{ c.tool }} · {{ c.level }} · {{ c.minutes }} min</p>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% assign idx = idx | plus: casos.size %}
+  {% endfor %}
+
+  <div x-show="count === 0" x-cloak class="rounded-2xl border border-white/10 bg-white/[0.04] p-8 text-center">
+    <p class="text-white/70">Ningún caso coincide con tu búsqueda.</p>
+    <button type="button" @click="clear()" class="mt-3 text-sm font-semibold text-emerald-300 hover:text-emerald-200">Quitar filtros</button>
+  </div>
+
+  <p class="mt-4 text-xs text-white/40">Tu avance se guarda solo en este navegador. Los datos son sintéticos: ninguna operación real está representada.</p>
+</section>
