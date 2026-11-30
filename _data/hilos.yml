@@ -6,3 +6,9 @@
   mina: "Mina Cerro Alto (ficticia)"
   tool: Python
   summary: "El turno noche entrega menos mineral y nadie sabe por qué. Un mes de registros de carguío y acarreo, y tres pistas que seguir."
+- slug: ley-que-no-cuadra
+  dir: planta
+  title: "La ley que no cuadra"
+  mina: "Planta concentradora de Cerro Alto (ficticia)"
+  tool: Python
+  summary: "El modelo promete más cobre del que llega y la recuperación cae. Tres casos para separar el ruido del cambio, encontrar al culpable y ponerle cifra."
