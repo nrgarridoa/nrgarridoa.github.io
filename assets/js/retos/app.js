@@ -76,6 +76,11 @@ function createKernel() {
   }
   return { run, reset, start, on: (f) => { listeners.add(f); } };
 }
+if (cfg.engine === 'bi') {
+  // Tablero: no hay editor ni kernel; el visual se arma con controles.
+  const { mountBi } = await import('./bi.js' + Q);
+  if (!locked) mountBi($('[data-bi]'), cfg);
+} else {
 const IS_SQL = cfg.engine === 'sql';
 const LANG = IS_SQL ? 'SQL' : 'Python';
 const kernel = IS_SQL ? createSqlEngine(cfg) : createKernel();
@@ -136,6 +141,7 @@ function renderSchema() {
 function bootSql() { kernel.start().then(renderSchema).catch(() => { /* el estado ya lo muestra */ }); }
 if (IS_SQL && !locked) bootSql();
 $('[data-restore]').addEventListener('click', () => { if (confirm('¿Restaurar el código inicial? Se pierde lo que escribiste en este caso.')) { editor.setValue(cfg.starter); S.setCode(slug, cfg.starter); } });
+}
 
 /* ------------------------------------------------------------------ pistas */
 const hintBox = $('[data-hints]');
@@ -164,8 +170,8 @@ function normalize(raw) {
   let s = String(raw).trim();
   if (cfg.numeric) {
     s = s.replace(/(?<=\d)[ .,](?=\d{3}(\D|$))/g, '');
-    const m = s.match(/\d+/);
-    return m ? m[0] : '';
+    const m = s.match(/\d+(?:[.,]\d{1,2})?/);
+    return m ? String(Math.round(parseFloat(m[0].replace(',', '.')))) : '';
   }
   return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
 }
