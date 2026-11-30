@@ -1,6 +1,7 @@
 // Motor de un caso de Retos: editor de Python, ejecución en el navegador (Pyodide, en un Worker), pistas y validación.
 // Reutiliza el kernel del aula (../aula/pyworker.js) y el editor del cuaderno (vendor/nbvendor.mjs).
-import { createEditor, sanitizeOutputHtml } from '../../vendor/nbvendor.mjs';
+import { sanitizeOutputHtml } from '../../vendor/nbvendor.mjs';
+import { createSqlEngine } from './sqlengine.js';
 
 const S = window.RetosStore;
 const cfg = JSON.parse(document.getElementById('reto-cfg').textContent);
@@ -70,13 +71,17 @@ function createKernel() {
   }
   return { run, reset, start, on: (f) => { listeners.add(f); } };
 }
-const kernel = createKernel();
+const IS_SQL = cfg.engine === 'sql';
+const LANG = IS_SQL ? 'SQL' : 'Python';
+const kernel = IS_SQL ? createSqlEngine(cfg) : createKernel();
+// El editor de SQL es otro paquete (resaltado de SQL); el de Python es el del aula.
+const { createEditor } = await import(IS_SQL ? '../../vendor/sqleditor.mjs' : '../../vendor/nbvendor.mjs');
 
 /* ------------------------------------------------------------------ editor y salida */
 const statusEl = $('[data-status]');
 const statusTxt = $('[data-status-text]');
 kernel.on((s, text) => { statusEl.dataset.s = s; statusTxt.textContent = text; });
-statusEl.dataset.s = 'idle'; statusTxt.textContent = 'Python sin iniciar';
+statusEl.dataset.s = 'idle'; statusTxt.textContent = `${LANG} sin iniciar`;
 
 const outEl = $('[data-out]');
 const saved = S.getCode(slug);
@@ -103,7 +108,7 @@ function paint(res) {
   }
   for (const b64 of res.figures || []) add('rt-img', `<img alt="Gráfico generado" src="data:image/png;base64,${b64}">`);
   if (res.error) add('rt-err-box', errorHtml(res.error));
-  if (!outEl.childElementCount) add('rt-pre rt-muted', 'Listo. El código no devolvió nada para mostrar: escribe una expresión al final (por ejemplo el nombre de una tabla) o usa print().');
+  if (!outEl.childElementCount) add('rt-pre rt-muted', IS_SQL ? 'Listo.' : 'Listo. El código no devolvió nada para mostrar: escribe una expresión al final (por ejemplo el nombre de una tabla) o usa print().');
 }
 
 let running = false;
@@ -116,7 +121,15 @@ async function runCode() {
   finally { running = false; btn.disabled = false; }
 }
 $('[data-run]').addEventListener('click', runCode);
-$('[data-restart]').addEventListener('click', () => { kernel.reset(); outEl.innerHTML = ''; });
+$('[data-restart]').addEventListener('click', () => { kernel.reset(); outEl.innerHTML = ''; if (IS_SQL) bootSql(); });
+
+/* ------------------------------------------------------------------ SQL: tablas disponibles */
+function renderSchema() {
+  const box = $('[data-schema]'); if (!box) return;
+  box.innerHTML = kernel.schema().map((t) => `<div class="rt-tbl"><h3>${esc(t.name)} <span>${t.rows} filas</span></h3><ul>${t.cols.map((c) => `<li><b>${esc(c.name)}</b> <i>${esc(c.type.toLowerCase())}</i></li>`).join('')}</ul></div>`).join('');
+}
+function bootSql() { kernel.start().then(renderSchema).catch(() => { /* el estado ya lo muestra */ }); }
+if (IS_SQL && !locked) bootSql();
 $('[data-restore]').addEventListener('click', () => { if (confirm('¿Restaurar el código inicial? Se pierde lo que escribiste en este caso.')) { editor.setValue(cfg.starter); S.setCode(slug, cfg.starter); } });
 
 /* ------------------------------------------------------------------ pistas */

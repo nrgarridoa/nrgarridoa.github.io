@@ -12,3 +12,9 @@
   mina: "Planta concentradora de Cerro Alto (ficticia)"
   tool: Python
   summary: "El modelo promete más cobre del que llega y la recuperación cae. Tres casos para separar el ruido del cambio, encontrar al culpable y ponerle cifra."
+- slug: ensayes-bajo-sospecha
+  dir: ensayes
+  title: "Ensayes bajo sospecha"
+  mina: "Proyecto de exploración Quebrada Seca (ficticio)"
+  tool: SQL
+  summary: "Un laboratorio entrega blancos con cobre. Tres consultas SQL para encontrar el lote contaminado y medir cuántos sondajes quedan en duda."

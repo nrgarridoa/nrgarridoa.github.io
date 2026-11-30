@@ -61,3 +61,14 @@ a.rt-case:hover { border-color: rgba(52,211,153,.5); transform: translateY(-2px)
 .rt-chip[data-c="done"] { color: #6EE7B7; background: rgba(16,185,129,.15); }
 .rt-chip[data-c="open"] { color: #FDE68A; background: rgba(251,191,36,.14); }
 .rt-chip[data-c="locked"] { color: rgba(255,255,255,.55); background: rgba(255,255,255,.08); }
+
+/* SQL: nulos, nota de filas y tablas disponibles */
+.rt-html .rt-null { color: #94A3B8; font-style: italic; text-align: center; }
+.rt-note { margin: .5rem 0 .1rem; font-size: 12px; color: #64748B; }
+.rt-schema { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.rt-tbl { border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: .8rem 1rem; background: rgba(255,255,255,.03); }
+.rt-tbl h3 { margin: 0 0 .5rem; font: 700 13px "JetBrains Mono", ui-monospace, monospace; color: #6EE7B7; display: flex; justify-content: space-between; gap: .5rem; }
+.rt-tbl h3 span { font-weight: 500; color: rgba(255,255,255,.45); }
+.rt-tbl ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; }
+.rt-tbl li { display: flex; justify-content: space-between; gap: .6rem; font: 12.5px "JetBrains Mono", ui-monospace, monospace; color: rgba(255,255,255,.8); }
+.rt-tbl li i { color: rgba(255,255,255,.4); font-style: normal; }

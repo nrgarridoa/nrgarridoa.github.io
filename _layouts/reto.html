@@ -60,7 +60,7 @@ layout: default
     <!-- Datos -->
     <section class="mt-8">
       <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300/90">Datos</h2>
-      <p class="mt-2 text-sm text-white/65">Estos archivos ya están cargados en tu espacio de trabajo: ábrelos por su nombre. También puedes descargarlos.</p>
+      <p class="mt-2 text-sm text-white/65">{% if page.engine == 'sql' %}Cada archivo ya está cargado como una tabla con el mismo nombre. También puedes descargarlos.{% else %}Estos archivos ya están cargados en tu espacio de trabajo: ábrelos por su nombre. También puedes descargarlos.{% endif %}</p>
       <ul class="mt-3 flex flex-wrap gap-2">
         {% for f in page.files %}
         <li><a href="{{ dir | append: f | relative_url }}" download class="inline-flex items-center gap-2 rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1.5 font-mono text-[13px] text-white/85 transition hover:border-emerald-300/40 hover:text-white"><svg class="h-4 w-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>{{ f }}</a></li>
@@ -72,20 +72,21 @@ layout: default
     <section class="mt-8">
       <div class="flex flex-wrap items-end justify-between gap-2">
         <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300/90">Espacio de trabajo</h2>
-        <p class="text-xs text-white/50">Python se ejecuta en tu navegador. La primera vez tarda unos segundos en descargarse.</p>
+        <p class="text-xs text-white/50">{% if page.engine == 'sql' %}SQL (SQLite) se ejecuta en tu navegador. Solo puedes consultar los datos del caso.{% else %}Python se ejecuta en tu navegador. La primera vez tarda unos segundos en descargarse.{% endif %}</p>
       </div>
       <div class="rt-bench mt-3">
         <div class="rt-bar">
           <span class="rt-dots" aria-hidden="true"><i style="background:#8BC34A"></i><i style="background:#FFA000"></i><i style="background:#EF5350"></i></span>
           <button type="button" data-run class="rt-btn rt-btn-run"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 001.5.86l10.5-6.5a1 1 0 000-1.72L9.5 4.64A1 1 0 008 5.5z"/></svg>Ejecutar</button>
-          <button type="button" data-restart class="rt-btn rt-btn-ghost">Reiniciar Python</button>
+          <button type="button" data-restart class="rt-btn rt-btn-ghost">Reiniciar {% if page.engine == 'sql' %}la base{% else %}Python{% endif %}</button>
           <button type="button" data-restore class="rt-btn rt-btn-ghost">Código inicial</button>
-          <span class="rt-status" data-status data-s="idle"><i></i><span data-status-text>Python sin iniciar</span></span>
+          <span class="rt-status" data-status data-s="idle"><i></i><span data-status-text>{% if page.engine == 'sql' %}SQL{% else %}Python{% endif %} sin iniciar</span></span>
         </div>
         <div class="rt-editor" data-editor></div>
         <div class="rt-out" data-out aria-live="polite"></div>
       </div>
-      <p class="mt-2 text-xs text-white/45">Atajo: Shift + Enter ejecuta el código. Lo que escribes se guarda en este navegador.</p>
+      {% if page.engine == 'sql' %}<div class="rt-schema mt-4" data-schema aria-label="Tablas disponibles"></div>{% endif %}
+      <p class="mt-3 text-xs text-white/45">Atajo: Shift + Enter ejecuta el código. Lo que escribes se guarda en este navegador.</p>
     </section>
 
     <!-- Pistas y respuesta -->
@@ -138,6 +139,7 @@ layout: default
   "slug": {{ page.slug | jsonify }},
   "after": {{ page.after | default: '' | jsonify }},
   "numeric": {% if page.numeric %}true{% else %}false{% endif %},
+  "engine": {{ page.engine | default: 'python' | jsonify }},
   "starter": {{ page.starter | jsonify }},
   "hints": {{ page.hints | jsonify }},
   "answers": {{ page.answers | jsonify }},
