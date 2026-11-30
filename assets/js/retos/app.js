@@ -18,6 +18,11 @@ const slug = cfg.slug;
 
 /* ------------------------------------------------------------------ acceso al caso (se abre al resolver el anterior) */
 const locked = !!cfg.after && !S.isSolved(cfg.after);
+// Si al iniciar sesión se recupera avance que abre este caso (o ya lo resuelve), se recarga la página una vez
+window.addEventListener('retos:synced', () => {
+  const nowLocked = !!cfg.after && !S.isSolved(cfg.after);
+  if ((locked && !nowLocked) || (!locked && S.isSolved(slug) && !document.querySelector('[data-solved]')?.offsetParent)) location.reload();
+});
 if (locked) {
   $('[data-lock]').hidden = false;
   document.querySelectorAll('[data-gated]').forEach((el) => { el.hidden = true; });

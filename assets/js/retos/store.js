@@ -13,7 +13,10 @@
     d.hints = d.hints || {};
     return d;
   }
-  function write(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* sin almacenamiento */ } }
+  function write(d, silent) {
+    try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* sin almacenamiento */ }
+    if (!silent) { try { window.dispatchEvent(new CustomEvent('retos:change')); } catch (e) { /* nada */ } }   // avisa a la nube (si hay sesión)
+  }
   var S = {
     isSolved: function (slug) { return !!read().solved[slug]; },
     info: function (slug) { return read().solved[slug] || null; },
@@ -40,6 +43,9 @@
     },
     getCode: function (slug) { try { return localStorage.getItem('retos:code:' + slug); } catch (e) { return null; } },
     setCode: function (slug, v) { try { localStorage.setItem('retos:code:' + slug, v); } catch (e) { /* nada */ } },
+    // Para la nube: lo que se sincroniza es solo lo resuelto y las pistas usadas (no el código escrito)
+    export: function () { var d = read(); return { solved: d.solved, hints: d.hints }; },
+    import: function (x) { var d = read(); d.solved = x.solved || {}; d.hints = x.hints || {}; write(d, true); },
     reset: function () { try { localStorage.removeItem(KEY); } catch (e) { /* nada */ } }
   };
   window.RetosStore = S;

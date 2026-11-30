@@ -113,6 +113,19 @@ service cloud.firestore {
         && request.resource.data.get('quizPassed', null) == (resource == null ? null : resource.data.get('quizPassed', null)));
     }
 
+    // Avance de Retos (casos con datos de la sección /retos/): cada persona lee y escribe solo su propio documento.
+    // retos/{correo} = { solved: { caso: { pts, at } }, hints: { caso: n }, updatedAt }
+    // No intervienen alumnos del aula ni inscripciones: basta con haber iniciado sesión con Google.
+    // Son puntos de juego: no sirven para evaluar ni certificar.
+    match /retos/{email} {
+      allow read: if isAdmin() || (signedIn() && email == me());
+      allow create, update: if signedIn() && email == me()
+        && request.resource.data.keys().hasOnly(['solved', 'hints', 'updatedAt'])
+        && request.resource.data.solved is map && request.resource.data.solved.size() <= 200
+        && request.resource.data.hints is map && request.resource.data.hints.size() <= 200;
+      allow delete: if signedIn() && email == me();
+    }
+
     // Intentos de evaluación: los crea y actualiza solo el script; el administrador puede consultarlos.
     match /quizAttempts/{id} {
       allow read: if isAdmin();
